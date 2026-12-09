@@ -1,0 +1,144 @@
+# Midnight Ghost · AI Workflow Designer & Brand Systems Portfolio
+
+Source: https://midnight-ghost.vercel.app/
+French version: https://midnight-ghost.vercel.app/fr/ (full text: https://midnight-ghost.vercel.app/fr/llms-full.txt)
+Updated: 2026-12-09
+
+Midnight Ghost works on AI workflow design and brand systems. It is a millennial path that started with C and C++ and now runs through AI agents. Roles: AI Workflow Designer · Brand Systems · Creator Ops.
+
+## Skills pathway (self-assessed)
+
+A pathway modelled on tiered IT certification ladders. It is not issued by CompTIA or any exam body; every tier is backed by the project evidence listed.
+
+### Tier 1 · Core — Creator Ops+ (Demonstrated)
+Domains: channel setup and metadata; bilingual publishing, English and French; search and discoverability; upload workflow defaults.
+Evidence:
+- Two YouTube channels configured end to end
+- 16 English and 15 French channel keywords
+- Default tags, category, languages and moderation on both channels
+- Cross-links between the channels, watermark on every video
+
+### Tier 2 · Design — Brand Systems+ (Demonstrated)
+Domains: identity and logo mark; colour and type system; template systems; localisation.
+Evidence:
+- Ghost-on-a-bicycle rider mark and brand book
+- Banners 2560×1440 and end screens 1920×1080, English and French
+- Direction overlays per language plus blank place cards
+- Five Canva templates: thumbnails, vertical covers, avatar
+
+### Tier 3 · Specialist — AI Workflow+ (Demonstrated)
+Domains: directing an AI agent; code-generated graphics; API-driven design tools; human-in-the-loop review.
+Evidence:
+- Python to SVG to PNG pipeline rendered in headless Chrome
+- Canva designs created and edited through its connector
+- YouTube Studio settings applied by browser automation, checked after save
+- Fixes caught in review: a handle typo, overlapping text
+
+### Tier 4 · Expert — AI Orchestration (In progress)
+Domains: evaluating AI output at scale; multi-platform rollout; analytics feedback loop; per-video asset automation.
+Planned evidence: TikTok channels in both languages; automated thumbnails and overlays per ride.
+
+## The generation that learned on C++ and now works with AI
+
+Millennials, born between 1981 and 1996, were the last generation to learn computing from the metal up. A first lesson meant a C or C++ compiler, pointers that crashed the program, and memory you had to free yourself. Then came C# and .NET, with garbage collection and Visual Studio, and the job changed for the first time.
+
+It kept changing. The web, smartphones and the cloud each rewrote what a developer did, and this generation rebuilt its skills every few years. Each wave moved the work one layer higher, from managing memory to designing systems.
+
+AI is the next layer. Models now write much of the code, so the valuable skill is no longer typing syntax. It is knowing how a system should behave, testing whether it does, and directing tools to get there. The habits drilled in by strict compilers turn out to be the habits AI work needs.
+
+Timeline:
+- 1985 — C++: first commercial release
+- 1995 — Java and JavaScript: the web gets code
+- 2000 — C# and .NET: managed code arrives
+- 2005 — YouTube: video for everyone
+- 2006 — AWS: the cloud era
+- 2007 — iPhone: mobile apps
+- 2012 — AlexNet: deep learning breaks out
+- 2017 — Transformer: "Attention Is All You Need"
+- 2020 — GPT-3: language models scale
+- 2022 — ChatGPT: AI goes mainstream
+- 2024 — MCP and agents: models use real tools
+- 2026 — This portfolio: agents ship a brand
+(Millennials were about 15 years old between 1996 and 2011: the years of their first programming lessons.)
+
+What carries over from C and C++:
+- Pointers, types and memory limits → context windows, tokens and cost
+- Debugging and stack traces → evaluating and tracing model output
+- Class and system architecture → designing agents, tools and data flow
+- Unit tests and regression suites → AI evals and red-team test sets
+- Reading compiler errors closely → reading model failure modes closely
+
+## AI titles that are more than "prompter"
+
+Writing prompts is one small skill inside these jobs.
+
+| Title | The job | What a C#/C++ start brings |
+|---|---|---|
+| **Build** | | |
+| AI Engineer | Builds products on top of models: APIs, tool calls, retrieval and deployment. | Typed interfaces, error handling, systems thinking. |
+| Agent Engineer | Designs agents that plan and act through tools such as MCP servers, browsers and APIs. | Event loops, state machines, interface contracts. |
+| Retrieval (RAG) Engineer | Connects models to an organisation's knowledge: chunking, embeddings, search and ranking. | Data structures and search algorithms. |
+| LLMOps / MLOps Engineer | Runs models in production and watches cost, latency, quality and versions. | Profiling, performance budgets, release discipline. |
+| Machine Learning Engineer | Trains and fine-tunes models and builds the data pipelines behind them. | Numerical code; PyTorch and CUDA sit on C++. |
+| AI Infrastructure Engineer | Runs GPU clusters and inference servers, and optimises kernels. | C++ and low-level optimisation, used directly. |
+| **Quality and safety** | | |
+| AI Evaluation Engineer | Writes test suites that measure how well models and agents perform. | Unit testing and regression suites. |
+| AI Red Teamer | Attacks AI systems to find failures, jailbreaks and prompt-injection paths. | Security mindset, input validation. |
+| AI Safety Researcher | Studies and shapes how models behave, and how to keep them reliable. | Rigorous debugging and formal reasoning. |
+| **Product and design** | | |
+| AI Solutions Architect | Designs how AI fits into an organisation's existing systems. | Architecture and integration experience. |
+| Forward Deployed Engineer | Works inside a customer's team to ship AI solutions under real constraints. | Shipping software against deadlines and legacy code. |
+| AI Product Manager | Decides which AI features to build and how to measure them. | Knows what is technically cheap and what is hard. |
+| AI Interaction Designer | Designs how people work with AI: flows, review steps and handoffs. | UI and event handling from WinForms and WPF. |
+| **Creative and governance** | | |
+| AI Workflow Designer (portfolio match) | Chains AI agents and tools into repeatable production pipelines. | Automation and scripting habits. |
+| AI Creative Technologist (portfolio match) | Uses code and generative tools to produce brand and media assets. | Generating graphics from code. |
+| AI Governance Lead | Owns AI policy, risk and compliance, such as the EU AI Act. | Process discipline and documentation. |
+
+## Case study: a bilingual night-ride brand, from brief to live channels
+
+One brief, two languages, two YouTube channels. Directed by Midnight Ghost and produced with an AI agent working through code, Canva and YouTube Studio, with every account step that needed a human done by hand.
+
+Route:
+- A · Brief — night rides from place to place, English and French, no talking
+- 1 · Identity — rider mark, palette, Fraunces and Inter, brand book
+- 2 · Kit — banners, end screens, watermark and overlays generated from code
+- 3 · Templates — thumbnails, vertical covers and avatar built in Canva, English and French
+- B · Live — both channels branded, linked, searchable and set for uploads
+
+Figures: 2 channels (one per language) · 5 Canva templates · 31 channel keywords · 4 brand colours.
+Brand palette: Night #12102A · Ghost #ECEBF7 · Lilac #9D8CFF · Moon #F2DFA4.
+
+## Experience: hands-on IT before the AI layer
+
+More than fifteen years of practical IT came before Midnight Ghost. Roles are described by the work done; employers are not named.
+
+- AI & automation · AI Workflow Designer — Midnight Ghost · Fantôme de Minuit, bilingual channels. Directs AI agents to design, build and publish a two-language brand, from graphics generated in code to fully configured channels, with a human review at every account step. Skills: AI agents, MCP tools, Python → SVG → PNG, Brand systems, Automation.
+- Game backend · Project Development Manager, game servers — Multiplayer roleplay servers on FiveM (GTA V). Created, scripted and ran game servers end to end: backend features for immersive multiplayer roleplay, server configuration, updates and day-to-day operations. Skills: JavaScript, FiveM, Game server backend, Server management.
+- Systems integration · Assistant Manager — Technology integration company. Delivered integration projects that combined CCTV, home automation, data and voice systems and web development, and supervised departments and assistants. Skills: CCTV, Home automation, Data & voice systems, Web development, Team supervision.
+- Network infrastructure · IT Operations Manager — Computer services company, new commercial buildings. Installed Cat5, Cat6 and fibre-optic cabling; built wired (LAN) and wireless (WLAN) networks; ran voice, data, video, coaxial and audio wiring; terminated and maintained patch panels; fitted CCTV and IP cameras, access control, card readers and intercoms; and tested every run. Skills: Cat5 / Cat6, Fibre optics, LAN / WLAN, Patch panels, IP cameras, Access control.
+- Security monitoring · Monitoring Specialist — Security company. Monitored networks and security systems with network monitoring tools, and set up and maintained the monitoring screens. Skills: Network monitoring tools, Monitor engineering, Security operations.
+- System administration · IT System Administrator — Company IT department. Planned and ran the information systems: servers and IIS, data processing operations, IT policies and procedures, system requirements and budgets, and the staff and contractors who built and operated the networks and software. Skills: Server administration, IIS, Networks, IT policy, IT budgeting.
+- Design · Freelance Graphic Designer — Hospitality venue, freelance. Designed graphics and intricate layouts for print and digital media, taking concepts from sketch to finished artwork. Skills: Photoshop, Illustrator, InDesign, Print & digital.
+
+Education: technical university education in IT.
+
+## FAQ
+
+**Who is Midnight Ghost?**
+Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French).
+
+**Is the Midnight Ghost credential pathway an official certification?**
+No. It is a self-assessed pathway modelled on tiered IT certification ladders such as CompTIA's. It is not issued by CompTIA or any exam body.
+
+**Which AI jobs are more than prompt writing?**
+AI Engineer, Agent Engineer, Retrieval (RAG) Engineer, LLMOps Engineer, AI Evaluation Engineer, AI Red Teamer, AI Solutions Architect, Forward Deployed Engineer, AI Product Manager, AI Workflow Designer and AI Governance Lead, among others.
+
+## Contact
+
+To contact Midnight Ghost about AI workflow projects, job offers, brand work, collaborations or the channels, use the contact form at https://midnight-ghost.vercel.app/#contact. Replies come by email, usually within a few days. Languages: English and French.
+
+## Links
+
+- YouTube (English): https://www.youtube.com/@midnightghostrides
+- YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
