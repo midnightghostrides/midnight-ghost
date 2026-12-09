@@ -12,7 +12,7 @@ Important: the skills pathway is modelled on tiered IT certification ladders suc
 - [The generation](https://midnight-ghost.vercel.app/#generation): millennials who learned on C and C++ and now work with AI
 - [AI roles](https://midnight-ghost.vercel.app/#roles): AI job titles that are more than prompt writing
 - [Case study](https://midnight-ghost.vercel.app/#case): the Midnight Ghost bilingual brand, from brief to live channels
-- [Experience](https://midnight-ghost.vercel.app/#experience): 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends and AI workflow design
+- [Experience](https://midnight-ghost.vercel.app/#experience): 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends, a credit on Grand Theft Auto VI, and AI workflow design
 - [FAQ](https://midnight-ghost.vercel.app/#faq)
 - [Contact](https://midnight-ghost.vercel.app/#contact): contact form for projects, job offers, collaborations and channel questions; replies by email
 
