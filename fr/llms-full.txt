@@ -111,6 +111,8 @@ Palette : Nuit #12102A · Fantôme #ECEBF7 · Lilas #9D8CFF · Lune #F2DFA4.
 
 ## Expérience : l’informatique de terrain avant la couche IA
 
+**Certifié CompTIA A+.** Le socle de tout le reste : matériel PC et mobile, systèmes d’exploitation, réseaux, bases de la virtualisation et du cloud, dépannage, sécurité et procédures opérationnelles.
+
 Plus de quinze ans d’informatique pratique ont précédé Midnight Ghost. Les rôles sont décrits par le travail accompli ; les employeurs ne sont pas nommés.
 
 - IA et automatisation · AI Workflow Designer — Midnight Ghost · Fantôme de Minuit, chaînes bilingues. Dirige des agents IA pour concevoir, construire et publier une marque en deux langues, des graphismes générés par le code jusqu’aux chaînes entièrement configurées, avec une relecture humaine à chaque étape de compte. Compétences : Agents IA, Outils MCP, Python → SVG → PNG, Systèmes de marque, Automatisation.
@@ -136,7 +138,7 @@ Chaque domaine indique le travail qui le prouve ; quand il n’y a encore rien �
 6. **Musique, voix et audio par IA** — Des chaînes de génération de musique et de voix pour les produits et la vidéo. Statut : en exploration, rien de publié pour l’instant.
 7. **Cybersécurité et gestion des risques** — Supervision de la sécurité, durcissement et workflows IA attentifs aux risques. Preuve : supervision des réseaux et de la sécurité ; en-têtes de sécurité sur chaque site.
 8. **Infrastructure cloud et services gérés** — Déploiements cloud, bases de données et serveurs maintenus en ligne et observables. Preuve : sites en production sur Vercel avec Postgres ; administration de serveurs et d’IIS.
-9. **Infogérance et support informatique** — Gérer l’informatique d’une entreprise : support, systèmes, politique, fournisseurs et budgets. Preuve : administration système, politique informatique et gestion des prestataires.
+9. **Infogérance et support informatique** — Gérer l’informatique d’une entreprise : support, systèmes, politique, fournisseurs et budgets. Preuve : certification CompTIA A+ ; administration système, politique informatique et gestion des prestataires.
 10. **Intégration de vidéosurveillance** — Systèmes de caméras IP, contrôle d’accès et visionnage à distance reliés au réseau. Preuve : vidéosurveillance, caméras IP, lecteurs de badges et interphones installés sur le terrain.
 11. **Câblage structuré et installation réseau** — Cat5/Cat6 et fibre, LAN et Wi-Fi, panneaux de brassage, chaque liaison testée. Preuve : câblage de bâtiments commerciaux neufs.
 12. **Recherche et développement** — Agents, outils et prototypes testés en public avant d’arriver chez un client. Preuve : des expériences publiques sur GitHub.
@@ -148,7 +150,7 @@ Chaque domaine indique le travail qui le prouve ; quand il n’y a encore rien �
 Midnight Ghost est AI Workflow Designer et le créateur des chaînes bilingues de balades nocturnes Midnight Ghost (anglais) et Fantôme de Minuit (français).
 
 **Le parcours de compétences Midnight Ghost est-il une certification officielle ?**
-Non. C’est un parcours auto-évalué, inspiré des échelles de certification informatique par niveaux comme celles de CompTIA. Il n’est délivré ni par CompTIA ni par aucun organisme d’examen.
+Non. C’est un parcours auto-évalué, inspiré des échelles de certification informatique par niveaux comme celles de CompTIA. Il n’est délivré ni par CompTIA ni par aucun organisme d’examen. Par ailleurs, Midnight Ghost détient la vraie certification CompTIA A+, indiquée dans la section Expérience.
 
 **Quels métiers de l’IA vont au-delà de l’écriture de prompts ?**
 AI Engineer, Agent Engineer, Retrieval (RAG) Engineer, LLMOps Engineer, AI Evaluation Engineer, AI Red Teamer, AI Solutions Architect, Forward Deployed Engineer, AI Product Manager, AI Workflow Designer et AI Governance Lead, entre autres.

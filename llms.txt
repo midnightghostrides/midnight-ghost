@@ -2,7 +2,7 @@
 
 > Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French). This site is a portfolio in English and French: a self-assessed four-tier skills pathway backed by real project evidence, the millennial path from C and C++ to AI agents, 16 AI job titles beyond prompt writing, a brand case study, and fifteen years of hands-on IT experience.
 
-Important: the skills pathway is modelled on tiered IT certification ladders such as CompTIA's, but it is self-assessed. It is not an official certification and is not issued by CompTIA or any exam body.
+Important: the skills pathway is modelled on tiered IT certification ladders such as CompTIA's, but it is self-assessed. It is not an official certification and is not issued by CompTIA or any exam body. Separately, Midnight Ghost holds the real CompTIA A+ certification (hardware, operating systems, networking, troubleshooting, security).
 
 ## Portfolio
 
@@ -12,7 +12,7 @@ Important: the skills pathway is modelled on tiered IT certification ladders suc
 - [The generation](https://midnight-ghost.vercel.app/#generation): millennials who learned on C and C++ and now work with AI
 - [AI roles](https://midnight-ghost.vercel.app/#roles): AI job titles that are more than prompt writing
 - [Case study](https://midnight-ghost.vercel.app/#case): the Midnight Ghost bilingual brand, from brief to live channels
-- [Experience](https://midnight-ghost.vercel.app/#experience): 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends, a credit on Grand Theft Auto VI, and AI workflow design
+- [Experience](https://midnight-ghost.vercel.app/#experience): CompTIA A+ certified; 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends, a credit on Grand Theft Auto VI, and AI workflow design
 - [Services](https://midnight-ghost.vercel.app/#services): thirteen practice areas, from AI engineering, web and app development and game development to cloud, cybersecurity, IT support, CCTV and structured cabling
 - [FAQ](https://midnight-ghost.vercel.app/#faq)
 - [Contact](https://midnight-ghost.vercel.app/#contact): contact form for projects, job offers, collaborations and channel questions; replies by email

@@ -111,6 +111,8 @@ Brand palette: Night #12102A · Ghost #ECEBF7 · Lilac #9D8CFF · Moon #F2DFA4.
 
 ## Experience: hands-on IT before the AI layer
 
+**CompTIA A+ certified.** The foundation under everything else: PC and mobile hardware, operating systems, networking, virtualisation and cloud basics, troubleshooting, security and operational procedures.
+
 More than fifteen years of practical IT came before Midnight Ghost. Roles are described by the work done; employers are not named.
 
 - AI & automation · AI Workflow Designer — Midnight Ghost · Fantôme de Minuit, bilingual channels. Directs AI agents to design, build and publish a two-language brand, from graphics generated in code to fully configured channels, with a human review at every account step. Skills: AI agents, MCP tools, Python → SVG → PNG, Brand systems, Automation.
@@ -136,7 +138,7 @@ Each area names the work behind it; where there is nothing to show yet, it says 
 6. **AI Music, Voice & Audio** — Generative music and voice pipelines for products and video. Status: exploring, nothing published yet.
 7. **Cybersecurity & Risk Management** — Security monitoring, hardening and risk-aware AI workflows. Evidence: network and security monitoring work; security headers on every site.
 8. **Cloud Infrastructure & Managed Services** — Cloud deployments, databases and servers kept online and observable. Evidence: production sites on Vercel with Postgres; server and IIS administration.
-9. **IT Outsourcing & Managed Support** — Running a company’s IT: support, systems, policy, vendors and budgets. Evidence: system administration, IT policy and contractor management.
+9. **IT Outsourcing & Managed Support** — Running a company’s IT: support, systems, policy, vendors and budgets. Evidence: CompTIA A+ certified; system administration, IT policy and contractor management.
 10. **CCTV & Surveillance Integration** — IP camera systems, access control and remote viewing tied into the network. Evidence: CCTV, IP cameras, card readers and intercoms installed in the field.
 11. **Structured Cabling & Network Installation** — Cat5/Cat6 and fibre, LAN and Wi-Fi, patch panels, every run tested. Evidence: cabling for new commercial buildings.
 12. **Research & Development** — Agents, tools and prototypes tried in the open before they reach a client. Evidence: public experiments on GitHub.
@@ -148,7 +150,7 @@ Each area names the work behind it; where there is nothing to show yet, it says 
 Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French).
 
 **Is the Midnight Ghost credential pathway an official certification?**
-No. It is a self-assessed pathway modelled on tiered IT certification ladders such as CompTIA's. It is not issued by CompTIA or any exam body.
+No. It is a self-assessed pathway modelled on tiered IT certification ladders such as CompTIA's. It is not issued by CompTIA or any exam body. Separately, Midnight Ghost holds the real CompTIA A+ certification, listed under Experience.
 
 **Which AI jobs are more than prompt writing?**
 AI Engineer, Agent Engineer, Retrieval (RAG) Engineer, LLMOps Engineer, AI Evaluation Engineer, AI Red Teamer, AI Solutions Architect, Forward Deployed Engineer, AI Product Manager, AI Workflow Designer and AI Governance Lead, among others.
