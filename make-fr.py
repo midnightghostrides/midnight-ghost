@@ -170,6 +170,8 @@ s = swap(s, [
     ("<span>YouTube EN:", "<span>YouTube anglais :"),
     ("<span>YouTube FR:", "<span>YouTube français :"),
     ('<span><a href="/fr/" lang="fr" hreflang="fr">Version française</a></span>', '<span><a href="/" lang="en" hreflang="en">English version</a></span>'),
+    ('<span>GitHub: <a href="https://github.com/midnightghostrides">', '<span>GitHub : <a href="https://github.com/midnightghostrides">'),
+    ('<span>Site: <a href="https://midnightghostrides.github.io">', '<span>Site web : <a href="https://midnightghostrides.github.io">'),
     ('<span>Updated <time datetime="2026-12-11">11 December 2026</time></span>', '<span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>'),
     # script text
     ("${t.ok?'Demonstrated':'In progress'}</span></div>`).join('');", "${t.ok?'Démontré':'En cours'}</span></div>`).join('');"),
