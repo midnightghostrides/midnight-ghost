@@ -17,6 +17,11 @@ Important: the skills pathway is modelled on tiered IT certification ladders suc
 - [FAQ](https://midnight-ghost.vercel.app/#faq)
 - [Contact](https://midnight-ghost.vercel.app/#contact): contact form for projects, job offers, collaborations and channel questions; replies by email
 
+## Elsewhere
+
+- [GitHub profile](https://github.com/midnightghostrides): projects, services and experience
+- [Personal site](https://midnightghostrides.github.io)
+
 ## Channels
 
 - [Midnight Ghost on YouTube (English)](https://www.youtube.com/@midnightghostrides)
