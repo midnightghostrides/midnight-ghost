@@ -124,6 +124,24 @@ Plus de quinze ans d’informatique pratique ont précédé Midnight Ghost. Les 
 
 Formation : formation universitaire technique en informatique.
 
+## Services : treize domaines d’intervention
+
+Chaque domaine indique le travail qui le prouve ; quand il n’y a encore rien à montrer, il le dit.
+
+1. **Systèmes intelligents et ingénierie IA** — Des modèles et des agents IA intégrés à de vrais workflows : encadrés, relus par un humain et mesurés. Preuve : la marque Midnight Ghost, construite par des agents IA via des outils MCP.
+2. **Plateformes numériques et ingénierie produit** — Des plateformes modernes conçues pour la vitesse, l’accessibilité et un entretien simple. Preuve : une plateforme de restaurant avec réservations, tableau du gérant et factures.
+3. **Développement web** — Des sites rapides, accessibles et bien référencés, en plusieurs langues, livrés avec leur documentation. Preuve : ce site bilingue, avec hreflang, JSON-LD et llms.txt.
+4. **Développement d’applications** — Des applications web, des outils internes aux produits destinés aux clients. Preuve : un système de réservation avec espace client et factures PDF.
+5. **Développement de jeux** — Frameworks de serveurs multijoueurs, systèmes de gameplay et exploitation en direct. Preuve : des serveurs de jeu de rôle FiveM et un crédit sur Grand Theft Auto VI.
+6. **Musique, voix et audio par IA** — Des chaînes de génération de musique et de voix pour les produits et la vidéo. Statut : en exploration, rien de publié pour l’instant.
+7. **Cybersécurité et gestion des risques** — Supervision de la sécurité, durcissement et workflows IA attentifs aux risques. Preuve : supervision des réseaux et de la sécurité ; en-têtes de sécurité sur chaque site.
+8. **Infrastructure cloud et services gérés** — Déploiements cloud, bases de données et serveurs maintenus en ligne et observables. Preuve : sites en production sur Vercel avec Postgres ; administration de serveurs et d’IIS.
+9. **Infogérance et support informatique** — Gérer l’informatique d’une entreprise : support, systèmes, politique, fournisseurs et budgets. Preuve : administration système, politique informatique et gestion des prestataires.
+10. **Intégration de vidéosurveillance** — Systèmes de caméras IP, contrôle d’accès et visionnage à distance reliés au réseau. Preuve : vidéosurveillance, caméras IP, lecteurs de badges et interphones installés sur le terrain.
+11. **Câblage structuré et installation réseau** — Cat5/Cat6 et fibre, LAN et Wi-Fi, panneaux de brassage, chaque liaison testée. Preuve : câblage de bâtiments commerciaux neufs.
+12. **Recherche et développement** — Agents, outils et prototypes testés en public avant d’arriver chez un client. Preuve : des expériences publiques sur GitHub.
+13. **Conseil en stratégie et technologie** — Des conseils indépendants des fournisseurs sur les feuilles de route, les besoins et les budgets. Preuve : besoins, coûts et délais des systèmes définis avec les responsables.
+
 ## Questions fréquentes
 
 **Qui est Midnight Ghost ?**

@@ -179,6 +179,14 @@ tr.grp td{font-family:Fraunces,serif;font-size:19px;color:var(--lilac);padding-t
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
 .tags li{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute);background:var(--card)}
 @media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
+.svcs{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.svc .no{font-family:Fraunces,serif;font-weight:700;font-size:15px;color:var(--moon)}
+.svc h3{margin:0;font-family:Fraunces,serif;font-size:18px;line-height:1.3}
+.svc p{margin:0;font-size:15px;color:var(--mute)}
+.svc .proof{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+.svc.soon{border-style:dashed}
+.svc.soon .no{color:var(--lilac)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
 .faq summary{font-family:Fraunces,serif;font-size:19px;font-weight:700;cursor:pointer;line-height:1.25}
 .faq p{margin:10px 0 0;color:var(--mute);font-size:15px}
@@ -209,7 +217,7 @@ tr.grp td{font-family:Fraunces,serif;font-size:19px;color:var(--lilac);padding-t
 .lang a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 10px;min-width:40px;text-align:center}
 .lang a[aria-current]{background:var(--moon);color:var(--bg)}
 .lang a:not([aria-current]):hover{color:var(--ink);background:var(--card)}
-@media(max-width:860px){
+@media(max-width:1180px){
  html{scroll-padding-top:116px}
  nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:0}
  nav .brand{grid-column:1;grid-row:1;margin:0}
@@ -234,7 +242,7 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><use href="#rider"></use></svg>Midnight Ghost</a>
-  <div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
   <div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>
 </div></nav>
 
@@ -320,7 +328,27 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
   <p class="fine">Technical university education in IT. Roles are described by the work done; employers are not named.</p>
 </div></section>
 
-<section class="band dark" id="faq"><div class="wrap">
+<section class="band dark" id="services"><div class="wrap">
+  <h2>Services: thirteen practice areas</h2>
+  <p class="lead" style="margin-top:14px">From AI engineering down to the cable in the wall. Each area names the work behind it; where there is nothing to show yet, it says so.</p>
+  <ol class="svcs">
+    <li class="svc"><span class="no">01</span><h3>Intelligent Systems &amp; AI Engineering</h3><p>AI models and agents built into real workflows: governed, reviewed by a human and measured.</p><p class="proof">Evidence: the Midnight Ghost brand, built by AI agents through MCP tools.</p></li>
+    <li class="svc"><span class="no">02</span><h3>Digital Platforms &amp; Product Engineering</h3><p>Modern platforms designed for speed, accessibility and easy upkeep.</p><p class="proof">Evidence: a restaurant platform with bookings, an owner board and invoices.</p></li>
+    <li class="svc"><span class="no">03</span><h3>Web Development</h3><p>Fast, accessible, search-ready sites in several languages, handed over with documentation.</p><p class="proof">Evidence: this bilingual site, with hreflang, JSON-LD and llms.txt.</p></li>
+    <li class="svc"><span class="no">04</span><h3>Application Development</h3><p>Web applications, from internal tools to customer-facing products.</p><p class="proof">Evidence: a booking system with guest self-service and PDF invoices.</p></li>
+    <li class="svc"><span class="no">05</span><h3>Game Development</h3><p>Multiplayer server frameworks, gameplay systems and live operations.</p><p class="proof">Evidence: FiveM roleplay servers and a Grand Theft Auto VI credit.</p></li>
+    <li class="svc soon"><span class="no">06</span><h3>AI Music, Voice &amp; Audio</h3><p>Generative music and voice pipelines for products and video.</p><p class="proof">Status: exploring, nothing published yet.</p></li>
+    <li class="svc"><span class="no">07</span><h3>Cybersecurity &amp; Risk Management</h3><p>Security monitoring, hardening and risk-aware AI workflows.</p><p class="proof">Evidence: network and security monitoring work; security headers on every site.</p></li>
+    <li class="svc"><span class="no">08</span><h3>Cloud Infrastructure &amp; Managed Services</h3><p>Cloud deployments, databases and servers kept online and observable.</p><p class="proof">Evidence: production sites on Vercel with Postgres; server and IIS administration.</p></li>
+    <li class="svc"><span class="no">09</span><h3>IT Outsourcing &amp; Managed Support</h3><p>Running a company’s IT: support, systems, policy, vendors and budgets.</p><p class="proof">Evidence: system administration, IT policy and contractor management.</p></li>
+    <li class="svc"><span class="no">10</span><h3>CCTV &amp; Surveillance Integration</h3><p>IP camera systems, access control and remote viewing tied into the network.</p><p class="proof">Evidence: CCTV, IP cameras, card readers and intercoms installed in the field.</p></li>
+    <li class="svc"><span class="no">11</span><h3>Structured Cabling &amp; Network Installation</h3><p>Cat5/Cat6 and fibre, LAN and Wi-Fi, patch panels, every run tested.</p><p class="proof">Evidence: cabling for new commercial buildings.</p></li>
+    <li class="svc"><span class="no">12</span><h3>Research &amp; Development</h3><p>Agents, tools and prototypes tried in the open before they reach a client.</p><p class="proof">Evidence: public experiments on GitHub.</p></li>
+    <li class="svc"><span class="no">13</span><h3>Business &amp; Technology Advisory</h3><p>Vendor-neutral advice on roadmaps, requirements and budgets.</p><p class="proof">Evidence: system requirements, costs and timelines agreed with managers.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
   <h2>Questions people ask</h2>
   <div class="faq">
     <details open=""><summary>Who is Midnight Ghost?</summary><p>Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French). This portfolio shows the brand and channel work behind them.</p></details>
@@ -331,7 +359,7 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
   </div>
 </div></section>
 
-<section class="band" id="contact"><div class="wrap contact">
+<section class="band dark" id="contact"><div class="wrap contact">
   <div>
     <h2>Get in touch</h2>
     <p class="lead" style="margin-top:14px">For AI workflow projects, brand work, collaborations or channel questions, send a message. It goes straight to Midnight Ghost's inbox, and replies come by email, usually within a few days.</p>

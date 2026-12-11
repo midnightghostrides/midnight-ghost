@@ -113,8 +113,8 @@ s = s[:i] + "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "
 
 # ---------- page text ----------
 s = swap(s, [
-    ('<div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
-     '<div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#experience">Expérience</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
+    ('<div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
+     '<div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
     ('<div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>',
      '<div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>'),
     ("AI workflow and brand systems. A millennial path that started with C and C++ and now runs through AI agents.", "Workflows IA et systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA."),
@@ -208,6 +208,16 @@ s = block(s, '<section class="band" id="experience">', "</div></section>", f'''<
   <p class="fine">Formation universitaire technique en informatique. Les rôles sont décrits par le travail accompli ; les employeurs ne sont pas nommés.</p>
 </div></section>''')
 
+# ---------- services ----------
+from svc_data import FR as SVC_FR, cards as svc_cards
+s = block(s, '<section class="band dark" id="services">', "</div></section>", f'''<section class="band dark" id="services"><div class="wrap">
+  <h2>Services : treize domaines d’intervention</h2>
+  <p class="lead" style="margin-top:14px">De l’ingénierie IA jusqu’au câble dans le mur. Chaque domaine indique le travail qui le prouve ; quand il n’y a encore rien à montrer, il le dit.</p>
+  <ol class="svcs">
+{svc_cards(SVC_FR)}
+  </ol>
+</div></section>''')
+
 # the FAQ block
 faq_html = "\n".join(f"    <details open><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 s = block(s, '<div class="faq">\n', "\n  </div>\n</div></section>", '<div class="faq">\n' + faq_html + "\n  </div>\n</div></section>")
@@ -226,7 +236,7 @@ s = block(s, "const route=[", "];", """const route=[["A","Brief","Des balades de
 s = block(s, "const facts=[", "];", """const facts=[["2","chaînes, une par langue"],["5","modèles Canva"],["31","mots-clés de chaîne"],["4","couleurs de marque"]];""")
 s = block(s, "const sw=[", "];", """const sw=[["#12102A","Nuit"],["#ECEBF7","Fantôme"],["#9D8CFF","Lilas"],["#F2DFA4","Lune"]];""")
 
-leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
+leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:
     sys.exit(f"make-fr: English text left: {leftover}")
 (HERE / "src-fr.html").write_text(s, encoding="utf-8", newline="\n")

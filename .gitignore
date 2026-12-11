@@ -2,3 +2,4 @@
 *.raw.html
 src-fr.html
 og-fr.html
+__pycache__/

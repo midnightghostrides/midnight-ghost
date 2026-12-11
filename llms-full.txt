@@ -124,6 +124,24 @@ More than fifteen years of practical IT came before Midnight Ghost. Roles are de
 
 Education: technical university education in IT.
 
+## Services: thirteen practice areas
+
+Each area names the work behind it; where there is nothing to show yet, it says so.
+
+1. **Intelligent Systems & AI Engineering** — AI models and agents built into real workflows: governed, reviewed by a human and measured. Evidence: the Midnight Ghost brand, built by AI agents through MCP tools.
+2. **Digital Platforms & Product Engineering** — Modern platforms designed for speed, accessibility and easy upkeep. Evidence: a restaurant platform with bookings, an owner board and invoices.
+3. **Web Development** — Fast, accessible, search-ready sites in several languages, handed over with documentation. Evidence: this bilingual site, with hreflang, JSON-LD and llms.txt.
+4. **Application Development** — Web applications, from internal tools to customer-facing products. Evidence: a booking system with guest self-service and PDF invoices.
+5. **Game Development** — Multiplayer server frameworks, gameplay systems and live operations. Evidence: FiveM roleplay servers and a Grand Theft Auto VI credit.
+6. **AI Music, Voice & Audio** — Generative music and voice pipelines for products and video. Status: exploring, nothing published yet.
+7. **Cybersecurity & Risk Management** — Security monitoring, hardening and risk-aware AI workflows. Evidence: network and security monitoring work; security headers on every site.
+8. **Cloud Infrastructure & Managed Services** — Cloud deployments, databases and servers kept online and observable. Evidence: production sites on Vercel with Postgres; server and IIS administration.
+9. **IT Outsourcing & Managed Support** — Running a company’s IT: support, systems, policy, vendors and budgets. Evidence: system administration, IT policy and contractor management.
+10. **CCTV & Surveillance Integration** — IP camera systems, access control and remote viewing tied into the network. Evidence: CCTV, IP cameras, card readers and intercoms installed in the field.
+11. **Structured Cabling & Network Installation** — Cat5/Cat6 and fibre, LAN and Wi-Fi, patch panels, every run tested. Evidence: cabling for new commercial buildings.
+12. **Research & Development** — Agents, tools and prototypes tried in the open before they reach a client. Evidence: public experiments on GitHub.
+13. **Business & Technology Advisory** — Vendor-neutral advice on roadmaps, requirements and budgets. Evidence: system requirements, costs and timelines agreed with managers.
+
 ## FAQ
 
 **Who is Midnight Ghost?**
