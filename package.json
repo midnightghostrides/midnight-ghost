@@ -1,0 +1,8 @@
+{
+  "name": "midnight-ghost",
+  "private": true,
+  "description": "Midnight Ghost portfolio (static) + game leaderboard API",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

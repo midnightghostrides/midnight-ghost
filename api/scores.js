@@ -1,0 +1,68 @@
+// MIDNIGHT GHOST RIDE · global leaderboard
+// GET  /api/scores            -> { top: [{ name, score }] }   (best score per player, top 10)
+// POST /api/scores {name, score, ms}  -> { top, rank }
+// Data: one JSON file in a private Vercel Blob store; writes use ETag checks (ifMatch) and retry.
+const { get, put } = require("@vercel/blob");
+
+const FILE = "mgr/leaderboard.json";
+const KEEP = 100;            // players kept on file
+const SHOW = 10;             // players returned
+const MAX_SPEED = 560;       // px/s, same as the game: score can't grow faster than this allows
+
+function cors(res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Cache-Control", "no-store");
+}
+function cleanName(n) {
+  if (typeof n !== "string") return null;
+  n = n.normalize("NFC").replace(/[^\p{L}\p{N} _.\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 12);
+  return n.length >= 2 ? n : null;
+}
+async function load() {
+  const r = await get(FILE, { access: "private", useCache: false }).catch(e => { if (e && e.name === "BlobNotFoundError") return null; throw e; });
+  if (!r || r.statusCode !== 200) return { data: { players: {} }, etag: null };
+  const text = await new Response(r.stream).text();
+  let data; try { data = JSON.parse(text); } catch (e) { data = { players: {} }; }
+  return { data, etag: r.blob.etag };
+}
+const top = data => Object.values(data.players).sort((a, b) => b.score - a.score || a.at - b.at).slice(0, SHOW).map(p => ({ name: p.name, score: p.score }));
+
+module.exports = async (req, res) => {
+  cors(res);
+  if (req.method === "OPTIONS") return res.status(204).end();
+  try {
+    if (req.method === "GET") { const { data } = await load(); return res.status(200).json({ top: top(data) }); }
+    if (req.method !== "POST") return res.status(405).json({ error: "method" });
+
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const name = cleanName(body.name), score = Math.floor(Number(body.score)), ms = Number(body.ms);
+    if (!name) return res.status(400).json({ error: "name" });
+    if (!Number.isFinite(score) || score < 1 || score > 500000) return res.status(400).json({ error: "score" });
+    // plausibility: distance/10 at top speed for the run time, plus slack
+    if (!Number.isFinite(ms) || score > (ms / 1000) * (MAX_SPEED / 10) * 1.15 + 60) return res.status(400).json({ error: "implausible" });
+
+    const key = name.toLocaleLowerCase();
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const { data, etag } = await load();
+      const cur = data.players[key];
+      if (cur && cur.score >= score) { const t = top(data); return res.status(200).json({ top: t, rank: t.findIndex(p => p.name.toLocaleLowerCase() === key) + 1 || null, improved: false }); }
+      data.players[key] = { name, score, at: Date.now() };
+      const ranked = Object.entries(data.players).sort((a, b) => b[1].score - a[1].score).slice(0, KEEP);
+      data.players = Object.fromEntries(ranked);
+      try {
+        await put(FILE, JSON.stringify(data), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true, ...(etag ? { ifMatch: etag } : {}) });
+        const t = top(data);
+        return res.status(200).json({ top: t, rank: t.findIndex(p => p.name.toLocaleLowerCase() === key) + 1 || null, improved: true });
+      } catch (e) {
+        if (e && e.name === "BlobPreconditionFailedError") continue;   // someone else wrote first: reload and retry
+        throw e;
+      }
+    }
+    return res.status(409).json({ error: "busy" });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: "server" });
+  }
+};
