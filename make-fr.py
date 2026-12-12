@@ -113,19 +113,24 @@ def play_fr(s):
 
 
 MERCH_FR = {
-    "<h2>Merch: Drop 01</h2>": "<h2>Merch : Drop 01</h2>",
-    "Design preview of the first Midnight Ghost drop, every piece in black and white. Tap a colour to switch. Not on sale yet: the shop opens soon.":
-        "Aperçu du premier drop Midnight Ghost, chaque pièce en noir et en blanc. Touche une couleur pour changer. Pas encore en vente : la boutique ouvre bientôt.",
+    '<h2>Merch: Drop 01</h2>': '<h2>Merch : Drop 01</h2>',
+    'Design preview of the first Midnight Ghost drop: hoodie, tees, joggers, beanie and socks. Tap the small pictures to see each piece on a model, front, back and side. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodie, t-shirts, jogging, bonnet et chaussettes. Touche les petites images pour voir chaque pièce portée, de face, de dos et de profil. Pas encore en vente : la boutique ouvre bientôt.',
     '<h3 class="mh">Channel</h3>': '<h3 class="mh">La chaîne</h3>',
     '<h3 class="mh">Game: Midnight Ghost Ride</h3>': '<h3 class="mh">Le jeu : Midnight Ghost Ride</h3>',
-    "Pixel ghost and MIDNIGHT GHOST on the chest.": "Fantôme pixel et MIDNIGHT GHOST sur la poitrine.",
-    "Same print, heavyweight fleece, kangaroo pocket.": "Même impression, molleton épais, poche kangourou.",
-    "Cuffed knit with the round rider patch: ghost on a bike under the moon.": "Bonnet à revers avec l’écusson rond : le fantôme à vélo sous la lune.",
-    "All-over ghosts, moons and bikes, cyan and pink cuff stripes.": "Fantômes, lunes et vélos partout, rayures cyan et rose au revers.",
-    "Pixel rider and MIDNIGHT GHOST RIDE, straight from the game.": "Le cycliste pixel et MIDNIGHT GHOST RIDE, tout droit sortis du jeu.",
-    "Game badge: neon skyline, rider, and the dare: bet you can't hit 500.": "Badge du jeu : ville néon, cycliste et le défi : bet you can't hit 500.",
-    "Design previews on generated models. Print files are ready for print-on-demand.": "Aperçus de design sur des modèles générés. Les fichiers d’impression sont prêts pour l’impression à la demande.",
+    'Design previews. Print files are ready for print-on-demand.': 'Aperçus de design. Les fichiers d’impression sont prêts pour l’impression à la demande.',
+    'Heavyweight black fleece. Pixel ghost on the chest, the night-ride skyline on the back, rider mark on the side.': 'Molleton noir épais. Fantôme pixel sur la poitrine, la ville de nuit dans le dos, le logo du cycliste sur le côté.',
+    'Pixel ghost and MIDNIGHT GHOST on the chest, woven neck label. The black one carries the skyline on the back.': 'Fantôme pixel et MIDNIGHT GHOST sur la poitrine, étiquette tissée au col. Le noir porte la ville de nuit dans le dos.',
+    'Black joggers with the ghost-on-a-bike mark running down the leg.': 'Jogging noir avec le fantôme à vélo le long de la jambe.',
+    'Cuffed knit with the round rider patch: ghost on a bike under the moon.': 'Bonnet à revers avec l’écusson rond : le fantôme à vélo sous la lune.',
+    'All-over ghosts, moons and bikes, cyan and pink cuff stripes.': 'Fantômes, lunes et vélos partout, rayures cyan et rose au revers.',
+    "Game badge on the chest or the back: neon skyline, rider, and the dare: bet you can't hit 500.": "Badge du jeu sur la poitrine ou dans le dos : ville néon, cycliste et le défi : bet you can't hit 500.",
+    'Pixel rider and MIDNIGHT GHOST RIDE, straight from the game.': 'Le cycliste pixel et MIDNIGHT GHOST RIDE, tout droit sortis du jeu.',
+    '"mcol">Black · White<': '"mcol">Noir · Blanc<',
+    '"mcol">White · Black<': '"mcol">Blanc · Noir<',
+    '"mcol">Black<': '"mcol">Noir<',
 }
+
+MERCH_VIEWS_FR = {'On model': 'Porté', 'Front': 'Face', 'Back': 'Dos', 'Side': 'Profil', 'Walking': 'En marche', 'Seated': 'Assise', 'Detail': 'Détail', 'Black': 'Noir', 'White': 'Blanc', 'Black, back': 'Noir, dos', 'White, walking': 'Blanc, en marche'}
 
 
 def merch_fr(s):
@@ -137,7 +142,8 @@ def merch_fr(s):
         if part.count(en) < 1:
             sys.exit(f"make-fr: merch string not found: {en[:60]!r}")
         part = part.replace(en, T(frx))
-    part = part.replace(">Black</label>", ">Noir</label>").replace(">White</label>", ">Blanc</label>").replace(" in black\"", " en noir\"").replace(" in white\"", " en blanc\"")
+    for en, frx in MERCH_VIEWS_FR.items():
+        part = part.replace(f'title="{en}"', f'title="{frx}"').replace(f'class="vh">{en}<', f'class="vh">{frx}<').replace(f', {en.lower()}"', f', {frx.lower()}"')
     return s[:i] + part + s[j:]
 
 
