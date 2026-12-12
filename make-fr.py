@@ -112,6 +112,35 @@ def play_fr(s):
     return s[:i] + part + s[j:]
 
 
+MERCH_FR = {
+    "<h2>Merch: Drop 01</h2>": "<h2>Merch : Drop 01</h2>",
+    "Design preview of the first Midnight Ghost drop, every piece in black and white. Tap a colour to switch. Not on sale yet: the shop opens soon.":
+        "Aperçu du premier drop Midnight Ghost, chaque pièce en noir et en blanc. Touche une couleur pour changer. Pas encore en vente : la boutique ouvre bientôt.",
+    '<h3 class="mh">Channel</h3>': '<h3 class="mh">La chaîne</h3>',
+    '<h3 class="mh">Game: Midnight Ghost Ride</h3>': '<h3 class="mh">Le jeu : Midnight Ghost Ride</h3>',
+    "Pixel ghost and MIDNIGHT GHOST on the chest.": "Fantôme pixel et MIDNIGHT GHOST sur la poitrine.",
+    "Same print, heavyweight fleece, kangaroo pocket.": "Même impression, molleton épais, poche kangourou.",
+    "Cuffed knit with the round rider patch: ghost on a bike under the moon.": "Bonnet à revers avec l’écusson rond : le fantôme à vélo sous la lune.",
+    "All-over ghosts, moons and bikes, cyan and pink cuff stripes.": "Fantômes, lunes et vélos partout, rayures cyan et rose au revers.",
+    "Pixel rider and MIDNIGHT GHOST RIDE, straight from the game.": "Le cycliste pixel et MIDNIGHT GHOST RIDE, tout droit sortis du jeu.",
+    "Game badge: neon skyline, rider, and the dare: bet you can't hit 500.": "Badge du jeu : ville néon, cycliste et le défi : bet you can't hit 500.",
+    "Design previews on generated models. Print files are ready for print-on-demand.": "Aperçus de design sur des modèles générés. Les fichiers d’impression sont prêts pour l’impression à la demande.",
+}
+
+
+def merch_fr(s):
+    i, j = s.find("<!-- merch:start -->"), s.find("<!-- merch:end -->")
+    if i < 0 or j < 0:
+        sys.exit("make-fr: merch block not found")
+    part = s[i:j]
+    for en, frx in MERCH_FR.items():
+        if part.count(en) < 1:
+            sys.exit(f"make-fr: merch string not found: {en[:60]!r}")
+        part = part.replace(en, T(frx))
+    part = part.replace(">Black</label>", ">Noir</label>").replace(">White</label>", ">Blanc</label>").replace(" in black\"", " en noir\"").replace(" in white\"", " en blanc\"")
+    return s[:i] + part + s[j:]
+
+
 # ---------- role data (shared by the table and the JSON-LD) ----------
 ROLES = [
     ["Construire"],
@@ -192,8 +221,8 @@ s = s[:i] + "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "
 
 # ---------- page text ----------
 s = swap(s, [
-    ('<div class="links"><a href="#pathway">Pathway</a><a href="#play">Play</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
-     '<div class="links"><a href="#pathway">Parcours</a><a href="#play">Jouer</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
+    ('<div class="links"><a href="#pathway">Pathway</a><a href="#play">Play</a><a href="#merch">Merch</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
+     '<div class="links"><a href="#pathway">Parcours</a><a href="#play">Jouer</a><a href="#merch">Boutique</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
     ('<div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>',
      '<div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>'),
     ("AI workflow and brand systems. A millennial path that started with C and C++ and now runs through AI agents. CompTIA A+ certified.", "Workflows IA et systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA. Certifié CompTIA A+."),
@@ -321,6 +350,7 @@ s = block(s, "const sw=[", "];", """const sw=[["#12102A","Nuit"],["#ECEBF7","Fan
 s = lab_fr(s)
 s = social_fr(s)
 s = play_fr(s)
+s = merch_fr(s)
 
 leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:
