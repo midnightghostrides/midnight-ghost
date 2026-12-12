@@ -110,7 +110,7 @@ ld = {"@context": "https://schema.org", "@graph": [
      "knowsAbout": ["Support informatique CompTIA A+ : matériel, systèmes d’exploitation, réseaux, dépannage et sécurité", "Conception de workflows IA", "Agents IA", "Model Context Protocol", "Systèmes d’identité de marque", "Optimisation de chaînes YouTube", "Publication bilingue anglais et français", "Design génératif par le code", "Infrastructure informatique", "Câblage réseau structuré", "Vidéosurveillance et contrôle d’accès", "Supervision réseau", "Administration de serveurs", "Développement de serveurs de jeu", "Développement de jeu AAA", "Graphisme", "C++", "C#"],
      "knowsLanguage": ["en", "fr"],
      "contactPoint": {"@type": "ContactPoint", "contactType": "demandes générales", "url": f"{BASE}/fr/#contact", "availableLanguage": ["French", "English"]},
-     "sameAs": ["https://www.youtube.com/@midnightghostrides", "https://www.youtube.com/@fantomedeminuitvelo", "https://github.com/midnightghostrides", "https://midnightghostrides.github.io"]},
+     "sameAs": ["https://www.youtube.com/@midnightghostrides", "https://www.youtube.com/@fantomedeminuitvelo", "https://www.tiktok.com/@midnightghostrides", "https://github.com/midnightghostrides", "https://midnightghostrides.github.io"]},
     {"@type": "DefinedTermSet", "@id": f"{BASE}/fr/#ai-roles", "name": "Métiers de l’IA au-delà de l’écriture de prompts", "url": f"{BASE}/fr/#roles", "inLanguage": "fr",
      "hasDefinedTerm": [{"@type": "DefinedTerm", "name": r[0], "description": r[1]} for r in ROLES if len(r) > 1]},
     {"@type": "FAQPage", "@id": f"{BASE}/fr/#faq", "inLanguage": "fr",
