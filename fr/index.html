@@ -132,7 +132,7 @@ tr.grp td{font-family:Fraunces,serif;font-size:19px;color:var(--lilac);padding-t
 .stop.end .dot{background:var(--moon);border-color:var(--moon);color:var(--bg)}
 .stop h3{font-size:18px;margin-bottom:6px}
 .stop p{font-size:14px;color:var(--mute)}
-.lab{margin-top:48px;padding-top:34px;border-top:1px solid var(--line)}.lab h3{font-size:26px;color:var(--ink)}.lab .lead{margin-top:10px}.lab video,.lab img{width:100%;display:block;border-radius:12px;border:1px solid color-mix(in srgb,var(--lilac) 35%,transparent);background:var(--deep)}.lab figure{margin:0}.lab figcaption{margin-top:7px;font-size:13px;line-height:1.45;color:var(--mute)}.lab figcaption b{display:block;color:var(--moon);font-weight:600}.lab .ba{margin-top:22px;max-width:900px}.lab .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;max-width:900px}.lab .stages img,.lab .stages video{aspect-ratio:16/9;height:auto;object-fit:cover}.lab .note{font-size:13px;color:var(--mute);margin-top:14px}.lab .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);gap:16px;margin-top:20px;max-width:900px;align-items:start}.lab .res .side{display:grid;gap:16px}.lab .h4{font-family:Fraunces,serif;font-size:20px;margin-top:38px;color:var(--ink)}@media (max-width:700px){.lab .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab .res{grid-template-columns:1fr}.lab .res .side{grid-template-columns:.55fr 1fr}}
+.social{margin-top:48px;padding-top:34px;border-top:1px solid var(--line)}.social h3{font-size:26px;color:var(--ink)}.social .lead{margin-top:10px}.social .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;max-width:900px}.social .sc{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:border-color .3s}.social a.sc:hover{border-color:var(--lilac)}.social .sc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.social .sc div{padding:12px 14px}.social .sc b{display:block;font-family:Fraunces,serif;font-size:18px}.social .sc span{font-size:14px;color:var(--mute)}.social .sc .h{display:inline-block;margin-top:6px;font-size:13px;color:var(--moon)}.social .soon{opacity:.75}@media (max-width:700px){.social .sgrid{grid-template-columns:1fr}}.lab{margin-top:48px;padding-top:34px;border-top:1px solid var(--line)}.lab h3{font-size:26px;color:var(--ink)}.lab .lead{margin-top:10px}.lab video,.lab img{width:100%;display:block;border-radius:12px;border:1px solid color-mix(in srgb,var(--lilac) 35%,transparent);background:var(--deep)}.lab figure{margin:0}.lab figcaption{margin-top:7px;font-size:13px;line-height:1.45;color:var(--mute)}.lab figcaption b{display:block;color:var(--moon);font-weight:600}.lab .ba{margin-top:22px;max-width:900px}.lab .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;max-width:900px}.lab .stages img,.lab .stages video{aspect-ratio:16/9;height:auto;object-fit:cover}.lab .note{font-size:13px;color:var(--mute);margin-top:14px}.lab .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);gap:16px;margin-top:20px;max-width:900px;align-items:start}.lab .res .side{display:grid;gap:16px}.lab .h4{font-family:Fraunces,serif;font-size:20px;margin-top:38px;color:var(--ink)}@media (max-width:700px){.lab .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab .res{grid-template-columns:1fr}.lab .res .side{grid-template-columns:.55fr 1fr}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:30px}
 .fact{border-top:2px solid var(--moon);padding-top:10px}
 .fact b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,3vw,36px);line-height:1.1}
@@ -220,7 +220,7 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><use href="#rider"></use></svg>Midnight Ghost</a>
-  <div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
   <div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>
 </div></nav>
 
@@ -312,6 +312,18 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
   </div>
   </div>
   <!-- lab:end -->
+  <!-- social:start -->
+  <div class="social" id="social">
+  <h3>Réseaux sociaux&nbsp;: là où roule le fantôme</h3>
+  <p class="lead">Les longues balades sur YouTube, les clips courts sur TikTok, et bientôt Instagram. Le même identifiant partout&nbsp;: @midnightghostrides.</p>
+  <div class="sgrid">
+    <a class="sc" href="https://www.youtube.com/@midnightghostrides"><img src="/social/youtube-en.jpg" alt="Midnight Ghost on YouTube" loading="lazy" width="640" height="360"><div><b>YouTube · anglais</b><span>Balades de nuit complètes et bandes 3D. Ride 001 est en ligne.</span><br><span class="h">@midnightghostrides</span></div></a>
+    <a class="sc" href="https://www.youtube.com/@fantomedeminuitvelo"><img src="/social/youtube-fr.jpg" alt="Fantôme de Minuit on YouTube" loading="lazy" width="640" height="360"><div><b>YouTube · français</b><span>La chaîne jumelle en français&nbsp;: Fantôme de Minuit.</span><br><span class="h">@fantomedeminuitvelo</span></div></a>
+    <a class="sc" href="https://www.tiktok.com/@midnightghostrides"><img src="/social/social-tiktok.jpg" alt="Midnight Ghost on TikTok" loading="lazy" width="640" height="360"><div><b>TikTok</b><span>Balades verticales courtes et clips 3D, signalés comme IA.</span><br><span class="h">@midnightghostrides</span></div></a>
+    <div class="sc soon"><img src="/social/social-instagram.jpg" alt="Midnight Ghost on Instagram, coming soon" loading="lazy" width="640" height="360"><div><b>Instagram · bientôt</b><span>Reels et carrousels des coulisses. Lancement bientôt.</span><br><span class="h">@midnightghostrides</span></div></div>
+  </div>
+  </div>
+  <!-- social:end -->
 </div></section>
 
 <section class="band" id="experience"><div class="wrap">

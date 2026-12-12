@@ -65,6 +65,28 @@ def lab_fr(s):
     return s[:i] + part + s[j:]
 
 
+SOCIAL_FR = {
+    "Social media: where the ghost rides": "Réseaux sociaux : là où roule le fantôme",
+    "Long rides on YouTube, short clips on TikTok, and soon Instagram. Same handle everywhere: @midnightghostrides.": "Les longues balades sur YouTube, les clips courts sur TikTok, et bientôt Instagram. Le même identifiant partout : @midnightghostrides.",
+    "<b>YouTube · English</b><span>Full night rides and 3D reels. Ride 001 is live.": "<b>YouTube · anglais</b><span>Balades de nuit complètes et bandes 3D. Ride 001 est en ligne.",
+    "<b>YouTube · French</b><span>The French twin channel: Fantôme de Minuit.": "<b>YouTube · français</b><span>La chaîne jumelle en français : Fantôme de Minuit.",
+    "Short vertical rides and 3D clips, AI-labelled.": "Balades verticales courtes et clips 3D, signalés comme IA.",
+    "<b>Instagram · coming soon</b><span>Reels and behind-the-scenes carousels. Launching soon.": "<b>Instagram · bientôt</b><span>Reels et carrousels des coulisses. Lancement bientôt.",
+}
+
+
+def social_fr(s):
+    i, j = s.find("<!-- social:start -->"), s.find("<!-- social:end -->")
+    if i < 0 or j < 0:
+        sys.exit("make-fr: social block not found")
+    part = s[i:j]
+    for en, frx in SOCIAL_FR.items():
+        if part.count(en) != 1:
+            sys.exit(f"make-fr: social string not found once: {en[:60]!r}")
+        part = part.replace(en, T(frx))
+    return s[:i] + part + s[j:]
+
+
 # ---------- role data (shared by the table and the JSON-LD) ----------
 ROLES = [
     ["Construire"],
@@ -145,8 +167,8 @@ s = s[:i] + "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "
 
 # ---------- page text ----------
 s = swap(s, [
-    ('<div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
-     '<div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
+    ('<div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
+     '<div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
     ('<div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>',
      '<div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>'),
     ("AI workflow and brand systems. A millennial path that started with C and C++ and now runs through AI agents. CompTIA A+ certified.", "Workflows IA et systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA. Certifié CompTIA A+."),
@@ -272,6 +294,7 @@ s = block(s, "const facts=[", "];", """const facts=[["2","chaînes, une par lang
 s = block(s, "const sw=[", "];", """const sw=[["#12102A","Nuit"],["#ECEBF7","Fantôme"],["#9D8CFF","Lilas"],["#F2DFA4","Lune"]];""")
 
 s = lab_fr(s)
+s = social_fr(s)
 
 leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:

@@ -13,6 +13,7 @@ Important: the skills pathway is modelled on tiered IT certification ladders suc
 - [AI roles](https://midnight-ghost.vercel.app/#roles): AI job titles that are more than prompt writing
 - [Case study](https://midnight-ghost.vercel.app/#case): the Midnight Ghost bilingual brand, from brief to live channels
 - [AI video lab](https://midnight-ghost.vercel.app/#lab): Ride 001, from a flat logo to a 3D ride, with before/after and six stages
+- [Social media](https://midnight-ghost.vercel.app/#social): YouTube EN @midnightghostrides, YouTube FR @fantomedeminuitvelo, TikTok @midnightghostrides, Instagram coming soon
 - [Experience](https://midnight-ghost.vercel.app/#experience): CompTIA A+ certified; 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends, a credit on Grand Theft Auto VI, and AI workflow design
 - [Services](https://midnight-ghost.vercel.app/#services): thirteen practice areas, from AI engineering, web and app development and game development to cloud, cybersecurity, IT support, CCTV and structured cabling
 - [FAQ](https://midnight-ghost.vercel.app/#faq)

@@ -122,6 +122,13 @@ Ride 001 a été réalisé de bout en bout par l’agent IA, puis refait. La pre
 
 Résultat : une bande 3D de 18 secondes, un Short vertical et des plans de coupe, avec musique et sons de nuit ElevenLabs. 28 images clés et 5 clips pour une bande.
 
+### Réseaux sociaux
+
+- YouTube (anglais) : https://www.youtube.com/@midnightghostrides
+- YouTube (français) : https://www.youtube.com/@fantomedeminuitvelo
+- TikTok : https://www.tiktok.com/@midnightghostrides
+- Instagram : bientôt
+
 ## Expérience : l’informatique de terrain avant la couche IA
 
 **Certifié CompTIA A+.** Le socle de tout le reste : matériel PC et mobile, systèmes d’exploitation, réseaux, bases de la virtualisation et du cloud, dépannage, sécurité et procédures opérationnelles.

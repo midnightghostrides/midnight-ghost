@@ -122,6 +122,13 @@ Ride 001 was made end to end by the AI agent, then rebuilt. The first version ke
 
 Result: an 18-second 3D reel, a vertical Short and b-roll, with ElevenLabs music and night sounds. 28 key frames and 5 clips for one reel.
 
+### Social media
+
+- YouTube (English): https://www.youtube.com/@midnightghostrides
+- YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
+- TikTok: https://www.tiktok.com/@midnightghostrides
+- Instagram: coming soon
+
 ## Experience: hands-on IT before the AI layer
 
 **CompTIA A+ certified.** The foundation under everything else: PC and mobile hardware, operating systems, networking, virtualisation and cloud basics, troubleshooting, security and operational procedures.
