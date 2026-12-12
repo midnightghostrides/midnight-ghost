@@ -115,8 +115,6 @@ def play_fr(s):
 MERCH_FR = {
     '<h2>Merch: Drop 01</h2>': '<h2>Merch : Drop 01</h2>',
     'Design preview of the first Midnight Ghost drop: hoodie, tees, joggers, beanie and socks. Tap the small pictures to see each piece on a model, front, back and side. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodie, t-shirts, jogging, bonnet et chaussettes. Touche les petites images pour voir chaque pièce portée, de face, de dos et de profil. Pas encore en vente : la boutique ouvre bientôt.',
-    '<h3 class="mh">Channel</h3>': '<h3 class="mh">La chaîne</h3>',
-    '<h3 class="mh">Game: Midnight Ghost Ride</h3>': '<h3 class="mh">Le jeu : Midnight Ghost Ride</h3>',
     'Design previews. Print files are ready for print-on-demand.': 'Aperçus de design. Les fichiers d’impression sont prêts pour l’impression à la demande.',
     'Heavyweight black fleece. Pixel ghost on the chest, the night-ride skyline on the back, rider mark on the side.': 'Molleton noir épais. Fantôme pixel sur la poitrine, la ville de nuit dans le dos, le logo du cycliste sur le côté.',
     'Pixel ghost and MIDNIGHT GHOST on the chest, woven neck label. The black one carries the skyline on the back.': 'Fantôme pixel et MIDNIGHT GHOST sur la poitrine, étiquette tissée au col. Le noir porte la ville de nuit dans le dos.',
