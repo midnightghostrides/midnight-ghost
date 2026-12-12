@@ -131,7 +131,7 @@ A playable endless night-ride game: https://midnight-ghost.vercel.app/ride/ (emb
 - YouTube (English): https://www.youtube.com/@midnightghostrides
 - YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
 - TikTok: https://www.tiktok.com/@midnightghostrides
-- Instagram: coming soon
+- Instagram: https://www.instagram.com/midnightghostrides/
 
 ## Experience: hands-on IT before the AI layer
 

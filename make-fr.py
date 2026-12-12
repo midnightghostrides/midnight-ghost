@@ -67,11 +67,11 @@ def lab_fr(s):
 
 SOCIAL_FR = {
     "Social media: where the ghost rides": "Réseaux sociaux : là où roule le fantôme",
-    "Long rides on YouTube, short clips on TikTok, and soon Instagram. Same handle everywhere: @midnightghostrides.": "Les longues balades sur YouTube, les clips courts sur TikTok, et bientôt Instagram. Le même identifiant partout : @midnightghostrides.",
+    "Long rides on YouTube, short clips on TikTok and Instagram. Same handle everywhere: @midnightghostrides.": "Les longues balades sur YouTube, les clips courts sur TikTok et Instagram. Le même identifiant partout : @midnightghostrides.",
     "<b>YouTube · English</b><span>Full night rides and 3D reels. Ride 001 is live.": "<b>YouTube · anglais</b><span>Balades de nuit complètes et bandes 3D. Ride 001 est en ligne.",
     "<b>YouTube · French</b><span>The French twin channel: Fantôme de Minuit.": "<b>YouTube · français</b><span>La chaîne jumelle en français : Fantôme de Minuit.",
     "Short vertical rides and 3D clips, AI-labelled.": "Balades verticales courtes et clips 3D, signalés comme IA.",
-    "<b>Instagram · coming soon</b><span>Reels and behind-the-scenes carousels. Launching soon.": "<b>Instagram · bientôt</b><span>Reels et carrousels des coulisses. Lancement bientôt.",
+    "<b>Instagram</b><span>Reels and behind-the-scenes carousels.": "<b>Instagram</b><span>Reels et carrousels des coulisses.",
 }
 
 
