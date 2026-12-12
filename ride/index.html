@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e27">
+<title>MIDNIGHT GHOST RIDE</title>
+<meta name="description" content="An endless night ride: jump the barriers, duck the bats, keep the ghost riding. By Midnight Ghost.">
+<meta property="og:title" content="MIDNIGHT GHOST RIDE">
+<meta property="og:description" content="Tap to ride. An endless neon night ride by Midnight Ghost.">
+<meta property="og:image" content="https://midnightghostrides.github.io/ride/promo/cover_1920x1080.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* ---------- PAGE: full-screen canvas, no scroll ---------- */
+  html,body{margin:0;height:100%;background:#0a0e27;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh}
+  #mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:2px solid #00f0ff;background:rgba(10,14,39,.7);color:#e8faff;font:20px/1 system-ui,sans-serif;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
+  #mute:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Midnight Ghost Ride game. Press Space or tap to jump, arrow down or swipe down to duck."></canvas>
+<button id="mute" type="button" aria-label="Mute sound" title="Mute (M)">🔊</button>
+<script>
+"use strict";
+/* =====================================================================
+   1. TUNING CONSTANTS  (logical pixels; the world is ~270 px tall)
+   ===================================================================== */
+const GRAVITY      = 2300;   // px/s² pulling the rider down
+const JUMP_FORCE   = 740;    // px/s initial jump velocity
+const JUMP_CUT     = 0.45;   // releasing jump early keeps this share of upward speed
+const FAST_FALL    = 2.2;    // gravity multiplier when holding duck in the air
+const START_SPEED  = 250;    // px/s world speed at start
+const MAX_SPEED    = 560;    // px/s cap
+const SPEED_STEP   = 7;      // px/s gained per second after the easy start
+const GHOST_STEP   = 22;     // extra speed at every 500-point "ghost mode"
+const SPAWN_MIN    = 0.95;   // s, shortest time between obstacles
+const SPAWN_MAX    = 1.9;    // s, longest time between obstacles
+const EASY_TIME    = 10;     // s of easy mode at the start
+const HITBOX       = 0.8;    // obstacles collide with 80% of their sprite
+const COYOTE       = 0.09;   // s you can still jump after leaving the ground
+const JUMP_BUFFER  = 0.12;   // s a jump press is remembered before landing
+const MILESTONE    = 500;    // points between ghost modes
+
+/* =====================================================================
+   2. PALETTE
+   ===================================================================== */
+const C = { navy:"#0a0e27", purple:"#6b2fd1", cyan:"#00f0ff", ghost:"#e8faff", red:"#ff3860",
+            deep:"#060818", violet:"#2a1470", plum:"#1a1150", road:"#0c1030", black:"#05060f", steel:"#3a3f66" };
+
+/* =====================================================================
+   3. SETUP: canvas, low-res pixel buffer, URL options
+   ===================================================================== */
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const buf = document.createElement("canvas");           // low-res world, upscaled for the pixel look
+const b = buf.getContext("2d");
+const Q = new URLSearchParams(location.search);
+const CAPTURE = Q.get("capture");                         // promo/export mode (see section 15)
+let VW = 420, VH = 270, SCALE = 1, GROUND = 224, DPR = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = CAPTURE ? +Q.get("w") : window.innerWidth;
+  const ch = CAPTURE ? +Q.get("h") : window.innerHeight;
+  canvas.width = Math.round(cw * (CAPTURE ? 1 : DPR));
+  canvas.height = Math.round(ch * (CAPTURE ? 1 : DPR));
+  if (CAPTURE) { canvas.style.width = cw + "px"; canvas.style.height = ch + "px"; }
+  // keep at least 420 logical px of road visible (portrait gets a tall sky instead)
+  // portrait phones: zoom in (320 px of road) and lift the road so the world fills the screen
+  const portrait = canvas.height > canvas.width * 1.15, minW = portrait ? 320 : 420;
+  SCALE = Q.get("vw") ? canvas.width / +Q.get("vw") : Math.min(canvas.width / minW, canvas.height / 270);   // ?vw= zooms promo shots
+  VW = Math.ceil(canvas.width / SCALE);
+  VH = Math.ceil(canvas.height / SCALE);
+  buf.width = VW; buf.height = VH;
+  GROUND = portrait && !CAPTURE ? Math.round(VH * 0.68) : VH - 46;
+  R.x = portrait && !CAPTURE ? 40 : 70;
+  buildWorld();
+}
+
+/* =====================================================================
+   4. SEEDED RANDOM (so promo renders are repeatable)
+   ===================================================================== */
+let seed = 1337;
+function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const rr = (a, z) => a + rnd() * (z - a);
+
+/* =====================================================================
+   5. OPTIONAL ASSETS from /assets (anything missing is drawn in code)
+   ===================================================================== */
+const IMG = {}, SND = {};
+let AVAILABLE = new Set();        // filled from assets.json (the list of files present in /assets)
+const IMG_FILES = { rider:"rider.png", barrier:"obstacle_barrier.png", cone:"obstacle_cone.png", bat:"obstacle_bat.png", drone:"obstacle_drone.png", city:"bg_city.png" };
+const SND_FILES = { jump:"jump.mp3", crash:"crash.mp3", point:"point.mp3", music:"music.mp3" };
+function loadManifest() {
+  if (Q.has("noassets")) return Promise.resolve();
+  return fetch("assets.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(l => { AVAILABLE = new Set(l); }).catch(() => {});
+}
+function loadImages() {
+  return loadManifest().then(() => Promise.all(Object.entries(IMG_FILES).filter(([, f]) => AVAILABLE.has(f)).map(([k, f]) => new Promise(res => {
+    const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => res(); im.src = "assets/" + f;
+  }))));
+}
+
+/* =====================================================================
+   6. AUDIO: mp3 files if present, otherwise a Web Audio synth
+   ===================================================================== */
+const Audio_ = {
+  ctx: null, master: null, musicGain: null, muted: false, musicOn: false, nextNote: 0, step: 0, musicNode: null,
+  init() {
+    if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : 0.8; this.master.connect(this.ctx.destination);
+    this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.32; this.musicGain.connect(this.master);
+    this.noise = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
+    const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    for (const [k, f] of Object.entries(SND_FILES)) if (AVAILABLE.has(f))
+      fetch("assets/" + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => this.ctx.decodeAudioData(a))
+        .then(buf => { SND[k] = buf; if (k === "music" && this.musicOn) { this.stopMusic(); this.startMusic(); } }).catch(() => {});
+  },
+  setMuted(m) { this.muted = m; if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.8, this.ctx.currentTime, 0.02); },
+  playBuf(k, vol = 1) { const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = SND[k]; g.gain.value = vol; s.connect(g).connect(this.master); s.start(); return s; },
+  tone(type, f0, f1, t0, dur, vol, dest) {
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type;
+    o.frequency.setValueAtTime(f0, t0); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(dest || this.master); o.start(t0); o.stop(t0 + dur + 0.02);
+  },
+  noiseHit(t0, dur, vol, f0, f1, dest) {
+    const s = this.ctx.createBufferSource(), bp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+    s.buffer = this.noise; bp.type = "bandpass"; bp.Q.value = 0.9; bp.frequency.setValueAtTime(f0, t0); bp.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    s.connect(bp).connect(g).connect(dest || this.master); s.start(t0); s.stop(t0 + dur + 0.05);
+  },
+  jump() { if (!this.ctx) return; if (SND.jump) return this.playBuf("jump", 0.7); const t = this.ctx.currentTime;
+    this.tone("square", 300, 900, t, 0.22, 0.15); this.tone("triangle", 600, 1500, t + 0.03, 0.25, 0.06); },
+  crash() { if (!this.ctx) return; if (SND.crash) return this.playBuf("crash", 0.9); const t = this.ctx.currentTime;
+    this.noiseHit(t, 0.55, 0.7, 2400, 120); this.tone("sawtooth", 160, 38, t, 0.5, 0.35);
+    this.tone("sine", 900, 220, t + 0.15, 0.85, 0.12); this.noiseHit(t + 0.2, 0.8, 0.18, 600, 3200); },     // thump + ghostly whoosh
+  point() { if (!this.ctx) return; if (SND.point) return this.playBuf("point", 0.7); const t = this.ctx.currentTime;
+    [1047, 1319, 1568, 2093].forEach((f, i) => this.tone("triangle", f, f, t + i * 0.07, 0.32, 0.14)); },
+  /* --- synthwave loop: 100 BPM, Am – F – C – G, bass, arp, pad, drums --- */
+  startMusic() {
+    if (!this.ctx || this.musicOn) return; this.musicOn = true;
+    if (SND.music) { const s = this.ctx.createBufferSource(); s.buffer = SND.music; s.loop = true; s.connect(this.musicGain); s.start(); this.musicNode = s; return; }
+    this.nextNote = this.ctx.currentTime + 0.05; this.step = 0;
+    this.timer = setInterval(() => this.schedule(), 25);
+  },
+  stopMusic() { this.musicOn = false; clearInterval(this.timer); if (this.musicNode) { try { this.musicNode.stop(); } catch (e) {} this.musicNode = null; } },
+  schedule() {
+    const s16 = 60 / 100 / 4;
+    while (this.nextNote < this.ctx.currentTime + 0.12) {
+      this.musicStep(this.nextNote, this.step);
+      this.nextNote += s16; this.step++;
+    }
+  },
+  musicStep(t, step) {
+    const s16 = 60 / 100 / 4, chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], mg = this.musicGain;
+    const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+    { const st = step % 64, bar = Math.floor(st / 16), ch = chords[bar], p = st % 16;
+      if (p % 2 === 0) this.tone("sawtooth", hz(ch[0] - 24), hz(ch[0] - 24), t, s16 * 1.8, 0.16, mg);           // driving bass
+      const arp = [0, 1, 2, 1, 0, 2, 1, 2][p % 8]; this.tone("square", hz(ch[arp] + 12), hz(ch[arp] + 12), t, s16 * 0.9, 0.035, mg); // arp
+      if (p === 0) ch.forEach(n => this.tone("triangle", hz(n), hz(n), t, s16 * 15, 0.03, mg));             // pad
+      if (p % 4 === 0) this.tone("sine", 140, 42, t, 0.18, 0.4, mg);                                        // kick
+      if (p === 4 || p === 12) this.noiseHit(t, 0.16, 0.22, 1800, 900, mg);                                  // snare
+      if (p % 2 === 1) this.noiseHit(t, 0.04, 0.06, 9000, 7000, mg);                                         // hat
+    }
+  }
+};
+
+/* =====================================================================
+   7. GAME STATE
+   ===================================================================== */
+const S = { mode: "start", t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, best: 0, nextMilestone: MILESTONE,
+            spawnIn: 1.6, obstacles: [], particles: [], ghostT: 0, shake: 0, overAt: 0, flash: 0 };
+const R = { x: 70, y: 0, vy: 0, w: 44, h: 34, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, deadVy: 0, deadY: 0 };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+S.best = CAPTURE ? 1250 : store.get("mgr_best", 0);
+Audio_.muted = store.get("mgr_muted", false);
+
+function resetRun() {
+  seed = CAPTURE ? 2026 : (Date.now() & 0xffff);
+  Object.assign(S, { t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, nextMilestone: MILESTONE, spawnIn: 1.6,
+                     obstacles: [], particles: [], ghostT: 0, shake: 0, flash: 0 });
+  Object.assign(R, { y: GROUND, vy: 0, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false });
+}
+
+/* =====================================================================
+   8. WORLD LAYERS (procedural parallax city)
+   ===================================================================== */
+let far = [], near = [], stars = [], layerW = 800;
+function buildWorld() {
+  const keep = seed; seed = 77;
+  layerW = Math.max(800, VW * 2);
+  stars = Array.from({ length: Math.round(VW * GROUND / 900) }, () => ({ x: rnd() * VW, y: rnd() * (GROUND - 60), s: rnd() < 0.15 ? 2 : 1, tw: rnd() * 6 }));
+  far = []; for (let x = 0; x < layerW;) { const w = Math.round(rr(18, 46)); far.push({ x, w, h: Math.round(rr(40, 120)), spire: rnd() < 0.2 }); x += w + Math.round(rr(0, 6)); }
+  near = []; for (let x = 0; x < layerW;) {
+    const w = Math.round(rr(34, 72)), h = Math.round(rr(56, 140));
+    const bd = { x, w, h, win: [], sign: null };
+    for (let wy = 8; wy < h - 6; wy += 7) for (let wx = 5; wx < w - 5; wx += 6) if (rnd() < 0.32) bd.win.push([wx, wy, rnd() < 0.7 ? C.cyan : "#ffd36b"]);
+    if (rnd() < 0.55) bd.sign = { y: Math.round(rr(10, Math.max(12, h - 30))), w: Math.min(w - 8, Math.round(rr(16, 30))), col: [C.cyan, C.red, "#c07bff"][Math.floor(rnd() * 3)], ph: rnd() * 10 };
+    near.push(bd); x += w + Math.round(rr(4, 14));
+  }
+  seed = keep;
+}
+
+/* =====================================================================
+   9. SPRITES DRAWN IN CODE (16-bit neon pixel style)
+   ===================================================================== */
+function px(g, x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+// Rider: black motorcycle + translucent glowing ghost + flowing cape. (x,y) = rear-wheel contact point.
+function drawRider(g, x, y, t, duck, frame, alpha = 1) {
+  g.save(); g.globalAlpha = alpha;
+  const bob = duck ? 0 : Math.round(Math.sin(t * 18) * 0.6);
+  // wheels (2-frame spokes)
+  for (const wx of [x + 7, x + 35]) {
+    px(g, wx - 7, y - 14, 14, 14, C.black); g.strokeStyle = C.cyan; g.lineWidth = 1;
+    g.beginPath(); g.arc(wx + 0.5, y - 6.5, 6.5, 0, Math.PI * 2); g.stroke();
+    px(g, wx - 1, y - 8, 3, 3, C.steel);
+    if (frame) { px(g, wx - 4, y - 7, 9, 1, C.steel); px(g, wx, y - 11, 1, 9, C.steel); }
+    else { for (let i = -3; i <= 3; i++) { px(g, wx + i, y - 7 + i, 1, 1, C.steel); px(g, wx + i, y - 7 - i, 1, 1, C.steel); } }
+  }
+  // motorcycle body
+  const by = y - 14 + bob;
+  px(g, x + 6, by - 4, 30, 5, C.black); px(g, x + 12, by - 8, 16, 5, C.black);     // frame + tank
+  px(g, x + 12, by - 8, 16, 1, C.purple); px(g, x + 6, by - 4, 30, 1, C.cyan);       // highlights
+  px(g, x + 30, by - 12, 3, 9, C.black); px(g, x + 29, by - 13, 6, 2, C.steel);      // fork + bars
+  px(g, x + 36, by - 7, 4, 3, C.ghost); g.save(); g.globalAlpha = alpha * 0.35;        // headlight + beam
+  g.fillStyle = C.cyan; g.beginPath(); g.moveTo(x + 40, by - 7); g.lineTo(x + 70, by - 13); g.lineTo(x + 70, by + 1); g.closePath(); g.fill(); g.restore();
+  px(g, x + 1, by - 2, 7, 2, C.steel);                                                   // exhaust
+  // cape (flows back with a sine wave)
+  const gy = duck ? by - 12 : by - 21, gx = duck ? x + 16 : x + 12;
+  g.save(); g.globalAlpha = alpha * 0.55; g.fillStyle = "#b9c9ff";
+  g.beginPath(); g.moveTo(gx + 4, gy + 3);
+  for (let i = 0; i <= 6; i++) g.lineTo(gx + 2 - i * 3.2, gy + 4 + i * 1.6 + Math.sin(t * 14 - i * 0.9) * (1 + i * 0.5));
+  for (let i = 6; i >= 0; i--) g.lineTo(gx + 2 - i * 3.2, gy + 9 + i * 1.2 + Math.sin(t * 14 - i * 0.9 + 0.6) * (1 + i * 0.4));
+  g.closePath(); g.fill(); g.restore();
+  // ghost body (translucent, glowing)
+  g.save(); g.globalAlpha = alpha * 0.9; g.shadowColor = C.cyan; g.shadowBlur = 8; g.fillStyle = C.ghost;
+  if (duck) { g.beginPath(); g.ellipse(gx + 7, gy + 5, 9, 5, -0.15, 0, Math.PI * 2); g.fill(); }
+  else { g.beginPath(); g.arc(gx + 6, gy + 5, 6, Math.PI, 0); g.lineTo(gx + 12, gy + 15); for (let i = 0; i < 4; i++) g.lineTo(gx + 10.5 - i * 3, gy + 13 + (i % 2) * 2); g.lineTo(gx, gy + 15); g.closePath(); g.fill(); }
+  g.restore();
+  px(g, gx + (duck ? 12 : 8), gy + (duck ? 3 : 4), 2, 2, C.navy); px(g, gx + (duck ? 9 : 5), gy + (duck ? 3 : 4), 2, 2, C.navy); // eyes
+  px(g, gx + (duck ? 13 : 11), gy + (duck ? 6 : 9), 6, 2, C.ghost);                                                          // arm to bars
+  g.restore();
+}
+function drawBarrier(g, x, y, t) {                         // 24×18 road barrier with warning light
+  px(g, x + 2, y - 12, 2, 12, C.steel); px(g, x + 20, y - 12, 2, 12, C.steel);
+  for (let i = 0; i < 24; i += 6) { px(g, x + i, y - 16, 3, 6, C.red); px(g, x + i + 3, y - 16, 3, 6, C.ghost); }
+  px(g, x, y - 16, 24, 1, "#ff9db0");
+  g.save(); g.shadowColor = C.red; g.shadowBlur = Math.sin(t * 8) > 0 ? 8 : 2; px(g, x + 10, y - 19, 4, 3, C.red); g.restore();
+}
+function drawCone(g, x, y) {                               // 12×16 traffic cone
+  g.fillStyle = C.red; g.beginPath(); g.moveTo(x + 6, y - 16); g.lineTo(x + 10, y - 2); g.lineTo(x + 2, y - 2); g.closePath(); g.fill();
+  px(g, x + 4, y - 11, 4, 2, C.ghost); px(g, x + 3, y - 7, 6, 2, C.ghost); px(g, x, y - 2, 12, 2, "#2b1020"); px(g, x + 5, y - 16, 2, 1, "#ff9db0");
+}
+function drawBat(g, x, y, t) {                             // 20×12 bat, 2-frame wings
+  const up = Math.sin(t * 22) > 0;
+  g.fillStyle = "#8a4dff";
+  if (up) { g.beginPath(); g.moveTo(x + 10, y - 6); g.lineTo(x, y - 12); g.lineTo(x + 3, y - 5); g.lineTo(x + 7, y - 6); g.closePath(); g.fill();
+            g.beginPath(); g.moveTo(x + 10, y - 6); g.lineTo(x + 20, y - 12); g.lineTo(x + 17, y - 5); g.lineTo(x + 13, y - 6); g.closePath(); g.fill(); }
+  else { g.beginPath(); g.moveTo(x + 10, y - 7); g.lineTo(x, y - 2); g.lineTo(x + 4, y - 4); g.lineTo(x + 7, y - 3); g.closePath(); g.fill();
+         g.beginPath(); g.moveTo(x + 10, y - 7); g.lineTo(x + 20, y - 2); g.lineTo(x + 16, y - 4); g.lineTo(x + 13, y - 3); g.closePath(); g.fill(); }
+  px(g, x + 7, y - 9, 6, 5, C.purple); px(g, x + 7, y - 10, 1, 2, C.purple); px(g, x + 12, y - 10, 1, 2, C.purple);
+  px(g, x + 8, y - 8, 1, 1, C.red); px(g, x + 11, y - 8, 1, 1, C.red);
+}
+function drawDrone(g, x, y, t) {                           // 24×10 drone, spinning rotors + cyan eye
+  px(g, x + 6, y - 6, 12, 5, "#2b3060"); px(g, x + 6, y - 6, 12, 1, C.steel); px(g, x + 2, y - 8, 20, 2, C.steel);
+  const r = Math.sin(t * 40) > 0 ? 7 : 4; px(g, x + 3 - r / 2, y - 10, r, 1, C.ghost); px(g, x + 21 - r / 2, y - 10, r, 1, C.ghost);
+  g.save(); g.shadowColor = C.cyan; g.shadowBlur = 6; px(g, x + 10, y - 4, 4, 2, C.cyan); g.restore();
+  px(g, x + 8, y - 1, 1, 1, C.red); px(g, x + 15, y - 1, 1, 1, C.red);
+}
+const OB = {                                  // obstacle catalogue: size, height above road, drawer
+  barrier: { w: 24, h: 19, lift: 0, draw: drawBarrier },
+  cone:    { w: 12, h: 16, lift: 0, draw: drawCone },
+  cone2:   { w: 26, h: 16, lift: 0, draw: (g, x, y, t) => { drawCone(g, x, y); drawCone(g, x + 14, y); }, img: "cone" },
+  bat:     { w: 20, h: 12, lift: 24, draw: drawBat, air: true },
+  drone:   { w: 24, h: 10, lift: 23, draw: drawDrone, air: true }
+};
+function drawObstacle(g, o, t) {
+  const d = OB[o.type], im = IMG[d.img || o.type], y = GROUND - d.lift + (d.air ? Math.round(Math.sin(t * 4 + o.ph) * 1.5) : 0);
+  if (im) { if (o.type === "cone2") { g.drawImage(im, o.x, y - 16, 12, 16); g.drawImage(im, o.x + 14, y - 16, 12, 16); } else g.drawImage(im, o.x, y - d.h, d.w, d.h); }
+  else d.draw(g, o.x, y, t);
+}
+
+/* =====================================================================
+   10. BACKGROUND RENDERING (moon, skyline, neon, lights, wet road)
+   ===================================================================== */
+function drawBackground(g, t, scroll) {
+  const sky = g.createLinearGradient(0, 0, 0, GROUND);
+  sky.addColorStop(0, C.deep); sky.addColorStop(0.6, C.navy); sky.addColorStop(1, "#24125a");
+  g.fillStyle = sky; g.fillRect(0, 0, VW, GROUND);
+  for (const s of stars) { g.globalAlpha = 0.35 + 0.35 * Math.sin(t * 2 + s.tw); px(g, s.x, s.y, s.s, s.s, C.ghost); } g.globalAlpha = 1;
+  // moon (barely moves)
+  const tall = VH > VW * 1.15 && !CAPTURE;   // portrait: moon sits right, below the title
+  const mx = VW * (+Q.get("moon") || (tall ? 0.78 : 0.6)) - (scroll * 0.004) % 40, my = tall ? GROUND - 150 : Math.max(26, GROUND - 190);
+  g.save(); g.shadowColor = C.ghost; g.shadowBlur = 24; g.fillStyle = "#f4fbff"; g.beginPath(); g.arc(mx, my, 18, 0, Math.PI * 2); g.fill(); g.restore();
+  g.fillStyle = "rgba(10,14,39,.12)"; [[-6, -4, 4], [5, 3, 3], [-2, 8, 2]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(mx + dx, my + dy, r, 0, Math.PI * 2); g.fill(); });
+  // far skyline
+  if (IMG.city) { const ih = Math.min(GROUND, 160), iw = IMG.city.width * ih / IMG.city.height, o = (scroll * 0.12) % iw;
+    for (let x = -o; x < VW; x += iw) g.drawImage(IMG.city, Math.floor(x), GROUND - ih, Math.ceil(iw) + 1, ih); }
+  else { const o = (scroll * 0.12) % layerW; g.fillStyle = C.plum;
+    for (const k of [0, layerW]) for (const f of far) { const x = f.x - o + k; if (x > VW || x + f.w < 0) continue;
+      g.fillRect(Math.round(x), GROUND - 18 - f.h, f.w, f.h + 18); if (f.spire) g.fillRect(Math.round(x + f.w / 2 - 1), GROUND - 30 - f.h, 2, 12); } }
+  // haze
+  const hz = g.createLinearGradient(0, GROUND - 60, 0, GROUND); hz.addColorStop(0, "rgba(107,47,209,0)"); hz.addColorStop(1, "rgba(107,47,209,.35)");
+  g.fillStyle = hz; g.fillRect(0, GROUND - 60, VW, 60);
+  // near buildings with windows + neon signs
+  const o2 = (scroll * 0.35) % layerW;
+  for (const k of [0, layerW]) for (const n of near) { const x = Math.round(n.x - o2 + k); if (x > VW || x + n.w < 0) continue;
+    px(g, x, GROUND - n.h, n.w, n.h, "#140c3a"); px(g, x, GROUND - n.h, n.w, 1, "#2e1c78");
+    for (const [wx, wy, c] of n.win) { g.globalAlpha = 0.55; px(g, x + wx, GROUND - n.h + wy, 2, 3, c); } g.globalAlpha = 1;
+    if (n.sign) { const on = Math.sin(t * 3 + n.sign.ph) > -0.85; g.save(); g.shadowColor = n.sign.col; g.shadowBlur = on ? 10 : 0;
+      g.strokeStyle = n.sign.col; g.globalAlpha = on ? 1 : 0.35; g.lineWidth = 1; g.strokeRect(x + 4.5, GROUND - n.h + n.sign.y + 0.5, n.sign.w, 8);
+      for (let i = 0; i < n.sign.w - 6; i += 4) px(g, x + 8 + i, GROUND - n.h + n.sign.y + 3, 2, 3, n.sign.col); g.restore(); } }
+  // street lights
+  const sp = 150, o3 = (scroll * 0.85) % sp;
+  for (let x = -o3; x < VW + sp; x += sp) { const lx = Math.round(x);
+    px(g, lx, GROUND - 64, 2, 64, "#22264a"); px(g, lx, GROUND - 64, 12, 2, "#22264a");
+    g.save(); g.shadowColor = C.cyan; g.shadowBlur = 12; px(g, lx + 9, GROUND - 62, 6, 2, C.ghost); g.restore();
+    const cone = g.createLinearGradient(0, GROUND - 60, 0, GROUND); cone.addColorStop(0, "rgba(0,240,255,.18)"); cone.addColorStop(1, "rgba(0,240,255,0)");
+    g.fillStyle = cone; g.beginPath(); g.moveTo(lx + 9, GROUND - 60); g.lineTo(lx + 15, GROUND - 60); g.lineTo(lx + 30, GROUND); g.lineTo(lx - 6, GROUND); g.closePath(); g.fill(); }
+  // wet road + reflections
+  px(g, 0, GROUND, VW, VH - GROUND, C.road);
+  px(g, 0, GROUND, VW, 1, C.cyan); g.globalAlpha = 0.25; px(g, 0, GROUND + 1, VW, 1, C.purple); g.globalAlpha = 1;
+  for (let x = -o3; x < VW + sp; x += sp) { const rg = g.createLinearGradient(0, GROUND, 0, VH);
+    rg.addColorStop(0, "rgba(0,240,255,.28)"); rg.addColorStop(1, "rgba(0,240,255,0)"); g.fillStyle = rg; g.fillRect(Math.round(x + 9), GROUND + 2, 6, VH - GROUND); }
+  for (const k of [0, layerW]) for (const n of near) { if (!n.sign) continue; const x = Math.round(n.x - o2 + k + 4); if (x > VW || x + n.sign.w < 0) continue;
+    g.globalAlpha = 0.12; px(g, x, GROUND + 6, n.sign.w, 3, n.sign.col); } g.globalAlpha = 1;
+  const o4 = scroll % 48; for (let x = -o4; x < VW; x += 48) px(g, x, GROUND + 24, 22, 2, "rgba(232,250,255,.55)");
+}
+
+/* =====================================================================
+   11. UPDATE (physics, spawning, scoring, collisions)
+   ===================================================================== */
+function jumpPressed() { R.bufferT = JUMP_BUFFER; R.holdJump = true; }
+function jumpReleased() { R.holdJump = false; if (R.vy < 0) R.vy *= JUMP_CUT; }
+
+function spawn() {
+  const easy = S.runTime < EASY_TIME, x = VW + 10;
+  let types = ["barrier", "cone"];
+  if (!easy) types = types.concat(["bat", "drone", "barrier"]);
+  if (S.runTime > 22) types.push("cone2");
+  const type = types[Math.floor(rnd() * types.length)];
+  S.obstacles.push({ type, x, ph: rnd() * 6, passed: false });
+  // next gap: random time, but never shorter than one jump + reaction at this speed (no impossible combos)
+  const air = 2 * JUMP_FORCE / GRAVITY, minGap = (S.speed * (air + 0.28) + 50) / S.speed;
+  let gap = rr(SPAWN_MIN, SPAWN_MAX) * (easy ? 1.45 : 1) * (1.15 - 0.3 * (S.speed - START_SPEED) / (MAX_SPEED - START_SPEED));
+  S.spawnIn = Math.max(gap, minGap);
+}
+
+function riderBox() {
+  const h = R.duck && R.onGround ? 22 : (R.duck ? 24 : 34);
+  return { x: R.x + 6, y: R.y - h + 3, w: 32, h: h - 4 };
+}
+function obsBox(o) {
+  const d = OB[o.type], w = d.w * HITBOX, h = d.h * HITBOX, yb = GROUND - d.lift;
+  return { x: o.x + (d.w - w) / 2, y: yb - d.h + (d.h - h) / 2, w, h };
+}
+const hit = (a, c) => a.x < c.x + c.w && a.x + a.w > c.x && a.y < c.y + c.h && a.y + a.h > c.y;
+
+function update(dt) {
+  S.t += dt;
+  if (S.mode !== "playing") { if (S.mode === "over") updateDeath(dt); updateParticles(dt); return; }
+  S.runTime += dt;
+  if (S.runTime > EASY_TIME) S.speed = Math.min(MAX_SPEED, S.speed + SPEED_STEP * dt);
+  S.dist += S.speed * dt; S.score = Math.floor(S.dist / 10);
+  if (S.score >= S.nextMilestone) { S.nextMilestone += MILESTONE; S.ghostT = 1.6; S.speed = Math.min(MAX_SPEED, S.speed + GHOST_STEP); Audio_.point(); }
+  S.ghostT = Math.max(0, S.ghostT - dt);
+  // rider physics
+  R.sinceGround = R.onGround ? 0 : R.sinceGround + dt; R.bufferT = Math.max(0, R.bufferT - dt);
+  if (R.bufferT > 0 && (R.onGround || R.sinceGround < COYOTE) && R.vy >= 0) {
+    R.vy = -JUMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.bufferT = 0; Audio_.jump();
+    if (!R.holdJump) R.vy *= 0.72;   // a quick tap still gives a useful hop
+  }
+  if (!R.onGround) { R.vy += GRAVITY * (R.duck ? FAST_FALL : 1) * dt; R.y += R.vy * dt;
+    if (R.y >= GROUND) { R.y = GROUND; R.vy = 0; R.onGround = true; dust(4); } }
+  // obstacles
+  S.spawnIn -= dt; if (S.spawnIn <= 0) spawn();
+  for (const o of S.obstacles) o.x -= S.speed * dt;
+  S.obstacles = S.obstacles.filter(o => o.x > -40);
+  const rb = riderBox();
+  for (const o of S.obstacles) if (hit(rb, obsBox(o))) { crash(); break; }
+  if (R.onGround && Math.floor(S.t * 30) % 3 === 0) dust(1);
+  updateParticles(dt);
+}
+function crash() {
+  S.mode = "over"; S.overAt = S.t; S.shake = 0.35; S.flash = 1; R.dead = true; R.deadVy = -260; R.deadY = R.y - 20;
+  for (let i = 0; i < 26; i++) S.particles.push({ x: R.x + 22, y: R.y - 14, vx: rr(-160, 200), vy: rr(-260, -40), life: rr(0.5, 1.1), c: [C.cyan, C.ghost, C.purple][i % 3] });
+  if (S.score > S.best && !CAPTURE) { S.best = S.score; store.set("mgr_best", S.best); S.newBest = true; } else S.newBest = false;
+  Audio_.crash(); Audio_.stopMusic();
+}
+function updateDeath(dt) { R.deadVy += 60 * dt; R.deadY += R.deadVy * dt * 0.5; S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt * 2.5); }
+function dust(n) { for (let i = 0; i < n; i++) S.particles.push({ x: R.x + 2, y: GROUND - 1, vx: rr(-90, -30), vy: rr(-30, -5), life: rr(0.15, 0.35), c: "rgba(0,240,255,.6)" }); }
+function updateParticles(dt) { for (const p of S.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt; } S.particles = S.particles.filter(p => p.life > 0); }
+
+/* =====================================================================
+   12. RENDER (world into the pixel buffer, UI on the full-res canvas)
+   ===================================================================== */
+function render() {
+  const g = b, t = S.t, scroll = S.dist;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (S.shake > 0) g.translate(Math.round(rr(-3, 3) * S.shake * 3), Math.round(rr(-2, 2) * S.shake * 3));
+  drawBackground(g, t, scroll);
+  for (const o of S.obstacles) drawObstacle(g, o, t);
+  // rider + wet-road reflection
+  const frame = Math.floor(t * (8 + S.speed / 40)) % 2;
+  const ghostFlicker = S.ghostT > 0 ? (Math.floor(t * 20) % 2 ? 0.45 : 1) : 1;
+  if (!R.dead) {
+    g.save(); g.translate(0, GROUND * 2 + 2); g.scale(1, -1); drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, 0.18); g.restore();
+    drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, ghostFlicker);
+  } else {
+    drawRiderOrImg(g, R.x + (S.t - S.overAt) * 30, GROUND, t, false, 0, Math.max(0, 1 - (S.t - S.overAt) * 1.5));   // the bike skids away
+    g.save(); g.globalAlpha = 0.85; g.shadowColor = C.cyan; g.shadowBlur = 10; g.fillStyle = C.ghost;               // the ghost floats up
+    const gx = R.x + 14, gy = R.deadY; g.beginPath(); g.arc(gx + 6, gy + 5, 6, Math.PI, 0); g.lineTo(gx + 12, gy + 15);
+    for (let i = 0; i < 4; i++) g.lineTo(gx + 10.5 - i * 3, gy + 13 + (i % 2) * 2); g.lineTo(gx, gy + 15); g.closePath(); g.fill(); g.restore();
+    px(g, gx + 4, gy + 4, 1, 3, C.navy); px(g, gx + 8, gy + 4, 1, 3, C.navy);
+  }
+  for (const p of S.particles) { g.globalAlpha = Math.min(1, p.life * 2); px(g, p.x, p.y, 2, 2, p.c); } g.globalAlpha = 1;
+  if (S.ghostT > 0) { g.fillStyle = `rgba(0,240,255,${0.08 * Math.abs(Math.sin(t * 20))})`; g.fillRect(0, 0, VW, VH); }
+  if (S.flash > 0) { g.fillStyle = `rgba(255,56,96,${0.35 * S.flash})`; g.fillRect(0, 0, VW, VH); }
+  // vignette
+  const v = g.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * 0.4, VW / 2, VH / 2, Math.max(VW, VH) * 0.75);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); g.fillStyle = v; g.fillRect(0, 0, VW, VH);
+  // upscale to screen
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(buf, 0, 0, VW, VH, 0, 0, VW * SCALE, VH * SCALE);
+  drawUI();
+}
+function drawRiderOrImg(g, x, y, t, duck, frame, alpha) {
+  if (IMG.rider) {
+    const im = IMG.rider, sheet = im.width >= im.height * 3.5;   // 3-frame sheet, or one plain sprite
+    g.save(); g.globalAlpha = alpha;
+    if (sheet) { const fw = im.width / 3, f = duck ? 2 : frame; g.drawImage(im, f * fw, 0, fw, im.height, x - 3, y - 36, 50, 36); }
+    else { const h = duck ? 26 : 36; g.drawImage(im, x - 3, y - h + (Math.sin(t * 18) > 0 ? 0 : 1), 50, h); }
+    g.restore(); }
+  else drawRider(g, x, y, t, duck, frame, alpha);
+}
+
+/* ---------- UI text (crisp, full resolution) ---------- */
+function text(s, x, y, size, col, align = "center", glow = null, weight = 800) {
+  ctx.font = `${weight} ${size}px "Courier New", ui-monospace, monospace`; ctx.textAlign = align; ctx.textBaseline = "middle";
+  if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = size * 0.6; } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.shadowBlur = 0;
+}
+function drawUI() {
+  const W = canvas.width, H = canvas.height, u = Math.min(W, H) / 60, top = Math.max(H * 0.04, 20 * (CAPTURE ? 1 : DPR));
+  if (CAPTURE && CAPTURE !== "gameplay") return;
+  if (S.mode === "playing" || S.mode === "over") {
+    text(String(S.score).padStart(5, "0"), W - u * 12, top + u * 2.2, u * 3.4, C.ghost, "right", C.cyan);
+    text("HI " + String(S.best).padStart(5, "0"), W - u * 12, top + u * 6, u * 2.2, C.cyan, "right");
+    if (S.ghostT > 0) text("GHOST MODE", W / 2, H * 0.22, u * 4.5, C.ghost, "center", C.purple);
+  }
+  if (S.mode === "start") {
+    const pulse = 0.6 + 0.4 * Math.sin(S.t * 4);
+    text("MIDNIGHT", W / 2, H * 0.24, u * 8, C.ghost, "center", C.cyan);
+    text("GHOST RIDE", W / 2, H * 0.24 + u * 8.5, u * 8, C.cyan, "center", C.purple);
+    ctx.globalAlpha = pulse; text(TOUCH ? "Tap to ride" : "Tap or press Space", W / 2, H * 0.24 + u * 17, u * 3.2, C.ghost); ctx.globalAlpha = 1;
+    text(TOUCH ? "tap = jump · swipe down = duck" : "SPACE / UP jump · DOWN duck · M mute", W / 2, H * 0.24 + u * 22, u * 2, "#9aa6ff", "center", null, 600);
+    if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 26, u * 2.2, C.cyan);
+  }
+  if (S.mode === "over" && S.t - S.overAt > 0.45) {
+    ctx.fillStyle = "rgba(10,14,39,.72)"; const bw = Math.min(W * 0.86, u * 62), bh = u * 34, bx = (W - bw) / 2, by = H * 0.42 - bh / 2;
+    ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = C.cyan; ctx.lineWidth = Math.max(2, u * 0.3); ctx.strokeRect(bx, by, bw, bh);
+    text("GAME OVER", W / 2, by + u * 6, u * 5.5, C.red, "center", C.red);
+    text("SCORE " + S.score, W / 2, by + u * 14, u * 3.4, C.ghost);
+    text((S.newBest ? "NEW BEST " : "BEST ") + S.best, W / 2, by + u * 19.5, u * 2.8, S.newBest ? C.cyan : "#9aa6ff", "center", S.newBest ? C.cyan : null);
+    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4); text(TOUCH ? "Tap to ride again" : "Space / tap to restart", W / 2, by + u * 27.5, u * 2.6, C.ghost); ctx.globalAlpha = 1;
+  }
+  if (paused && S.mode === "playing") text("PAUSED", W / 2, H / 2, u * 6, C.ghost, "center", C.cyan);
+}
+
+/* =====================================================================
+   13. INPUT: keyboard, touch (tap = jump, swipe down = duck), mouse
+   ===================================================================== */
+const TOUCH = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+function primary() {                       // the main action: start / jump / restart
+  Audio_.init();
+  if (S.mode === "start") { startRun(); jumpPressed(); return; }
+  if (S.mode === "over") { if (S.t - S.overAt > 0.5) { startRun(); } return; }
+  if (paused) { paused = false; last = performance.now(); return; }
+  jumpPressed();
+}
+function startRun() { resetRun(); S.mode = "playing"; Audio_.startMusic(); }
+window.addEventListener("keydown", e => {
+  if (e.code === "KeyM") { toggleMute(); return; }
+  if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { e.preventDefault(); if (!e.repeat) primary(); }
+  if (["ArrowDown", "KeyS"].includes(e.code)) { e.preventDefault(); R.duck = true; }
+});
+window.addEventListener("keyup", e => {
+  if (["Space", "ArrowUp", "KeyW"].includes(e.code)) jumpReleased();
+  if (["ArrowDown", "KeyS"].includes(e.code)) R.duck = false;
+});
+let touch = null;
+canvas.addEventListener("touchstart", e => { e.preventDefault(); const p = e.changedTouches[0];
+  touch = { y: p.clientY, t: performance.now(), swiped: false, jumped: false };
+  if (S.mode !== "playing" || paused) { primary(); touch.jumped = true; }
+  else touch.timer = setTimeout(() => { if (touch && !touch.swiped && !touch.jumped) { touch.jumped = true; jumpPressed(); } }, 55); // jump fires after 55 ms unless the finger is swiping down
+}, { passive: false });
+canvas.addEventListener("touchmove", e => { e.preventDefault(); if (!touch) return; const dy = e.changedTouches[0].clientY - touch.y;
+  if (dy > 14 && !touch.jumped) { touch.swiped = true; R.duck = true; }
+  else if (dy > 24) R.duck = true;                       // swipe down while airborne = fast fall
+}, { passive: false });
+canvas.addEventListener("touchend", e => { e.preventDefault(); if (!touch) return; clearTimeout(touch.timer);
+  if (!touch.swiped && !touch.jumped && S.mode === "playing") { jumpPressed(); jumpReleased(); R.holdJump = false; }
+  else if (touch.jumped) jumpReleased();
+  R.duck = false; touch = null; }, { passive: false });
+canvas.addEventListener("mousedown", () => primary());   // touch input calls preventDefault, so no double fire
+canvas.addEventListener("mouseup", () => jumpReleased());
+const muteBtn = document.getElementById("mute");
+function toggleMute() { Audio_.setMuted(!Audio_.muted); store.set("mgr_muted", Audio_.muted); syncMute(); }
+function syncMute() { muteBtn.textContent = Audio_.muted ? "🔇" : "🔊"; muteBtn.setAttribute("aria-label", Audio_.muted ? "Unmute sound" : "Mute sound"); }
+muteBtn.addEventListener("click", e => { e.stopPropagation(); Audio_.init(); toggleMute(); muteBtn.blur(); });
+["touchstart", "mousedown"].forEach(ev => muteBtn.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+
+/* =====================================================================
+   14. MAIN LOOP (requestAnimationFrame + delta time) and tab pause
+   ===================================================================== */
+let last = performance.now(), paused = false;
+document.addEventListener("visibilitychange", () => {
+  if (CAPTURE) return;
+  if (document.hidden) { paused = S.mode === "playing"; if (Audio_.ctx) Audio_.ctx.suspend(); }
+  else { last = performance.now(); if (Audio_.ctx) Audio_.ctx.resume(); }
+});
+window.addEventListener("blur", () => { if (S.mode === "playing" && !CAPTURE) paused = true; });
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) update(dt); else S.t += 0;
+  render();
+  requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   15. CAPTURE MODE (promo frames + sprite export; only with ?capture=…)
+       Renders deterministic frames and POSTs them to the local save server.
+   ===================================================================== */
+async function post(name, blob) { await fetch("/save?name=" + encodeURIComponent(name), { method: "POST", body: blob }); }
+const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
+function botStep() {                        // simple autopilot for gameplay capture
+  const rb = riderBox(); R.duck = false;
+  for (const o of S.obstacles) { const d = o.x - (R.x + 38);
+    if (OB[o.type].air) { if (d < 40 && o.x + OB[o.type].w > R.x - 4) R.duck = true; continue; }
+    if (d < -OB[o.type].w || d > 140) continue;
+    else if (d < 18 + S.speed * 0.11 && R.onGround) { jumpPressed(); } }
+  if (!R.onGround && R.vy < 0 && !S.obstacles.some(o => !OB[o.type].air && o.x > R.x - 30 && o.x < R.x + 60)) R.holdJump = false;
+}
+async function runCapture() {
+  const fps = 30, kind = CAPTURE, out = Q.get("out") || kind;
+  resize(); await loadImages(); resetRun();
+  if (kind === "sprites") {                 // export the code-drawn sprites as PNGs (4× size, transparent)
+    const ex = (name, w, h, fn) => { const c = document.createElement("canvas"); c.width = w * 4; c.height = h * 4; const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.scale(4, 4); fn(g); return toBlob(c).then(bl => post("assets/" + name, bl)); };
+    // rider.png = 3-frame sheet (ride A, ride B, duck), each 50×36 logical px
+    await ex("rider.png", 150, 36, g => { drawRider(g, 3, 36, 0.30, false, 0, 1); drawRider(g, 53, 36, 0.52, false, 1, 1); drawRider(g, 103, 36, 0.4, true, 0, 1); });
+    await ex("obstacle_barrier.png", 24, 19, g => drawBarrier(g, 0, 19, 0.1));
+    await ex("obstacle_cone.png", 12, 16, g => drawCone(g, 0, 16));
+    await ex("obstacle_bat.png", 20, 12, g => drawBat(g, 0, 12, 0.05));
+    await ex("obstacle_drone.png", 24, 10, g => drawDrone(g, 0, 10, 0.03));
+    await ex("bg_city.png", 640, 150, g => drawCityTile(g, 640, 150));
+    document.title = "DONE"; return;
+  }
+  if (kind === "audio") { await renderAudio(); document.title = "DONE"; return; }
+  const secs = +(Q.get("secs") || 0), titled = kind === "cover" || kind === "thumb";
+  if (kind === "gameplay") S.mode = "playing"; else { S.mode = "cruise"; R.x = Math.round(VW * (VW > VH ? 0.36 : 0.3)); }
+  const frames = secs ? Math.round(secs * fps) : 1, warm = +(Q.get("warm") || 1.2);
+  for (let i = 0; i < warm * fps; i++) { if (kind === "gameplay") botStep(); stepCruise(1 / fps, kind); }
+  for (let i = 0; i < frames; i++) {
+    if (kind === "gameplay") botStep(); stepCruise(1 / fps, kind); render();
+    if (titled) drawPromoTitle(kind);
+    if (kind === "intro") drawIntroTitle(i / fps);
+    await post(`capture/${out}/${String(i).padStart(4, "0")}.png`, await toBlob(canvas));
+  }
+  document.title = "DONE";
+}
+// bg_city tile: seamless skyline strip, transparent sky (drawn behind the near buildings)
+function drawCityTile(g, W, H) {
+  const keep = seed; seed = 9;
+  for (let x = 0; x < W;) { const w = Math.round(rr(18, 44)), h = Math.round(rr(40, H - 22));
+    for (const k of [0, -W]) { const bx = x + k; g.fillStyle = C.plum; g.fillRect(bx, H - h, w, h);
+      g.fillStyle = "#2c1d78"; g.fillRect(bx, H - h, w, 1);
+      if (rnd() < 0.25) { g.fillRect(bx + w / 2 - 1, H - h - 12, 2, 12); }
+      for (let wy = H - h + 5; wy < H - 4; wy += 6) for (let wx = bx + 3; wx < bx + w - 3; wx += 5) if (((wx * 7 + wy * 13) % 11) < 2) { g.fillStyle = "rgba(0,240,255,.35)"; g.fillRect(wx, wy, 2, 2); } }
+    x += w + Math.round(rr(0, 5)); }
+  seed = keep;
+}
+// render the synth sounds offline to WAV (converted to normalised mp3 afterwards)
+function wav(buf) {
+  const ch = buf.numberOfChannels, n = buf.length, sr = buf.sampleRate, out = new DataView(new ArrayBuffer(44 + n * ch * 2));
+  const ws = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  ws(0, "RIFF"); out.setUint32(4, 36 + n * ch * 2, true); ws(8, "WAVEfmt "); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+  out.setUint16(22, ch, true); out.setUint32(24, sr, true); out.setUint32(28, sr * ch * 2, true); out.setUint16(32, ch * 2, true); out.setUint16(34, 16, true);
+  ws(36, "data"); out.setUint32(40, n * ch * 2, true);
+  const data = [...Array(ch)].map((_, c) => buf.getChannelData(c));
+  for (let i = 0, o = 44; i < n; i++) for (let c = 0; c < ch; c++, o += 2) out.setInt16(o, Math.max(-1, Math.min(1, data[c][i])) * 32767, true);
+  return new Blob([out], { type: "audio/wav" });
+}
+async function renderAudio() {
+  const jobs = { jump: [0.35, a => a.jump()], crash: [1.2, a => a.crash()], point: [0.6, a => a.point()],
+                 music: [20.2, a => { for (let i = 0; i < 128; i++) a.musicStep(i * 0.15, i); }] };
+  for (const [name, [dur, fn]] of Object.entries(jobs)) {
+    const oc = new OfflineAudioContext(2, Math.ceil(44100 * dur), 44100);
+    const a = Object.create(Audio_); a.ctx = oc; a.master = oc.createGain(); a.master.connect(oc.destination);
+    a.musicGain = oc.createGain(); a.musicGain.gain.value = 0.32; a.musicGain.connect(a.master);
+    a.noise = oc.createBuffer(1, 44100, 44100); const d = a.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1;
+    fn(a); await post("assets/_wav/" + name + ".wav", wav(await oc.startRendering()));
+  }
+}
+function stepCruise(dt, kind) {             // cruise = no obstacles, constant speed (promo shots)
+  if (kind === "gameplay") { update(dt); if (S.mode === "over") { resetRun(); S.mode = "playing"; } return; }
+  S.t += dt; S.speed = 330; S.dist += S.speed * dt; updateParticles(dt); if (Math.floor(S.t * 30) % 3 === 0) dust(1);
+}
+function drawPromoTitle(kind) {
+  const W = canvas.width, H = canvas.height, u = Math.min(W, H) / 100, y = kind === "thumb" ? H * 0.2 : H * 0.2;
+  text("MIDNIGHT GHOST", W / 2, y, u * (kind === "thumb" ? 10 : 9), C.ghost, "center", C.cyan);
+  text("RIDE", W / 2, y + u * (kind === "thumb" ? 12 : 10.5), u * (kind === "thumb" ? 13 : 11), C.cyan, "center", C.purple);
+  text("Tap to ride", W / 2, y + u * (kind === "thumb" ? 23 : 19.5), u * (kind === "thumb" ? 5.5 : 4.6), C.ghost, "center", C.purple, 700);
+}
+function drawIntroTitle(t) {
+  const W = canvas.width, H = canvas.height, u = Math.min(W, H) / 100, a = Math.max(0, Math.min(1, (t - 2.2) / 0.6));
+  if (a <= 0) return; ctx.globalAlpha = a; text("MIDNIGHT GHOST RIDE", W / 2, H * 0.22, u * 7, C.ghost, "center", C.cyan); ctx.globalAlpha = 1;
+}
+
+/* =====================================================================
+   16. BOOT
+   ===================================================================== */
+window.addEventListener("resize", () => {            // rotate / resize: keep the run, move the rider with the road
+  if (CAPTURE) return; const oldG = GROUND; resize(); R.y += GROUND - oldG; R.deadY += GROUND - oldG;
+  if (S.mode === "start") resetRun();
+});
+syncMute();
+if (CAPTURE) { muteBtn.style.display = "none"; runCapture(); }
+else { resize(); resetRun(); loadImages(); requestAnimationFrame(frame); }
+</script>
+</body>
+</html>

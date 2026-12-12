@@ -86,6 +86,31 @@ def social_fr(s):
         part = part.replace(en, T(frx))
     return s[:i] + part + s[j:]
 
+PLAY_FR = {
+    "<h2>Play: Midnight Ghost Ride</h2>": "<h2>Jouer : Midnight Ghost Ride</h2>",
+    "An endless night ride, built end to end with an AI agent: one HTML file, art and synth sound drawn in code, no libraries. Jump the barriers, duck the bats and drones. Every 500 points: ghost mode.":
+        "Une balade nocturne sans fin, construite de A à Z avec un agent IA : un seul fichier HTML, graphismes et son synthétisé dessinés en code, sans bibliothèque. Saute les barrières, esquive chauves-souris et drones. Tous les 500 points : mode fantôme.",
+    'title="Midnight Ghost Ride, playable game"': 'title="Midnight Ghost Ride, jeu jouable"',
+    "</kbd> jump</span>": "</kbd> sauter</span>",
+    "</kbd> duck</span>": "</kbd> se baisser</span>",
+    "</kbd> mute</span>": "</kbd> couper le son</span>",
+    "Phone: tap to jump, swipe down to duck": "Téléphone : touche pour sauter, glisse vers le bas pour se baisser",
+    ">Play full screen<": ">Jouer en plein écran<",
+    ">Also on GitHub Pages<": ">Aussi sur GitHub Pages<",
+}
+
+
+def play_fr(s):
+    i, j = s.find("<!-- play:start -->"), s.find("<!-- play:end -->")
+    if i < 0 or j < 0:
+        sys.exit("make-fr: play block not found")
+    part = s[i:j]
+    for en, frx in PLAY_FR.items():
+        if part.count(en) != 1:
+            sys.exit(f"make-fr: play string not found once: {en[:60]!r}")
+        part = part.replace(en, T(frx))
+    return s[:i] + part + s[j:]
+
 
 # ---------- role data (shared by the table and the JSON-LD) ----------
 ROLES = [
@@ -167,8 +192,8 @@ s = s[:i] + "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "
 
 # ---------- page text ----------
 s = swap(s, [
-    ('<div class="links"><a href="#pathway">Pathway</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
-     '<div class="links"><a href="#pathway">Parcours</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
+    ('<div class="links"><a href="#pathway">Pathway</a><a href="#play">Play</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
+     '<div class="links"><a href="#pathway">Parcours</a><a href="#play">Jouer</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
     ('<div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>',
      '<div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>'),
     ("AI workflow and brand systems. A millennial path that started with C and C++ and now runs through AI agents. CompTIA A+ certified.", "Workflows IA et systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA. Certifié CompTIA A+."),
@@ -295,6 +320,7 @@ s = block(s, "const sw=[", "];", """const sw=[["#12102A","Nuit"],["#ECEBF7","Fan
 
 s = lab_fr(s)
 s = social_fr(s)
+s = play_fr(s)
 
 leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:

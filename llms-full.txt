@@ -122,6 +122,10 @@ Ride 001 was made end to end by the AI agent, then rebuilt. The first version ke
 
 Result: an 18-second 3D reel, a vertical Short and b-roll, with ElevenLabs music and night sounds. 28 key frames and 5 clips for one reel.
 
+### Play: Midnight Ghost Ride
+
+A playable endless night-ride game: https://midnight-ghost.vercel.app/ride/ (embedded at https://midnight-ghost.vercel.app/#play). One HTML file, Canvas and vanilla JavaScript, with 16-bit neon pixel art and Web Audio synthwave drawn in code. Space or Up to jump, Down to duck; on a phone, tap to jump and swipe down to duck. Every 500 points: ghost mode.
+
 ### Social media
 
 - YouTube (English): https://www.youtube.com/@midnightghostrides

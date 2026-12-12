@@ -122,6 +122,10 @@ Ride 001 a été réalisé de bout en bout par l’agent IA, puis refait. La pre
 
 Résultat : une bande 3D de 18 secondes, un Short vertical et des plans de coupe, avec musique et sons de nuit ElevenLabs. 28 images clés et 5 clips pour une bande.
 
+### Jouer : Midnight Ghost Ride
+
+Un jeu de balade nocturne sans fin, jouable dans le navigateur : https://midnight-ghost.vercel.app/ride/ (intégré sur https://midnight-ghost.vercel.app/fr/#play). Un seul fichier HTML, Canvas et JavaScript, pixel art néon et synthwave Web Audio dessinés en code.
+
 ### Réseaux sociaux
 
 - YouTube (anglais) : https://www.youtube.com/@midnightghostrides
