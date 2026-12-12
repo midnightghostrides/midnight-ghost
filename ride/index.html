@@ -297,7 +297,7 @@ function drawBackground(g, t, scroll) {
   for (const s of stars) { g.globalAlpha = 0.35 + 0.35 * Math.sin(t * 2 + s.tw); px(g, s.x, s.y, s.s, s.s, C.ghost); } g.globalAlpha = 1;
   // moon (barely moves)
   const tall = VH > VW * 1.15 && !CAPTURE;   // portrait: moon sits right, below the title
-  const mx = VW * (+Q.get("moon") || (tall ? 0.78 : 0.6)) - (scroll * 0.004) % 40, my = tall ? GROUND - 150 : Math.max(26, GROUND - 190);
+  const mx = VW * (+Q.get("moon") || (tall ? 0.78 : 0.8)) - (scroll * 0.004) % 40, my = tall ? GROUND - 150 : (CAPTURE ? Math.max(26, GROUND - 190) : Math.max(56, GROUND - 170));
   g.save(); g.shadowColor = C.ghost; g.shadowBlur = 24; g.fillStyle = "#f4fbff"; g.beginPath(); g.arc(mx, my, 18, 0, Math.PI * 2); g.fill(); g.restore();
   g.fillStyle = "rgba(10,14,39,.12)"; [[-6, -4, 4], [5, 3, 3], [-2, 8, 2]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(mx + dx, my + dy, r, 0, Math.PI * 2); g.fill(); });
   // far skyline
