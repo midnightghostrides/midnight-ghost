@@ -191,7 +191,7 @@ function resetRun() {
 /* =====================================================================
    8. WORLD LAYERS (procedural parallax city)
    ===================================================================== */
-let far = [], near = [], stars = [], layerW = 800;
+let far = [], near = [], stars = [], layerW = 800, adSlots = 0;
 function buildWorld() {
   const keep = seed; seed = 77;
   layerW = Math.max(800, VW * 2);
@@ -203,6 +203,14 @@ function buildWorld() {
     for (let wy = 8; wy < h - 6; wy += 7) for (let wx = 5; wx < w - 5; wx += 6) if (rnd() < 0.32) bd.win.push([wx, wy, rnd() < 0.7 ? C.cyan : "#ffd36b"]);
     if (rnd() < 0.55) bd.sign = { y: Math.round(rr(10, Math.max(12, h - 30))), w: Math.min(w - 8, Math.round(rr(16, 30))), col: [C.cyan, C.red, "#c07bff"][Math.floor(rnd() * 3)], ph: rnd() * 10 };
     near.push(bd); x += w + Math.round(rr(4, 14));
+  }
+  // rooftop billboards: spaced out, cycling through the sponsor list
+  // (slots are spaced for the longest name; the brand on each slot changes every lap so all sponsors get airtime)
+  const maxW = Math.max(...SPONSORS.map(a => textW(a.name))) + 8;
+  let lastEnd = -999; adSlots = 0;
+  for (const bd of near) {
+    const left = bd.x + Math.round((bd.w - maxW) / 2);
+    if (left > lastEnd + 20 && bd.h > 70 && left + maxW < layerW - 10 && left > 4) { bd.ad = { slot: adSlots++, ph: rnd() * 10 }; lastEnd = left + maxW; }
   }
   seed = keep;
 }
@@ -274,6 +282,39 @@ function drawDrone(g, x, y, t) {                           // 24×10 drone, spin
   g.save(); g.shadowColor = C.cyan; g.shadowBlur = 6; px(g, x + 10, y - 4, 4, 2, C.cyan); g.restore();
   px(g, x + 8, y - 1, 1, 1, C.red); px(g, x + 15, y - 1, 1, 1, C.red);
 }
+/* =====================================================================
+   9b. ROOFTOP SPONSOR BILLBOARDS (invented demo brands, 5×7 pixel font)
+       Big, readable neon ads on the near rooftops: a showcase slot for
+       future sponsors. Edit SPONSORS to change the names.
+   ===================================================================== */
+const SPONSORS = [
+  { name: "LUNAR BREW",   col: "#00f0ff" },
+  { name: "NEONIX",       col: "#ff3860" },
+  { name: "GHOST FUEL",   col: "#c07bff" },
+  { name: "MOONBYTE",     col: "#00f0ff" },
+  { name: "PIXEL TACO",   col: "#ffd36b" },
+  { name: "NIGHTOWL CAFE",col: "#ff3860" },
+  { name: "VOLTRIDE",     col: "#c07bff" },
+  { name: "YOUR AD HERE", col: "#e8faff" }
+];
+const FONT5 = {"A":15621670449,"B":32801506878,"C":16660316687,"D":32801080894,"E":33840644639,"F":33840644624,"G":16660416047,"H":18842895921,"I":33424543903,"J":7585466956,"K":18879369809,"L":17734058527,"M":19182306865,"N":19115132465,"O":15621211694,"P":32801505808,"Q":15621215821,"R":32801509969,"S":16660235326,"T":33424543876,"U":18842437166,"V":18842436932,"W":18842572458,"X":18834663985,"Y":18834657412,"Z":33321787935,"0":15623448110,"1":4701950094,"2":15603929375,"3":32247317566,"4":2359917634,"5":33854359086,"6":15587034670,"7":33321787656,"8":15621113390,"9":15621129262,"-":1015808,"&":13510137421,"!":4433514500,".":4,"'":4429185024};               // 35-bit glyphs, row-major
+const textW = str => str.length * 6 - 1;
+function pixelText(g, str, x, y, col) {           // draws 5×7 glyphs, 1 logical px per dot
+  g.fillStyle = col;
+  for (let i = 0; i < str.length; i++) { const bits = FONT5[str[i]]; if (!bits) continue;
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) if (Math.floor(bits / 2 ** (34 - r * 5 - c)) % 2) g.fillRect(x + i * 6 + c, y + r, 1, 1); }
+}
+function drawBillboard(g, x, roofY, ad, t) {
+  const w = textW(ad.name) + 8, h = 13, bx = Math.round(x), by = Math.round(roofY - h - 6);
+  const on = Math.sin(t * 2.3 + ad.ph) > -0.93;   // rare neon flicker
+  px(g, bx + 3, by + h, 2, 6, "#22264a"); px(g, bx + w - 5, by + h, 2, 6, "#22264a");    // legs
+  px(g, bx, by, w, h, "#0d0a24");                                                         // board
+  g.save(); g.shadowColor = ad.col; g.shadowBlur = on ? 10 : 0; g.globalAlpha = on ? 1 : 0.4;
+  g.strokeStyle = ad.col; g.lineWidth = 1; g.strokeRect(bx + 0.5, by + 0.5, w - 1, h - 1);
+  pixelText(g, ad.name, bx + 4, by + 3, on ? C.ghost : ad.col); g.restore();
+  g.globalAlpha = 0.25; px(g, bx + 2, by + h - 2, w - 4, 1, ad.col); g.globalAlpha = 1;   // under-glow
+}
+
 const OB = {                                  // obstacle catalogue: size, height above road, drawer
   barrier: { w: 24, h: 19, lift: 0, draw: drawBarrier },
   cone:    { w: 12, h: 16, lift: 0, draw: drawCone },
@@ -297,7 +338,7 @@ function drawBackground(g, t, scroll) {
   for (const s of stars) { g.globalAlpha = 0.35 + 0.35 * Math.sin(t * 2 + s.tw); px(g, s.x, s.y, s.s, s.s, C.ghost); } g.globalAlpha = 1;
   // moon (barely moves)
   const tall = VH > VW * 1.15 && !CAPTURE;   // portrait: moon sits top-left, above the title
-  const mx = VW * (+Q.get("moon") || (tall ? 0.2 : 0.8)) - (scroll * 0.004) % 40, my = tall ? Math.max(26, Math.round(VH * 0.1)) : (CAPTURE ? Math.max(26, GROUND - 190) : Math.max(56, GROUND - 170));
+  const mx = VW * (+Q.get("moon") || (tall ? 0.2 : 0.8)) - (scroll * 0.004) % 40, my = tall ? Math.max(26, Math.round(VH * 0.1)) : (CAPTURE ? Math.max(26, GROUND - 190) : Math.max(80, GROUND - 150));
   g.save(); g.shadowColor = C.ghost; g.shadowBlur = 24; g.fillStyle = "#f4fbff"; g.beginPath(); g.arc(mx, my, 18, 0, Math.PI * 2); g.fill(); g.restore();
   g.fillStyle = "rgba(10,14,39,.12)"; [[-6, -4, 4], [5, 3, 3], [-2, 8, 2]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(mx + dx, my + dy, r, 0, Math.PI * 2); g.fill(); });
   // far skyline
@@ -311,12 +352,17 @@ function drawBackground(g, t, scroll) {
   g.fillStyle = hz; g.fillRect(0, GROUND - 60, VW, 60);
   // near buildings with windows + neon signs
   const o2 = (scroll * 0.35) % layerW;
-  for (const k of [0, layerW]) for (const n of near) { const x = Math.round(n.x - o2 + k); if (x > VW || x + n.w < 0) continue;
+  for (const k of [0, layerW]) for (const n of near) { const x = Math.round(n.x - o2 + k); if (x - 50 > VW || x + n.w + 50 < 0) continue;   // margin: billboards overhang
     px(g, x, GROUND - n.h, n.w, n.h, "#140c3a"); px(g, x, GROUND - n.h, n.w, 1, "#2e1c78");
     for (const [wx, wy, c] of n.win) { g.globalAlpha = 0.55; px(g, x + wx, GROUND - n.h + wy, 2, 3, c); } g.globalAlpha = 1;
     if (n.sign) { const on = Math.sin(t * 3 + n.sign.ph) > -0.85; g.save(); g.shadowColor = n.sign.col; g.shadowBlur = on ? 10 : 0;
       g.strokeStyle = n.sign.col; g.globalAlpha = on ? 1 : 0.35; g.lineWidth = 1; g.strokeRect(x + 4.5, GROUND - n.h + n.sign.y + 0.5, n.sign.w, 8);
       for (let i = 0; i < n.sign.w - 6; i += 4) px(g, x + 8 + i, GROUND - n.h + n.sign.y + 3, 2, 3, n.sign.col); g.restore(); } }
+  // rooftop billboards (second pass so no building covers them)
+  for (const k of [0, layerW]) { const lap = Math.floor(scroll * 0.35 / layerW) + (k ? 1 : 0);
+    for (const n of near) { if (!n.ad) continue; const x = Math.round(n.x - o2 + k); if (x - 50 > VW || x + n.w + 50 < 0) continue;
+      const sp = SPONSORS[(n.ad.slot + lap * adSlots) % SPONSORS.length], w = textW(sp.name) + 8;
+      drawBillboard(g, x + Math.round((n.w - w) / 2), GROUND - n.h, { name: sp.name, col: sp.col, ph: n.ad.ph }, t); } }
   // street lights
   const sp = 150, o3 = (scroll * 0.85) % sp;
   for (let x = -o3; x < VW + sp; x += sp) { const lx = Math.round(x);
@@ -537,7 +583,10 @@ function frame(now) {
    15. CAPTURE MODE (promo frames + sprite export; only with ?capture=…)
        Renders deterministic frames and POSTs them to the local save server.
    ===================================================================== */
-async function post(name, blob) { await fetch("/save?name=" + encodeURIComponent(name), { method: "POST", body: blob }); }
+async function post(name, blob) {          // retries: the local save server can drop a connection
+  for (let i = 0; i < 6; i++) { try { const r = await fetch("/save?name=" + encodeURIComponent(name), { method: "POST", body: blob }); if (r.ok) return; } catch (e) {} await new Promise(r => setTimeout(r, 400 * (i + 1))); }
+  throw new Error("save failed: " + name);
+}
 const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
 function botStep() {                        // simple autopilot for gameplay capture
   const rb = riderBox(); R.duck = false;
