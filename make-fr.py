@@ -114,11 +114,10 @@ def play_fr(s):
 
 MERCH_FR = {
     '<h2>Merch: Drop 01</h2>': '<h2>Merch : Drop 01</h2>',
-    'Design preview of the first Midnight Ghost drop: hoodie, tees, joggers, beanie and socks. Tap the small pictures to see each piece on a model, front, back and side. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodie, t-shirts, jogging, bonnet et chaussettes. Touche les petites images pour voir chaque pièce portée, de face, de dos et de profil. Pas encore en vente : la boutique ouvre bientôt.',
+    'Design preview of the first Midnight Ghost drop: hoodies, tees, beanie and socks. Tap the small pictures to see each piece front, back and side. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodies, t-shirts, bonnet et chaussettes. Touche les petites images pour voir chaque pièce de face, de dos et de profil. Pas encore en vente : la boutique ouvre bientôt.',
     'Design previews. Print files are ready for print-on-demand.': 'Aperçus de design. Les fichiers d’impression sont prêts pour l’impression à la demande.',
     'Heavyweight black fleece. Pixel ghost on the chest, the night-ride skyline on the back, rider mark on the side.': 'Molleton noir épais. Fantôme pixel sur la poitrine, la ville de nuit dans le dos, le logo du cycliste sur le côté.',
     'Pixel ghost and MIDNIGHT GHOST on the chest, woven neck label. The black one carries the skyline on the back.': 'Fantôme pixel et MIDNIGHT GHOST sur la poitrine, étiquette tissée au col. Le noir porte la ville de nuit dans le dos.',
-    'Black joggers with the ghost-on-a-bike mark running down the leg.': 'Jogging noir avec le fantôme à vélo le long de la jambe.',
     'Cuffed knit with the round rider patch: ghost on a bike under the moon.': 'Bonnet à revers avec l’écusson rond : le fantôme à vélo sous la lune.',
     'All-over ghosts, moons and bikes, cyan and pink cuff stripes.': 'Fantômes, lunes et vélos partout, rayures cyan et rose au revers.',
     "Game badge on the chest or the back: neon skyline, rider, and the dare: bet you can't hit 500.": "Badge du jeu sur la poitrine ou dans le dos : ville néon, cycliste et le défi : bet you can't hit 500.",
@@ -128,7 +127,7 @@ MERCH_FR = {
     '"mcol">Black<': '"mcol">Noir<',
 }
 
-MERCH_VIEWS_FR = {'On model': 'Porté', 'Front': 'Face', 'Back': 'Dos', 'Side': 'Profil', 'Walking': 'En marche', 'Seated': 'Assise', 'Detail': 'Détail', 'Black': 'Noir', 'White': 'Blanc', 'Black, back': 'Noir, dos', 'White, walking': 'Blanc, en marche'}
+MERCH_VIEWS_FR = {'Front': 'Face', 'Back': 'Dos', 'Side': 'Profil', 'Black': 'Noir', 'White': 'Blanc', 'Black, back': 'Noir, dos', 'White, back': 'Blanc, dos'}
 
 
 def merch_fr(s):
