@@ -34,6 +34,37 @@ def block(s, start, end, new):
     return s[:i] + T(new) + s[j + len(end):]
 
 
+# ---------- AI video lab block ----------
+LAB_FR = {
+    "AI video lab: from a flat logo to a 3D ride": "Labo vidéo IA : d’un logo plat à une balade en 3D",
+    "Ride 001 was made end to end by the AI agent, then rebuilt. The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.": "Ride 001 a été réalisé de bout en bout par l’agent IA, puis refait. La première version gardait le logo à plat : un vélo dessiné en tubes, sans rayons, pédales ni chaîne, et un fantôme qui flottait à côté. Le brief a été réécrit, chaque plan régénéré en quatre variantes, la meilleure choisie image par image, et seulement ensuite animée.",
+    "Before · after: the same street shot in v1 and v2": "Avant · après : le même plan de rue en v1 et en v2",
+    "1 · Mascot</b>Flat vector logo, the character reference": "1 · Mascotte</b>Logo vectoriel plat, la référence du personnage",
+    "2 · v1 key frame</b>Higgsfield: logo dropped into a scene, still flat": "2 · Image clé v1</b>Higgsfield : le logo posé dans une scène, encore plat",
+    "3 · v1 motion</b>Kling: it moves, but the bike has no real parts": "3 · Mouvement v1</b>Kling : ça bouge, mais le vélo n’a pas de vraies pièces",
+    "4 · First 3D pass</b>Nano Banana 3: a real bike, but the ghost floats": "4 · Premier passage 3D</b>Nano Banana 3 : un vrai vélo, mais le fantôme flotte",
+    "5 · Refined key frame</b>Seated, contact shadows, volumetric light": "5 · Image clé affinée</b>Assis sur la selle, ombres de contact, lumière volumétrique",
+    "6 · v2 motion</b>Kling 4.0: pedalling, spinning spokes, moving shadows": "6 · Mouvement v2</b>Kling 4.0 : il pédale, les rayons tournent, les ombres bougent",
+    "28 key frames and 5 clips for one 18-second reel.": "28 images clés et 5 clips pour une bande de 18 secondes.",
+    "The result: Ride 001 in 3D": "Le résultat : Ride 001 en 3D",
+    "Ride 001 · 3D reel · 18 s · sound on</b>Nano Banana 3 key frames, Kling 4.0 motion, ElevenLabs music and night sounds": "Ride 001 · bande 3D · 18 s · avec le son</b>Images clés Nano Banana 3, mouvement Kling 4.0, musique et sons de nuit ElevenLabs",
+    "Shorts · 9:16": "Shorts · 9:16",
+    "B-roll · the ride": "Plans de coupe · la balade",
+}
+
+
+def lab_fr(s):
+    i, j = s.find("<!-- lab:start -->"), s.find("<!-- lab:end -->")
+    if i < 0 or j < 0:
+        sys.exit("make-fr: lab block not found")
+    part = s[i:j]
+    for en, fr in LAB_FR.items():
+        if part.count(en) != 1:
+            sys.exit(f"make-fr: lab string not found once: {en[:60]!r}")
+        part = part.replace(en, T(fr))
+    return s[:i] + part + s[j:]
+
+
 # ---------- role data (shared by the table and the JSON-LD) ----------
 ROLES = [
     ["Construire"],
@@ -239,6 +270,8 @@ s = block(s, "const roles=[", "\n];", "const roles=" + json.dumps(ROLES, ensure_
 s = block(s, "const route=[", "];", """const route=[["A","Brief","Des balades de nuit d’un lieu à un autre, en anglais et en français, sans paroles."],["1","Identité","Emblème du cycliste, palette, Fraunces et Inter, charte de marque."],["2","Kit","Bannières, écrans de fin, filigrane et incrustations générés par le code."],["3","Modèles","Miniatures, couvertures verticales et avatar créés dans Canva, EN et FR."],["B","En ligne","Les deux chaînes habillées, reliées, trouvables et prêtes pour les vidéos.",1]];""")
 s = block(s, "const facts=[", "];", """const facts=[["2","chaînes, une par langue"],["5","modèles Canva"],["31","mots-clés de chaîne"],["4","couleurs de marque"]];""")
 s = block(s, "const sw=[", "];", """const sw=[["#12102A","Nuit"],["#ECEBF7","Fantôme"],["#9D8CFF","Lilas"],["#F2DFA4","Lune"]];""")
+
+s = lab_fr(s)
 
 leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:

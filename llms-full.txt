@@ -109,6 +109,19 @@ Route:
 Figures: 2 channels (one per language) · 5 Canva templates · 31 channel keywords · 4 brand colours.
 Brand palette: Night #12102A · Ghost #ECEBF7 · Lilac #9D8CFF · Moon #F2DFA4.
 
+### AI video lab: from a flat logo to a 3D ride
+
+Ride 001 was made end to end by the AI agent, then rebuilt. The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.
+
+- 1 · Mascot: flat vector logo, the character reference
+- 2 · v1 key frame (Higgsfield): logo dropped into a scene, still flat
+- 3 · v1 motion (Kling): it moves, but the bike has no real parts
+- 4 · First 3D pass (Nano Banana 3): a real bike, but the ghost floats
+- 5 · Refined key frame: seated on the saddle, contact shadows, volumetric light
+- 6 · v2 motion (Kling 4.0): pedalling, spinning spokes, moving shadows
+
+Result: an 18-second 3D reel, a vertical Short and b-roll, with ElevenLabs music and night sounds. 28 key frames and 5 clips for one reel.
+
 ## Experience: hands-on IT before the AI layer
 
 **CompTIA A+ certified.** The foundation under everything else: PC and mobile hardware, operating systems, networking, virtualisation and cloud basics, troubleshooting, security and operational procedures.

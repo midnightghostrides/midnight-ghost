@@ -159,6 +159,7 @@ tr.grp td{font-family:Fraunces,serif;font-size:19px;color:var(--lilac);padding-t
 .stop.end .dot{background:var(--moon);border-color:var(--moon);color:var(--bg)}
 .stop h3{font-size:18px;margin-bottom:6px}
 .stop p{font-size:14px;color:var(--mute)}
+.lab{margin-top:48px;padding-top:34px;border-top:1px solid var(--line)}.lab h3{font-size:26px;color:var(--ink)}.lab .lead{margin-top:10px}.lab video,.lab img{width:100%;display:block;border-radius:12px;border:1px solid color-mix(in srgb,var(--lilac) 35%,transparent);background:var(--deep)}.lab figure{margin:0}.lab figcaption{margin-top:7px;font-size:13px;line-height:1.45;color:var(--mute)}.lab figcaption b{display:block;color:var(--moon);font-weight:600}.lab .ba{margin-top:22px;max-width:900px}.lab .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;max-width:900px}.lab .stages img,.lab .stages video{aspect-ratio:16/9;object-fit:cover}.lab .note{font-size:13px;color:var(--mute);margin-top:14px}.lab .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);gap:16px;margin-top:20px;max-width:900px;align-items:start}.lab .res .side{display:grid;gap:16px}.lab .h4{font-family:Fraunces,serif;font-size:20px;margin-top:38px;color:var(--ink)}@media (max-width:700px){.lab .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab .res{grid-template-columns:1fr}.lab .res .side{grid-template-columns:.55fr 1fr}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:30px}
 .fact{border-top:2px solid var(--moon);padding-top:10px}
 .fact b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,3vw,36px);line-height:1.1}
@@ -314,6 +315,30 @@ footer .brand{font-family:Fraunces,serif;font-size:20px;color:var(--ink);font-we
   <div class="route" id="route"><div class="stop "><div class="dot">A</div><h3>Brief</h3><p>Night rides from place to place, English and French, no talking.</p></div><div class="stop "><div class="dot">1</div><h3>Identity</h3><p>Rider mark, palette, Fraunces and Inter, brand book.</p></div><div class="stop "><div class="dot">2</div><h3>Kit</h3><p>Banners, end screens, watermark and overlays generated from code.</p></div><div class="stop "><div class="dot">3</div><h3>Templates</h3><p>Thumbnails, vertical covers and avatar built in Canva, EN and FR.</p></div><div class="stop end"><div class="dot">B</div><h3>Live</h3><p>Both channels branded, linked, searchable and set for uploads.</p></div></div>
   <div class="facts" id="facts"><div class="fact"><b>2</b><span>channels, one per language</span></div><div class="fact"><b>5</b><span>Canva templates</span></div><div class="fact"><b>31</b><span>channel keywords</span></div><div class="fact"><b>4</b><span>brand colours</span></div></div>
   <div style="margin-top:26px"><div class="sw" style="color:var(--ink);font-weight:600">Brand palette</div><div class="swatches" id="sw"><span class="sw"><i style="background:#12102A"></i>Night #12102A</span><span class="sw"><i style="background:#ECEBF7"></i>Ghost #ECEBF7</span><span class="sw"><i style="background:#9D8CFF"></i>Lilac #9D8CFF</span><span class="sw"><i style="background:#F2DFA4"></i>Moon #F2DFA4</span></div></div>
+  <!-- lab:start -->
+  <div class="lab" id="lab">
+  <h3>AI video lab: from a flat logo to a 3D ride</h3>
+  <p class="lead">Ride 001 was made end to end by the AI agent, then rebuilt. The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.</p>
+  <figure class="ba"><video src="/lab/before-after.mp4" poster="/lab/before-after.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Before and after: the flat 2D ghost on a tube-drawn bike, next to the 3D ghost seated on a detailed lilac bicycle with soft shadows"></video><figcaption>Before · after: the same street shot in v1 and v2</figcaption></figure>
+  <div class="stages">
+    <figure><img src="/lab/1-mascot.jpg" alt="Stage 1: the flat vector mascot" loading="lazy" width="360" height="203"><figcaption><b>1 · Mascot</b>Flat vector logo, the character reference</figcaption></figure>
+    <figure><img src="/lab/2-v1-keyframe.jpg" alt="Stage 2: the flat ghost placed in a night street" loading="lazy" width="360" height="203"><figcaption><b>2 · v1 key frame</b>Higgsfield: logo dropped into a scene, still flat</figcaption></figure>
+    <figure><video src="/lab/3-v1-motion.mp4" poster="/lab/3-v1-motion.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Stage 3: the flat ghost glides down the street"></video><figcaption><b>3 · v1 motion</b>Kling: it moves, but the bike has no real parts</figcaption></figure>
+    <figure><img src="/lab/4-v2-first-3d.jpg" alt="Stage 4: a real bicycle but the ghost floats above the saddle" loading="lazy" width="360" height="203"><figcaption><b>4 · First 3D pass</b>Nano Banana 3: a real bike, but the ghost floats</figcaption></figure>
+    <figure><img src="/lab/5-v2-keyframe.jpg" alt="Stage 5: the ghost seated on the saddle with soft shadows and headlight beam" loading="lazy" width="360" height="203"><figcaption><b>5 · Refined key frame</b>Seated, contact shadows, volumetric light</figcaption></figure>
+    <figure><video src="/lab/6-v2-motion.mp4" poster="/lab/6-v2-motion.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Stage 6: the ghost pedals along a wet cobblestone street"></video><figcaption><b>6 · v2 motion</b>Kling 4.0: pedalling, spinning spokes, moving shadows</figcaption></figure>
+  </div>
+  <p class="note">28 key frames and 5 clips for one 18-second reel.</p>
+  <div class="h4">The result: Ride 001 in 3D</div>
+  <div class="res">
+    <figure><video src="/lab/ride-001-reel.mp4" poster="/lab/ride-001-reel.jpg" autoplay="" muted="" loop="" playsinline="" controls="" aria-label="Ride 001 reel in 3D: the mascot waits under a clock tower at midnight, rides a lamp-lit cobblestone street, crosses a stone bridge and rides up a hill toward a full moon"></video><figcaption><b>Ride 001 · 3D reel · 18 s · sound on</b>Nano Banana 3 key frames, Kling 4.0 motion, ElevenLabs music and night sounds</figcaption></figure>
+    <div class="side">
+      <figure><video src="/lab/ride-001-short.mp4" poster="/lab/ride-001-short.jpg" autoplay="" muted="" loop="" playsinline="" controls="" aria-label="Vertical short: the ghost rides toward the camera down a lantern-lit lane"></video><figcaption><b>Shorts · 9:16</b></figcaption></figure>
+      <figure><video src="/lab/ride-001-ride.mp4" poster="/lab/ride-001-ride.jpg" autoplay="" muted="" loop="" playsinline="" controls="" aria-label="Side tracking shot: the ghost pedals a detailed lilac bicycle along a wet cobblestone street"></video><figcaption><b>B-roll · the ride</b></figcaption></figure>
+    </div>
+  </div>
+  </div>
+  <!-- lab:end -->
 </div></section>
 
 <section class="band" id="experience"><div class="wrap">

@@ -109,6 +109,19 @@ Un brief, deux langues, deux chaînes YouTube. Dirigé par Midnight Ghost et ré
 Chiffres : 2 chaînes (une par langue) · 5 modèles Canva · 31 mots-clés de chaîne · 4 couleurs de marque.
 Palette : Nuit #12102A · Fantôme #ECEBF7 · Lilas #9D8CFF · Lune #F2DFA4.
 
+### Labo vidéo IA : d’un logo plat à une balade en 3D
+
+Ride 001 a été réalisé de bout en bout par l’agent IA, puis refait. La première version gardait le logo à plat : un vélo dessiné en tubes, sans rayons, pédales ni chaîne, et un fantôme qui flottait à côté. Le brief a été réécrit, chaque plan régénéré en quatre variantes, la meilleure choisie image par image, et seulement ensuite animée.
+
+- 1 · Mascotte : logo vectoriel plat, la référence du personnage
+- 2 · Image clé v1 (Higgsfield) : le logo posé dans une scène, encore plat
+- 3 · Mouvement v1 (Kling) : ça bouge, mais le vélo n’a pas de vraies pièces
+- 4 · Premier passage 3D (Nano Banana 3) : un vrai vélo, mais le fantôme flotte
+- 5 · Image clé affinée : assis sur la selle, ombres de contact, lumière volumétrique
+- 6 · Mouvement v2 (Kling 4.0) : il pédale, les rayons tournent, les ombres bougent
+
+Résultat : une bande 3D de 18 secondes, un Short vertical et des plans de coupe, avec musique et sons de nuit ElevenLabs. 28 images clés et 5 clips pour une bande.
+
 ## Expérience : l’informatique de terrain avant la couche IA
 
 **Certifié CompTIA A+.** Le socle de tout le reste : matériel PC et mobile, systèmes d’exploitation, réseaux, bases de la virtualisation et du cloud, dépannage, sécurité et procédures opérationnelles.
