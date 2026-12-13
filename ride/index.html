@@ -61,7 +61,23 @@ const EASY_TIME    = 10;     // s of easy mode at the start
 const HITBOX       = 0.8;    // obstacles collide with 80% of their sprite
 const COYOTE       = 0.09;   // s you can still jump after leaving the ground
 const JUMP_BUFFER  = 0.12;   // s a jump press is remembered before landing
-const MILESTONE    = 500;    // points between ghost modes
+const MILESTONE    = 500;    // points between ghost modes (and zone changes)
+const GHOST_TIME   = 3;      // s of ghost mode: you pass through everything
+const ORB_PTS      = 5;      // points per moon orb (times the combo multiplier)
+const COMBO_STEP   = 5;      // orbs in a row for +1 multiplier
+const COMBO_MAX    = 4;      // highest multiplier
+const RAMP_FORCE   = 1.3;    // ramp launch = JUMP_FORCE × this
+const MAGNET_TIME  = 8;      // s
+const WINGS_TIME   = 10;     // s of double jump
+const ITEM_GAP     = [12, 20]; // s between power-ups
+
+/* zones: every MILESTONE the ride moves to the next part of the city */
+const ZONES = [
+  { name: "NEON DOWNTOWN",  sky: ["#060818", "#0a0e27", "#24125a"], haze: [107, 47, 209] },
+  { name: "HARBOR FOG",     sky: ["#03101a", "#062030", "#0f3d4f"], haze: [0, 170, 200], fog: true },
+  { name: "RED RAIN",       sky: ["#12030c", "#260820", "#4a1038"], haze: [255, 56, 96], rain: true },
+  { name: "AURORA HEIGHTS", sky: ["#020a10", "#081a2a", "#123f3a"], haze: [60, 230, 160], aurora: true }
+];
 
 /* =====================================================================
    2. PALETTE
@@ -162,6 +178,12 @@ const Audio_ = {
     this.tone("sine", 900, 220, t + 0.15, 0.85, 0.12); this.noiseHit(t + 0.2, 0.8, 0.18, 600, 3200); },     // thump + ghostly whoosh
   point() { if (!this.ctx) return; if (SND.point) return this.playBuf("point", 0.7); const t = this.ctx.currentTime;
     [1047, 1319, 1568, 2093].forEach((f, i) => this.tone("triangle", f, f, t + i * 0.07, 0.32, 0.14)); },
+  orb(n) { if (!this.ctx) return; const t = this.ctx.currentTime, f = 880 * Math.pow(2, Math.min(n, 12) / 12);   // pitch climbs with the combo
+    this.tone("triangle", f, f * 1.5, t, 0.09, 0.07); },
+  power() { if (!this.ctx) return; const t = this.ctx.currentTime;
+    [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone("square", f, f, t + i * 0.05, 0.18, 0.05)); },
+  shield() { if (!this.ctx) return; const t = this.ctx.currentTime; this.noiseHit(t, 0.3, 0.4, 3000, 400); this.tone("sine", 1200, 300, t, 0.3, 0.12); },
+  ramp() { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone("sawtooth", 200, 1200, t, 0.3, 0.08); this.noiseHit(t, 0.25, 0.15, 800, 4000); },
   /* --- synthwave loop: 100 BPM, Am – F – C – G, bass, arp, pad, drums --- */
   startMusic() {
     if (!this.ctx || this.musicOn) return; this.musicOn = true;
@@ -195,8 +217,10 @@ const Audio_ = {
    7. GAME STATE
    ===================================================================== */
 const S = { mode: "start", t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, best: 0, nextMilestone: MILESTONE,
-            spawnIn: 1.6, obstacles: [], particles: [], ghostT: 0, shake: 0, overAt: 0, flash: 0 };
-const R = { x: 70, y: 0, vy: 0, w: 44, h: 34, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, deadVy: 0, deadY: 0 };
+            spawnIn: 1.6, obstacles: [], particles: [], ghostT: 0, shake: 0, overAt: 0, flash: 0,
+            orbs: [], items: [], pops: [], bonus: 0, combo: 0, itemIn: 8, invuln: 0,
+            pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0, rain: [] };
+const R = { x: 70, y: 0, vy: 0, w: 44, h: 34, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, deadVy: 0, deadY: 0, airJumps: 1 };
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 S.best = CAPTURE ? 1250 : store.get("mgr_best", 0);
@@ -205,8 +229,10 @@ Audio_.muted = store.get("mgr_muted", false);
 function resetRun() {
   seed = CAPTURE ? 2026 : (Date.now() & 0xffff);
   Object.assign(S, { t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, nextMilestone: MILESTONE, spawnIn: 1.6,
-                     obstacles: [], particles: [], ghostT: 0, shake: 0, flash: 0 });
-  Object.assign(R, { y: GROUND, vy: 0, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false });
+                     obstacles: [], particles: [], ghostT: 0, shake: 0, flash: 0,
+                     orbs: [], items: [], pops: [], bonus: 0, combo: 0, itemIn: rr(6, 10), invuln: 0,
+                     pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0 });
+  Object.assign(R, { y: GROUND, vy: 0, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, airJumps: 1 });
 }
 
 /* =====================================================================
@@ -383,26 +409,76 @@ function drawBillboard(g, x, roofY, ad, t) {
   g.globalAlpha = 0.25; px(g, bx + 2, by + h - 2, w - 4, 1, ad.col); g.globalAlpha = 1;   // under-glow
 }
 
+function drawCat(g, x, y, t) {                             // 18×11 black street cat running at you, glowing eyes
+  const leg = Math.sin(t * 30) > 0;
+  px(g, x + 4, y - 8, 12, 5, C.black); px(g, x + 1, y - 11, 6, 6, C.black);           // body + head
+  px(g, x + 1, y - 12, 1, 2, C.black); px(g, x + 5, y - 12, 1, 2, C.black);           // ears
+  px(g, x + 15, y - 11 + (leg ? 0 : 1), 2, 4, C.black); px(g, x + 16, y - 12 + (leg ? 0 : 1), 2, 2, C.black); // tail
+  px(g, x + (leg ? 4 : 6), y - 3, 2, 3, C.black); px(g, x + (leg ? 13 : 11), y - 3, 2, 3, C.black);           // legs
+  g.save(); g.shadowColor = "#ffd36b"; g.shadowBlur = 5; px(g, x + 2, y - 9, 1, 1, "#ffd36b"); px(g, x + 4, y - 9, 1, 1, "#ffd36b"); g.restore();
+  px(g, x + 4, y - 8, 12, 1, C.steel);
+}
+function drawSwoop(g, x, y, t) {                           // red-eyed swooping bat (moves up and down)
+  drawBat(g, x, y, t * 1.4); g.save(); g.globalAlpha = 0.5; g.shadowColor = C.red; g.shadowBlur = 8; px(g, x + 8, y - 8, 4, 1, C.red); g.restore();
+}
+function drawRamp(g, x, y, t) {                            // 34×11 neon kicker ramp (harmless: launches you)
+  g.fillStyle = "#1a1f4a"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y - 11); g.lineTo(x + 34, y - 11); g.lineTo(x + 34, y); g.closePath(); g.fill();
+  g.save(); g.shadowColor = "#ffd36b"; g.shadowBlur = 8; g.strokeStyle = "#ffd36b"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(x + 0.5, y - 0.5); g.lineTo(x + 30.5, y - 11.5); g.lineTo(x + 34, y - 11.5); g.stroke(); g.restore();
+  for (let i = 0; i < 3; i++) { const a = (Math.floor(t * 8) + i) % 3 === 0 ? 1 : 0.35; g.globalAlpha = a; px(g, x + 9 + i * 7, y - 3 - i * 2.4, 3, 1, "#ffd36b"); } g.globalAlpha = 1;
+}
+
 const OB = {                                  // obstacle catalogue: size, height above road, drawer
   barrier: { w: 24, h: 19, lift: 0, draw: drawBarrier },
   cone:    { w: 12, h: 16, lift: 0, draw: drawCone },
   cone2:   { w: 26, h: 16, lift: 0, draw: (g, x, y, t) => { drawCone(g, x, y); drawCone(g, x + 14, y); }, img: "cone" },
   bat:     { w: 20, h: 12, lift: 24, draw: drawBat, air: true },
-  drone:   { w: 24, h: 10, lift: 23, draw: drawDrone, air: true }
+  drone:   { w: 24, h: 10, lift: 23, draw: drawDrone, air: true },
+  cat:     { w: 18, h: 11, lift: 0, draw: drawCat, vx: 80 },               // runs toward you
+  swoop:   { w: 20, h: 12, lift: 26, draw: drawSwoop, air: true, swing: 13 },   // flies up and down
+  ramp:    { w: 34, h: 11, lift: 0, draw: drawRamp, safe: true }            // launches you up
 };
+const obsLift = o => { const d = OB[o.type]; return d.lift + (d.swing ? Math.sin(S.t * 3.2 + o.ph) * d.swing : 0); };
 function drawObstacle(g, o, t) {
-  const d = OB[o.type], im = IMG[d.img || o.type], y = GROUND - d.lift + (d.air ? Math.round(Math.sin(t * 4 + o.ph) * 1.5) : 0);
+  const d = OB[o.type], im = IMG[d.img || o.type], y = Math.round(GROUND - obsLift(o) + (d.air && !d.swing ? Math.sin(t * 4 + o.ph) * 1.5 : 0));
   if (im) { if (o.type === "cone2") { g.drawImage(im, o.x, y - 16, 12, 16); g.drawImage(im, o.x + 14, y - 16, 12, 16); } else g.drawImage(im, o.x, y - d.h, d.w, d.h); }
   else d.draw(g, o.x, y, t);
+}
+/* moon orbs + power-up capsules */
+const ITEMS = { shield: { col: C.cyan, label: "SHIELD", ch: "S" }, magnet: { col: C.red, label: "MAGNET", ch: "M" }, wings: { col: "#ffd36b", label: "DOUBLE JUMP", ch: "2" } };
+function drawOrb(g, o, t) {
+  const y = Math.round(o.y + Math.sin(t * 5 + o.x * 0.05) * 1.5);
+  g.save(); g.shadowColor = C.cyan; g.shadowBlur = 6; g.fillStyle = "#bff8ff"; g.beginPath(); g.arc(Math.round(o.x), y, 3, 0, Math.PI * 2); g.fill(); g.restore();
+  px(g, o.x - 1, y - 2, 2, 2, "#ffffff"); g.fillStyle = "rgba(10,14,39,.35)"; g.fillRect(Math.round(o.x) + 1, y, 1, 1);
+}
+function drawItem(g, it, t) {
+  const k = ITEMS[it.kind], x = Math.round(it.x), y = Math.round(it.y + Math.sin(t * 4) * 2), r = 7;
+  g.save(); g.shadowColor = k.col; g.shadowBlur = 10 + Math.sin(t * 8) * 4; g.strokeStyle = k.col; g.lineWidth = 1; g.fillStyle = "rgba(10,14,39,.85)";
+  g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + t * 1.5; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); g.restore();
+  pixelText(g, k.ch, x - 2, y - 3, k.col);
 }
 
 /* =====================================================================
    10. BACKGROUND RENDERING (moon, skyline, neon, lights, wet road)
    ===================================================================== */
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixRGB = (a, c, k) => a.map((v, i) => Math.round(v + (c[i] - v) * k));
+const rgb = (a, al = 1) => `rgba(${a[0]},${a[1]},${a[2]},${al})`;
+function zoneLook() {                               // current zone colours, blended during a zone change
+  const A = ZONES[S.prevZone % ZONES.length], Z = ZONES[S.zone % ZONES.length], k = S.zoneMix;
+  return { sky: Z.sky.map((c, i) => rgb(mixRGB(hexRGB(A.sky[i]), hexRGB(c), k))), haze: mixRGB(A.haze, Z.haze, k), z: Z, k };
+}
 function drawBackground(g, t, scroll) {
+  const L = zoneLook();
   const sky = g.createLinearGradient(0, 0, 0, GROUND);
-  sky.addColorStop(0, C.deep); sky.addColorStop(0.6, C.navy); sky.addColorStop(1, "#24125a");
+  sky.addColorStop(0, L.sky[0]); sky.addColorStop(0.6, L.sky[1]); sky.addColorStop(1, L.sky[2]);
   g.fillStyle = sky; g.fillRect(0, 0, VW, GROUND);
+  if (L.z.aurora) {                                 // aurora ribbons
+    g.save(); g.globalAlpha = 0.22 * L.k;
+    for (let band = 0; band < 3; band++) { g.fillStyle = band === 1 ? "#7affd0" : "#3ce6a0";
+      for (let x = 0; x < VW; x += 3) { const y = GROUND * (0.18 + band * 0.09) + Math.sin(x * 0.02 + t * 0.6 + band) * 10 + Math.sin(x * 0.007 - t * 0.3) * 14;
+        g.fillRect(x, y, 3, 10 + 6 * Math.sin(x * 0.05 + t + band)); } }
+    g.restore(); }
   for (const s of stars) { g.globalAlpha = 0.35 + 0.35 * Math.sin(t * 2 + s.tw); px(g, s.x, s.y, s.s, s.s, C.ghost); } g.globalAlpha = 1;
   // moon (barely moves)
   const tall = VH > VW * 1.15 && !CAPTURE;   // portrait: moon top-right under the buttons (top-left holds TOP RIDERS)
@@ -416,7 +492,7 @@ function drawBackground(g, t, scroll) {
     for (const k of [0, layerW]) for (const f of far) { const x = f.x - o + k; if (x > VW || x + f.w < 0) continue;
       g.fillRect(Math.round(x), GROUND - 18 - f.h, f.w, f.h + 18); if (f.spire) g.fillRect(Math.round(x + f.w / 2 - 1), GROUND - 30 - f.h, 2, 12); } }
   // haze
-  const hz = g.createLinearGradient(0, GROUND - 60, 0, GROUND); hz.addColorStop(0, "rgba(107,47,209,0)"); hz.addColorStop(1, "rgba(107,47,209,.35)");
+  const hz = g.createLinearGradient(0, GROUND - 60, 0, GROUND); hz.addColorStop(0, rgb(L.haze, 0)); hz.addColorStop(1, rgb(L.haze, 0.35));
   g.fillStyle = hz; g.fillRect(0, GROUND - 60, VW, 60);
   // near buildings with windows + neon signs
   const o2 = (scroll * 0.35) % layerW;
@@ -447,6 +523,22 @@ function drawBackground(g, t, scroll) {
     g.globalAlpha = 0.12; px(g, x, GROUND + 6, n.sign.w, 3, n.sign.col); } g.globalAlpha = 1;
   const o4 = scroll % 48; for (let x = -o4; x < VW; x += 48) px(g, x, GROUND + 24, 22, 2, "rgba(232,250,255,.55)");
 }
+function drawWeather(g, t, scroll) {                // drawn over the world: fog banks or rain
+  const L = zoneLook();
+  if (L.z.fog) { g.save(); g.globalAlpha = 0.26 * L.k;
+    for (let i = 0; i < 4; i++) { const w = VW * 0.7, x = ((i * VW * 0.45 - scroll * (0.25 + i * 0.08)) % (VW + w) + VW + w) % (VW + w) - w;
+      const fg = g.createLinearGradient(0, GROUND - 70 + i * 12, 0, GROUND + 10); fg.addColorStop(0, "rgba(180,240,255,0)"); fg.addColorStop(0.6, "rgba(180,240,255,1)"); fg.addColorStop(1, "rgba(180,240,255,0)");
+      g.fillStyle = fg; g.fillRect(x, GROUND - 70 + i * 12, w, 80); }
+    g.restore(); }
+  if (L.z.rain) { g.save(); g.globalAlpha = 0.45 * L.k; g.strokeStyle = "#ff9db0"; g.lineWidth = 1; g.beginPath();
+    const n = Math.round(VW * VH / 1400);
+    for (let i = 0; i < n; i++) { const sx = (i * 97.3) % (VW + 60), sy = (i * 53.7) % VH, sp = 380 + (i % 5) * 40;
+      const x = ((sx - t * sp * 0.35 - scroll * 0.6) % (VW + 60) + VW + 60) % (VW + 60) - 30, y = (sy + t * sp) % VH;
+      g.moveTo(Math.round(x) + 0.5, Math.round(y)); g.lineTo(Math.round(x - 3) + 0.5, Math.round(y + 7)); }
+    g.stroke(); g.restore();
+    // splashes on the wet road
+    g.globalAlpha = 0.5 * L.k; for (let i = 0; i < 6; i++) { const x = ((i * 71 + Math.floor(t * 9) * 37) % VW); px(g, x, GROUND + 3 + (i % 3) * 6, 3, 1, "#ff9db0"); } g.globalAlpha = 1; }
+}
 
 /* =====================================================================
    11. UPDATE (physics, spawning, scoring, collisions)
@@ -456,23 +548,46 @@ function jumpReleased() { R.holdJump = false; if (R.vy < 0) R.vy *= JUMP_CUT; }
 
 function spawn() {
   const easy = S.runTime < EASY_TIME, x = VW + 10;
-  let types = ["barrier", "cone"];
-  if (!easy) types = types.concat(["bat", "drone", "barrier"]);
-  if (S.runTime > 22) types.push("cone2");
-  const type = types[Math.floor(rnd() * types.length)];
-  S.obstacles.push({ type, x, ph: rnd() * 6, passed: false });
+  let types = ["barrier", "cone", "cone"];
+  if (!easy) types = types.concat(["bat", "drone", "barrier", "ramp"]);
+  if (S.runTime > 20) types.push("cone2", "cat", "cat");
+  if (S.runTime > 32) types.push("swoop", "swoop", "ramp");
+  let type = types[Math.floor(rnd() * types.length)];
+  const prev = S.obstacles[S.obstacles.length - 1];
+  if (type === "ramp" && prev && prev.type === "ramp") type = "barrier";       // no ramp twins
+  const d = OB[type];
+  S.obstacles.push({ type, x, ph: rnd() * 6, passed: false, minGap: 99 });
+  // moon orbs that teach the line: an arc over ground obstacles, a low trail under flyers, a sky trail after ramps
+  const r = rnd(), cx = x + d.w / 2;
+  if (type === "ramp") {
+    const vy0 = -JUMP_FORCE * RAMP_FORCE;
+    for (let i = 0; i < 8; i++) { const tt = 0.12 + i * 0.1; orb(x + d.w + S.speed * tt, GROUND - 18 + vy0 * tt + GRAVITY * tt * tt / 2); }
+  } else if (d.air && r < 0.55) { for (let i = -1; i <= 1; i++) orb(cx + i * 16, GROUND - 9); }
+  else if (!d.air && r < 0.6) { for (let i = -2; i <= 2; i++) orb(cx + i * 15, GROUND - 26 - 34 * (1 - (i / 2.6) ** 2)); }
+  else if (r < 0.8) { for (let i = 0; i < 4; i++) orb(x + d.w + 60 + i * 16, GROUND - 12); }
   // next gap: random time, but never shorter than one jump + reaction at this speed (no impossible combos)
-  const air = 2 * JUMP_FORCE / GRAVITY, minGap = (S.speed * (air + 0.28) + 50) / S.speed;
+  const air = 2 * JUMP_FORCE / GRAVITY * (type === "ramp" ? RAMP_FORCE : 1), minGap = (S.speed * (air + 0.28) + 50 + (d.vx || 0) * air) / S.speed;
   let gap = rr(SPAWN_MIN, SPAWN_MAX) * (easy ? 1.45 : 1) * (1.15 - 0.3 * (S.speed - START_SPEED) / (MAX_SPEED - START_SPEED));
   S.spawnIn = Math.max(gap, minGap);
+  // power-up capsule floating in the middle of the gap (needs a jump to grab)
+  S.itemIn -= S.spawnIn;
+  if (S.itemIn <= 0 && type !== "ramp" && S.runTime > 6) {
+    const kinds = Object.keys(ITEMS).filter(k => !(k === "shield" && S.pw.shield));
+    S.items.push({ kind: kinds[Math.floor(rnd() * kinds.length)], x: x + d.w + S.speed * S.spawnIn * 0.5, y: GROUND - 46 });
+    S.itemIn = rr(ITEM_GAP[0], ITEM_GAP[1]);
+  }
 }
+function orb(x, y) { S.orbs.push({ x, y, got: false }); }
+const mult = () => Math.min(COMBO_MAX, 1 + Math.floor(S.combo / COMBO_STEP));
+function pop(x, y, txt, col) { S.pops.push({ x, y, txt, col: col || C.ghost, life: 0.9 }); }
+function addBonus(n, x, y, txt, col) { S.bonus += n; pop(x, y, txt || "+" + n, col); }
 
 function riderBox() {
   const h = R.duck && R.onGround ? 22 : (R.duck ? 24 : 34);
   return { x: R.x + 6, y: R.y - h + 3, w: 32, h: h - 4 };
 }
 function obsBox(o) {
-  const d = OB[o.type], w = d.w * HITBOX, h = d.h * HITBOX, yb = GROUND - d.lift;
+  const d = OB[o.type], w = d.w * HITBOX, h = d.h * HITBOX, yb = GROUND - obsLift(o);
   return { x: o.x + (d.w - w) / 2, y: yb - d.h + (d.h - h) / 2, w, h };
 }
 const hit = (a, c) => a.x < c.x + c.w && a.x + a.w > c.x && a.y < c.y + c.h && a.y + a.h > c.y;
@@ -482,23 +597,70 @@ function update(dt) {
   if (S.mode !== "playing") { if (S.mode === "over") updateDeath(dt); updateParticles(dt); return; }
   S.runTime += dt;
   if (S.runTime > EASY_TIME) S.speed = Math.min(MAX_SPEED, S.speed + SPEED_STEP * dt);
-  S.dist += S.speed * dt; S.score = Math.floor(S.dist / 10);
-  if (S.score >= S.nextMilestone) { S.nextMilestone += MILESTONE; S.ghostT = 1.6; S.speed = Math.min(MAX_SPEED, S.speed + GHOST_STEP); Audio_.point(); }
-  S.ghostT = Math.max(0, S.ghostT - dt);
+  S.dist += S.speed * dt; S.score = Math.floor(S.dist / 10) + S.bonus;
+  if (S.score >= S.nextMilestone) {             // ghost mode + next zone of the city
+    S.nextMilestone += MILESTONE; S.ghostT = GHOST_TIME; S.speed = Math.min(MAX_SPEED, S.speed + GHOST_STEP); Audio_.point();
+    S.prevZone = S.zone; S.zone++; S.zoneMix = 0; S.zoneT = 2.6;
+  }
+  S.ghostT = Math.max(0, S.ghostT - dt); S.invuln = Math.max(0, S.invuln - dt);
+  S.zoneMix = Math.min(1, S.zoneMix + dt / 1.8); S.zoneT = Math.max(0, S.zoneT - dt);
+  S.pw.magnet = Math.max(0, S.pw.magnet - dt); S.pw.wings = Math.max(0, S.pw.wings - dt);
   // rider physics
   R.sinceGround = R.onGround ? 0 : R.sinceGround + dt; R.bufferT = Math.max(0, R.bufferT - dt);
   if (R.bufferT > 0 && (R.onGround || R.sinceGround < COYOTE) && R.vy >= 0) {
     R.vy = -JUMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.bufferT = 0; Audio_.jump();
     if (!R.holdJump) R.vy *= 0.72;   // a quick tap still gives a useful hop
+  } else if (R.bufferT > 0 && !R.onGround && R.sinceGround >= COYOTE && S.pw.wings > 0 && R.airJumps > 0) {   // double jump
+    R.vy = -JUMP_FORCE * 0.85; R.airJumps--; R.bufferT = 0; Audio_.jump();
+    for (let i = 0; i < 10; i++) S.particles.push({ x: R.x + 20, y: R.y - 6, vx: rr(-120, 40), vy: rr(20, 120), life: rr(0.2, 0.45), c: "#ffd36b" });
   }
   if (!R.onGround) { R.vy += GRAVITY * (R.duck ? FAST_FALL : 1) * dt; R.y += R.vy * dt;
-    if (R.y >= GROUND) { R.y = GROUND; R.vy = 0; R.onGround = true; dust(4); } }
+    if (R.y >= GROUND) { R.y = GROUND; R.vy = 0; R.onGround = true; R.airJumps = 1; dust(4); } }
   // obstacles
   S.spawnIn -= dt; if (S.spawnIn <= 0) spawn();
-  for (const o of S.obstacles) o.x -= S.speed * dt;
-  S.obstacles = S.obstacles.filter(o => o.x > -40);
-  const rb = riderBox();
-  for (const o of S.obstacles) if (hit(rb, obsBox(o))) { crash(); break; }
+  for (const o of S.obstacles) o.x -= (S.speed + (OB[o.type].vx || 0)) * dt;
+  for (const o of S.orbs) o.x -= S.speed * dt;
+  for (const it of S.items) it.x -= S.speed * dt;
+  const rb = riderBox(), rcx = rb.x + rb.w / 2, rcy = rb.y + rb.h / 2, phase = S.ghostT > 0 || S.invuln > 0;
+  for (const o of S.obstacles) {
+    const d = OB[o.type];
+    if (d.safe) {                                   // ramp: roll onto it and get launched
+      if (!o.used && R.onGround && R.x + 38 > o.x + 4 && R.x + 20 < o.x + d.w) {
+        o.used = true; R.vy = -JUMP_FORCE * RAMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.airJumps = 1; Audio_.ramp();
+        addBonus(10, R.x + 24, R.y - 44, "AIR! +10", "#ffd36b");
+      } continue; }
+    const ob = obsBox(o);
+    if (rb.x < ob.x + ob.w && rb.x + rb.w > ob.x) o.minGap = Math.min(o.minGap, d.air ? ob.y - (rb.y + rb.h) >= 0 ? 99 : rb.y - (ob.y + ob.h) : ob.y - (rb.y + rb.h));
+    if (!o.passed && o.x + d.w < R.x + 4) { o.passed = true;
+      if (o.minGap >= 0 && o.minGap < 7 && !phase) addBonus(5 * mult(), R.x + 30, R.y - 40, "CLOSE! +" + 5 * mult(), C.red); }
+    if (!o.dead && !phase && hit(rb, ob)) {
+      if (S.pw.shield) {                            // shield takes the hit
+        S.pw.shield = false; S.invuln = 1; o.dead = true; S.shake = 0.15; Audio_.shield(); pop(R.x + 24, R.y - 44, "SHIELD SAVED YOU", C.cyan);
+        for (let i = 0; i < 18; i++) S.particles.push({ x: o.x + d.w / 2, y: ob.y + ob.h / 2, vx: rr(-60, 220), vy: rr(-200, 40), life: rr(0.4, 0.8), c: [C.cyan, C.ghost][i % 2] });
+      } else { crash(); return; }
+    }
+  }
+  S.obstacles = S.obstacles.filter(o => o.x > -40 && !o.dead);
+  // orbs: magnet pulls them in; a missed orb breaks the combo
+  for (const o of S.orbs) {
+    if (o.got) continue;
+    const dx = rcx - o.x, dy = rcy - o.y, dd = Math.hypot(dx, dy);
+    if (S.pw.magnet > 0 && dd < 120) { const k = Math.min(1, dt * 9); o.x += dx * k; o.y += dy * k; }
+    if (Math.abs(dx) < rb.w / 2 + 5 && Math.abs(dy) < rb.h / 2 + 5) {
+      o.got = true; S.combo++; const m = mult(), n = ORB_PTS * m; S.bonus += n; Audio_.orb(S.combo);
+      if (S.combo % COMBO_STEP === 0 && m > 1 && S.combo / COMBO_STEP < COMBO_MAX) pop(o.x, o.y - 10, "COMBO x" + m, "#ffd36b"); else pop(o.x, o.y - 6, "+" + n, "#bff8ff");
+      for (let i = 0; i < 5; i++) S.particles.push({ x: o.x, y: o.y, vx: rr(-60, 60), vy: rr(-90, 10), life: rr(0.2, 0.4), c: "#bff8ff" });
+    } else if (o.x < R.x - 8 && S.combo) { S.combo = 0; }
+  }
+  S.orbs = S.orbs.filter(o => !o.got && o.x > -10);
+  // power-ups
+  for (const it of S.items) {
+    if (Math.abs(rcx - it.x) < rb.w / 2 + 7 && Math.abs(rcy - it.y) < rb.h / 2 + 7) {
+      it.got = true; Audio_.power(); pop(it.x, it.y - 12, ITEMS[it.kind].label + "!", ITEMS[it.kind].col);
+      if (it.kind === "shield") S.pw.shield = true; else if (it.kind === "magnet") S.pw.magnet = MAGNET_TIME; else S.pw.wings = WINGS_TIME;
+    }
+  }
+  S.items = S.items.filter(it => !it.got && it.x > -12);
   if (R.onGround && Math.floor(S.t * 30) % 3 === 0) dust(1);
   updateParticles(dt);
 }
@@ -511,7 +673,8 @@ function crash() {
 }
 function updateDeath(dt) { R.deadVy += 60 * dt; R.deadY += R.deadVy * dt * 0.5; S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt * 2.5); }
 function dust(n) { for (let i = 0; i < n; i++) S.particles.push({ x: R.x + 2, y: GROUND - 1, vx: rr(-90, -30), vy: rr(-30, -5), life: rr(0.15, 0.35), c: "rgba(0,240,255,.6)" }); }
-function updateParticles(dt) { for (const p of S.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt; } S.particles = S.particles.filter(p => p.life > 0); }
+function updateParticles(dt) { for (const p of S.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt; } S.particles = S.particles.filter(p => p.life > 0);
+  for (const p of S.pops) { p.y -= 22 * dt; p.life -= dt; } S.pops = S.pops.filter(p => p.life > 0); }
 
 /* =====================================================================
    12. RENDER (world into the pixel buffer, UI on the full-res canvas)
@@ -523,12 +686,20 @@ function render() {
   if (S.shake > 0) g.translate(Math.round(rr(-3, 3) * S.shake * 3), Math.round(rr(-2, 2) * S.shake * 3));
   drawBackground(g, t, scroll);
   for (const o of S.obstacles) drawObstacle(g, o, t);
+  for (const o of S.orbs) drawOrb(g, o, t);
+  for (const it of S.items) drawItem(g, it, t);
   // rider + wet-road reflection
   const frame = Math.floor(t * (8 + S.speed / 40)) % 2;
-  const ghostFlicker = S.ghostT > 0 ? (Math.floor(t * 20) % 2 ? 0.45 : 1) : 1;
+  const ghostFlicker = S.ghostT > 0 ? (S.ghostT < 0.8 && Math.floor(t * 20) % 2 ? 0.3 : 0.55) : S.invuln > 0 ? (Math.floor(t * 20) % 2 ? 0.35 : 1) : 1;
   if (!R.dead) {
     g.save(); g.translate(0, GROUND * 2 + 2); g.scale(1, -1); drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, 0.18); g.restore();
     drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, ghostFlicker);
+    const rb = riderBox(), cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2;
+    if (S.pw.shield) { g.save(); g.globalAlpha = 0.5 + 0.2 * Math.sin(t * 6); g.strokeStyle = C.cyan; g.shadowColor = C.cyan; g.shadowBlur = 8; g.lineWidth = 1;
+      g.beginPath(); g.ellipse(cx, cy, rb.w / 2 + 7, rb.h / 2 + 7, 0, 0, Math.PI * 2); g.stroke(); g.restore(); }
+    if (S.pw.magnet > 0) { g.save(); g.globalAlpha = 0.18 + 0.1 * Math.sin(t * 10); g.strokeStyle = C.red; g.setLineDash([3, 4]); g.lineDashOffset = -t * 30;
+      g.beginPath(); g.arc(cx, cy, 34 + Math.sin(t * 4) * 3, 0, Math.PI * 2); g.stroke(); g.restore(); }
+    if (S.pw.wings > 0 && !R.onGround && R.airJumps > 0) { g.globalAlpha = 0.7; px(g, R.x + 6, R.y - 30 + Math.sin(t * 20) * 2, 6, 2, "#ffd36b"); px(g, R.x + 2, R.y - 28 + Math.sin(t * 20) * 2, 4, 2, "#ffd36b"); g.globalAlpha = 1; }
   } else {
     drawRiderOrImg(g, R.x + (S.t - S.overAt) * 30, GROUND, t, false, 0, Math.max(0, 1 - (S.t - S.overAt) * 1.5));   // the bike skids away
     g.save(); g.globalAlpha = 0.85; g.shadowColor = C.cyan; g.shadowBlur = 10; g.fillStyle = C.ghost;               // the ghost floats up
@@ -537,6 +708,7 @@ function render() {
     px(g, gx + 4, gy + 4, 1, 3, C.navy); px(g, gx + 8, gy + 4, 1, 3, C.navy);
   }
   for (const p of S.particles) { g.globalAlpha = Math.min(1, p.life * 2); px(g, p.x, p.y, 2, 2, p.c); } g.globalAlpha = 1;
+  drawWeather(g, t, scroll);
   if (S.ghostT > 0) { g.fillStyle = `rgba(0,240,255,${0.08 * Math.abs(Math.sin(t * 20))})`; g.fillRect(0, 0, VW, VH); }
   if (S.flash > 0) { g.fillStyle = `rgba(255,56,96,${0.35 * S.flash})`; g.fillRect(0, 0, VW, VH); }
   // vignette
@@ -584,15 +756,32 @@ function drawUI() {
   if (S.mode === "playing") {                      // HUD only while riding (the game-over card shows the score)
     text(String(S.score).padStart(5, "0"), W - u * 12, top + u * 2.2, u * 3.4, C.ghost, "right", C.cyan);
     text("HI " + String(S.best).padStart(5, "0"), W - u * 12, top + u * 6, u * 2.2, C.cyan, "right");
-    if (S.ghostT > 0) text("GHOST MODE", W / 2, H * 0.22, u * 4.5, C.ghost, "center", C.purple);
+    if (S.zoneT > 0) { ctx.globalAlpha = Math.min(1, S.zoneT * 1.5);
+      text("GHOST MODE", W / 2, H * 0.2, u * 4.5, C.ghost, "center", C.purple);
+      text("ZONE " + (S.zone % ZONES.length + 1) + " · " + ZONES[S.zone % ZONES.length].name, W / 2, H * 0.2 + u * 5, u * 2.6, C.cyan, "center", C.cyan); ctx.globalAlpha = 1; }
+    else if (S.ghostT > 0) text("GHOST MODE", W / 2, H * 0.2, u * 4.5, C.ghost, "center", C.purple);
+    if (mult() > 1) text("x" + mult() + " COMBO", W - u * 12, top + u * 9.6, u * 2.2, "#ffd36b", "right", "#ffd36b");
+    // active power-ups, bottom-left: icon + time bar
+    let px0 = Math.max(16, W * 0.03); const py = H - u * 4.5;
+    for (const k of ["shield", "magnet", "wings"]) {
+      const on = k === "shield" ? S.pw.shield : S.pw[k] > 0; if (!on) continue;
+      const it = ITEMS[k]; text(it.label, px0, py, u * 1.9, it.col, "left", it.col, 800);
+      ctx.font = `800 ${u * 1.9}px "Courier New", ui-monospace, monospace`; const tw = ctx.measureText(it.label).width;
+      if (k !== "shield") { const f = S.pw[k] / (k === "magnet" ? MAGNET_TIME : WINGS_TIME); ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(px0, py + u * 1.4, tw, u * 0.5); ctx.fillStyle = it.col; ctx.fillRect(px0, py + u * 1.4, tw * f, u * 0.5); }
+      px0 += tw + u * 3;
+    }
   }
+  if (S.mode === "playing" || S.mode === "over") for (const p of S.pops) {   // floating "+10", "COMBO x3", "CLOSE!"
+    ctx.globalAlpha = Math.min(1, p.life * 2.5); text(p.txt, p.x * SCALE, p.y * SCALE, u * 2, p.col, "center", p.col, 800); ctx.globalAlpha = 1; }
   if (S.mode === "start") {
     const pulse = 0.6 + 0.4 * Math.sin(S.t * 4);
     text("MIDNIGHT", W / 2, H * 0.24, u * 8, C.ghost, "center", C.cyan);
     text("GHOST RIDE", W / 2, H * 0.24 + u * 8.5, u * 8, C.cyan, "center", C.purple);
     ctx.globalAlpha = pulse; text(TOUCH ? "Tap to ride" : "Tap or press Space", W / 2, H * 0.24 + u * 17, u * 3.2, C.ghost); ctx.globalAlpha = 1;
     text(TOUCH ? "tap = jump · swipe down = duck" : "SPACE / UP jump · DOWN duck · M mute", W / 2, H * 0.24 + u * 22, u * 2, "#9aa6ff", "center", null, 600);
-    if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 26, u * 2.2, C.cyan);
+    text("grab moons for combos · ramps make you fly", W / 2, H * 0.24 + u * 25, u * 1.8, "#ffd36b", "center", null, 600);
+    text("S shield · M magnet · 2 double jump", W / 2, H * 0.24 + u * 27.6, u * 1.8, "#ffd36b", "center", null, 600);
+    if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 31, u * 2.2, C.cyan);
     // top 3 riders, top-left corner
     if (BOARD_ON && Board.top.length) { const v = Math.min(W / 66, H / 60) * 0.9, x0 = Math.max(16, W * 0.03), y0 = top + v * 1.5;
       text("TOP RIDERS", x0, y0, v * 2.1, C.cyan, "left", C.cyan);

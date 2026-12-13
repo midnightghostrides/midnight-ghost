@@ -14,6 +14,15 @@ Play: https://midnightghostrides.github.io/ride/
 | Swipe down | Duck |
 | M | Mute |
 
+## Gameplay
+
+- **Obstacles:** barriers, cones, running cats (jump); bats and drones (duck); red swooping bats that move up and down (time it).
+- **Ramps** launch you high: ride onto them for +10 and a trail of moon orbs.
+- **Moon orbs** give 5 points each. Every 5 in a row raises the combo multiplier (up to x4); missing one resets it.
+- **Power-ups:** S shield (takes one hit), M magnet (pulls orbs in, 8 s), 2 double jump (10 s).
+- **CLOSE!** bonus for passing an obstacle by a hair.
+- **Every 500 points:** 3 s of ghost mode (you pass through everything), and the city moves to the next zone: Neon Downtown, Harbor Fog, Red Rain, Aurora Heights.
+
 ## Assets
 
 The game reads `assets.json`, the list of files that are present in `/assets`. Anything missing is drawn or synthesised in code, and no 404s are logged.

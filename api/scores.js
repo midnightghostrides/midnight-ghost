@@ -40,8 +40,8 @@ module.exports = async (req, res) => {
     const name = cleanName(body.name), score = Math.floor(Number(body.score)), ms = Number(body.ms);
     if (!name) return res.status(400).json({ error: "name" });
     if (!Number.isFinite(score) || score < 1 || score > 500000) return res.status(400).json({ error: "score" });
-    // plausibility: distance/10 at top speed for the run time, plus slack
-    if (!Number.isFinite(ms) || score > (ms / 1000) * (MAX_SPEED / 10) * 1.15 + 60) return res.status(400).json({ error: "implausible" });
+    // plausibility: distance/10 at top speed for the run time, plus room for moon/combo/stunt bonuses
+    if (!Number.isFinite(ms) || score > (ms / 1000) * (MAX_SPEED / 10) * 2.2 + 300) return res.status(400).json({ error: "implausible" });
 
     const key = name.toLocaleLowerCase();
     for (let attempt = 0; attempt < 5; attempt++) {

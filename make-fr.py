@@ -88,8 +88,8 @@ def social_fr(s):
 
 PLAY_FR = {
     "<h2>Play: Midnight Ghost Ride</h2>": "<h2>Jouer : Midnight Ghost Ride</h2>",
-    "An endless night ride, built end to end with an AI agent: one HTML file, art and synth sound drawn in code, no libraries. Jump the barriers, duck the bats and drones. Rooftop billboards carry demo sponsor slots. Every 500 points: ghost mode.":
-        "Une balade nocturne sans fin, construite de A à Z avec un agent IA : un seul fichier HTML, graphismes et son synthétisé dessinés en code, sans bibliothèque. Saute les barrières, esquive chauves-souris et drones. Les panneaux sur les toits affichent des emplacements de sponsors de démonstration. Tous les 500 points : mode fantôme.",
+    "An endless night ride, built end to end with an AI agent: one HTML file, art and synth sound drawn in code, no libraries. Jump barriers and running cats, duck bats and drones, launch off ramps, chain moon orbs into combos and grab shields, magnets and double jumps. Every 500 points: ghost mode and a new zone with its own weather.":
+        "Une balade nocturne sans fin, construite de A à Z avec un agent IA : un seul fichier HTML, graphismes et son synthétisé dessinés en code, sans bibliothèque. Saute les barrières et les chats qui courent, esquive chauves-souris et drones, décolle sur les tremplins, enchaîne les orbes de lune en combos et attrape boucliers, aimants et doubles sauts. Tous les 500 points : mode fantôme et une nouvelle zone avec sa propre météo.",
     'title="Midnight Ghost Ride, playable game"': 'title="Midnight Ghost Ride, jeu jouable"',
     "</kbd> jump</span>": "</kbd> sauter</span>",
     "</kbd> duck</span>": "</kbd> se baisser</span>",
