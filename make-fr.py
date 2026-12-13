@@ -112,9 +112,56 @@ def play_fr(s):
     return s[:i] + part + s[j:]
 
 
+
+CLIENT_FR = {
+    '<h2>Client work: Pain et Pinot</h2>': '<h2>Travail client : Pain et Pinot</h2>',
+    'A full website for a Georgian restaurant and wine bar, built end to end and live at painetpinot.fr.': 'Un site complet pour un restaurant géorgien et bar à vins, construit de A à Z et en ligne sur painetpinot.fr.',
+    '<b>The site</b>': '<b>Le site</b>',
+    'Seven languages: story, wine cellar, table booking form and FAQ. Next.js and TypeScript.': 'Sept langues : histoire, cave à vins, formulaire de réservation et FAQ. Next.js et TypeScript.',
+    'Every dish with photo, price and the 14 EU allergens. Installable as an app that works offline, readable by AI assistants through llms.txt.': 'Chaque plat avec photo, prix et les 14 allergènes européens. Installable comme une appli qui marche hors ligne, lisible par les assistants IA grâce à llms.txt.',
+    '<b>In the game</b>': '<b>Dans le jeu</b>',
+    'The client rides along in Midnight Ghost Ride: a rooftop sign in its cream and brick red, topped by a steaming pixel Adjarian khachapuri.': 'Le client roule aussi dans Midnight Ghost Ride : une enseigne sur un toit, crème et rouge brique, surmontée d’un khachapuri adjarien en pixels tout fumant.',
+    'alt="Pain et Pinot home page"': 'alt="Page d’accueil de Pain et Pinot"',
+    'alt="Pain et Pinot menu page"': 'alt="La carte de Pain et Pinot"',
+    'alt="Pain et Pinot sign with a pixel khachapuri on a rooftop in Midnight Ghost Ride"': 'alt="Enseigne Pain et Pinot avec un khachapuri en pixels sur un toit dans Midnight Ghost Ride"',
+}
+
+
+def client_fr(s):
+    i, j = s.find("<!-- client:start -->"), s.find("<!-- client:end -->")
+    if i < 0 or j < 0:
+        sys.exit("make-fr: client block not found")
+    part = s[i:j]
+    for en, frx in CLIENT_FR.items():
+        if part.count(en) != 1:
+            sys.exit(f"make-fr: client string not found once: {en[:60]!r}")
+        part = part.replace(en, T(frx))
+    return s[:i] + part + s[j:]
+
 MERCH_FR = {
     '<h2>Merch: Drop 01</h2>': '<h2>Merch : Drop 01</h2>',
-    'Design preview of the first Midnight Ghost drop: hoodies, tees, beanie and socks. Tap the small pictures to see each piece front, back and side. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodies, t-shirts, bonnet et chaussettes. Touche les petites images pour voir chaque pièce de face, de dos et de profil. Pas encore en vente : la boutique ouvre bientôt.',
+        'Design preview of the first Midnight Ghost drop: hoodies, tees, beanie and socks, plus everyday things to ride, work and drink coffee with: mugs, pens, stickers, pins, totes, phone cases, bottles, caps, keychains, notebooks, mouse pads and reflective bands. Tap the small pictures to see more views. Not on sale yet: the shop opens soon.': 'Aperçu du premier drop Midnight Ghost : hoodies, t-shirts, bonnet et chaussettes, plus des objets du quotidien pour rouler, travailler et boire un café : mugs, stylos, stickers, pins, tote bags, coques de téléphone, gourdes, casquettes, porte-clés, carnets, tapis de souris et bandes réfléchissantes. Touche les petites images pour voir d’autres vues. Pas encore en vente : la boutique ouvre bientôt.',
+    'Ceramic 11 oz mug with the pixel ghost wrapped round the side. Coffee before the night ride.': 'Mug en céramique de 33 cl, le fantôme pixel tout autour. Un café avant la balade de nuit.',
+    'Click pens in black, white and violet, each with a little pixel ghost on the clip.': 'Stylos à bouton noir, blanc et violet, chacun avec un petit fantôme pixel sur l’agrafe.',
+    'Weatherproof vinyl for your bike, laptop or helmet: game badge, skyline, ghost, moon and rider.': 'Vinyle résistant aux intempéries pour ton vélo, ton ordi ou ton casque : badge du jeu, ville, fantôme, lune et cycliste.',
+    'Gold-edged enamel pins: the ghost, the moon and the rider.': 'Pins émaillés bordés d’or : le fantôme, la lune et le cycliste.',
+    'Heavy cotton tote with the game badge or the night skyline.': 'Tote bag en coton épais avec le badge du jeu ou la ville de nuit.',
+    'Glossy case with the night skyline and the riding ghost.': 'Coque brillante avec la ville de nuit et le fantôme à vélo.',
+    "Squeeze bottle with a cyan cap, sized for a bike's bottle cage.": 'Gourde souple au bouchon cyan, faite pour le porte-bidon du vélo.',
+    'Black dad cap with the embroidered pixel ghost.': 'Casquette noire avec le fantôme pixel brodé.',
+    'Acrylic ghost for your keys. Switch the lights off and it glows.': 'Fantôme en acrylique pour tes clés. Éteins la lumière : il brille.',
+    'Dotted A5 notebook for routes, ideas and ride logs.': 'Carnet A5 en pointillés pour les itinéraires, les idées et les carnets de route.',
+    "Wide pad with the Midnight Ghost Ride skyline: bet you can't hit 500.": "Grand tapis avec la ville de Midnight Ghost Ride : bet you can't hit 500.",
+    'Snap it round your arm or ankle: it shines bright in car headlights on night rides.': 'Clipse-la au bras ou à la cheville : elle brille dans les phares des voitures pendant les balades de nuit.',
+    '"mcol">3 colours<': '"mcol">3 couleurs<',
+    '"mcol">6 die-cut<': '"mcol">6 découpés<',
+    '"mcol">Set of 3<': '"mcol">Lot de 3<',
+    '"mcol">Natural · Black<': '"mcol">Naturel · Noir<',
+    '"mcol">Gloss<': '"mcol">Brillante<',
+    '"mcol">Glow in the dark<': '"mcol">Brille dans le noir<',
+    '"mcol">A5 dotted<': '"mcol">A5 pointillés<',
+    '"mcol">Game edition<': '"mcol">Édition jeu<',
+    '"mcol">Snap band<': '"mcol">Bande clipsable<',
     'Design previews. Print files are ready for print-on-demand.': 'Aperçus de design. Les fichiers d’impression sont prêts pour l’impression à la demande.',
     'Heavyweight black fleece. Pixel ghost on the chest, the night-ride skyline on the back, rider mark on the side.': 'Molleton noir épais. Fantôme pixel sur la poitrine, la ville de nuit dans le dos, le logo du cycliste sur le côté.',
     'Pixel ghost and MIDNIGHT GHOST on the chest, woven neck label. The black one carries the skyline on the back.': 'Fantôme pixel et MIDNIGHT GHOST sur la poitrine, étiquette tissée au col. Le noir porte la ville de nuit dans le dos.',
@@ -127,7 +174,7 @@ MERCH_FR = {
     '"mcol">Black<': '"mcol">Noir<',
 }
 
-MERCH_VIEWS_FR = {'Front': 'Face', 'Back': 'Dos', 'Side': 'Profil', 'Black': 'Noir', 'White': 'Blanc', 'Black, back': 'Noir, dos', 'White, back': 'Blanc, dos'}
+MERCH_VIEWS_FR = {'Front': 'Face', 'Back': 'Dos', 'Side': 'Profil', 'Black': 'Noir', 'White': 'Blanc', 'Black, back': 'Noir, dos', 'White, back': 'Blanc, dos', 'Natural': 'Naturel', 'Set': 'Lot', 'Pack': 'Pack', 'Day': 'Jour', 'Lights off': 'Lumière éteinte', 'Cover': 'Couverture', 'Top': 'Dessus', 'In headlights': 'Dans les phares'}
 
 
 def merch_fr(s):
@@ -224,8 +271,8 @@ s = s[:i] + "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "
 
 # ---------- page text ----------
 s = swap(s, [
-    ('<div class="links"><a href="#pathway">Pathway</a><a href="#play">Play</a><a href="#merch">Merch</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
-     '<div class="links"><a href="#pathway">Parcours</a><a href="#play">Jouer</a><a href="#merch">Boutique</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
+    ('<div class="links"><a href="#pathway">Pathway</a><a href="#play">Play</a><a href="#merch">Merch</a><a href="#generation">Generation</a><a href="#roles">AI roles</a><a href="#case">Case study</a><a href="#clients">Clients</a><a href="#social">Social</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>',
+     '<div class="links"><a href="#pathway">Parcours</a><a href="#play">Jouer</a><a href="#merch">Boutique</a><a href="#generation">Génération</a><a href="#roles">Métiers IA</a><a href="#case">Étude de cas</a><a href="#clients">Clients</a><a href="#social">Réseaux</a><a href="#experience">Expérience</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>'),
     ('<div class="lang" role="group" aria-label="Language"><a href="/" aria-current="true" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr" title="Version française">FR</a></div>',
      '<div class="lang" role="group" aria-label="Langue"><a href="/" lang="en" hreflang="en" title="English version">EN</a><a href="/fr/" aria-current="true" lang="fr" hreflang="fr">FR</a></div>'),
     ("AI workflow and brand systems. A millennial path that started with C and C++ and now runs through AI agents. CompTIA A+ certified.", "Workflows IA et systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA. Certifié CompTIA A+."),
@@ -355,6 +402,7 @@ s = lab_fr(s)
 s = social_fr(s)
 s = play_fr(s)
 s = merch_fr(s)
+s = client_fr(s)
 
 leftover = [w for w in ("Demonstrated", "Fifteen years", "Hands-on IT before", "thirteen practice", "Evidence:", "Freelance Graphic", "Send message", "Get in touch", "Updated", "Pathway<") if w in s]
 if leftover:
