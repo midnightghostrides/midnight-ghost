@@ -9,8 +9,13 @@ const KEEP = 100;            // players kept on file
 const SHOW = 10;             // players returned
 const MAX_SPEED = 560;       // px/s, same as the game: score can't grow faster than this allows
 
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+const ORIGINS = ["https://midnight-ghost.vercel.app", "https://midnightghostrides.github.io"];
+const MAX_RUN_MS = 3 * 60 * 60 * 1000;   // a run longer than 3 hours is not a real run
+
+function cors(req, res) {
+  const o = req.headers.origin;
+  if (ORIGINS.includes(o)) res.setHeader("Access-Control-Allow-Origin", o);
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
@@ -30,18 +35,21 @@ async function load() {
 const top = data => Object.values(data.players).sort((a, b) => b.score - a.score || a.at - b.at).slice(0, SHOW).map(p => ({ name: p.name, score: p.score }));
 
 module.exports = async (req, res) => {
-  cors(res);
+  cors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
   try {
     if (req.method === "GET") { const { data } = await load(); return res.status(200).json({ top: top(data) }); }
     if (req.method !== "POST") return res.status(405).json({ error: "method" });
 
+    const o = req.headers.origin;
+    if (o && !ORIGINS.includes(o)) return res.status(403).json({ error: "origin" });
+    if (Number(req.headers["content-length"] || 0) > 1024) return res.status(413).json({ error: "size" });
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const name = cleanName(body.name), score = Math.floor(Number(body.score)), ms = Number(body.ms);
     if (!name) return res.status(400).json({ error: "name" });
     if (!Number.isFinite(score) || score < 1 || score > 500000) return res.status(400).json({ error: "score" });
     // plausibility: distance/10 at top speed for the run time, plus room for moon/combo/stunt bonuses
-    if (!Number.isFinite(ms) || score > (ms / 1000) * (MAX_SPEED / 10) * 2.2 + 300) return res.status(400).json({ error: "implausible" });
+    if (!Number.isFinite(ms) || ms < 1000 || ms > MAX_RUN_MS || score > (ms / 1000) * (MAX_SPEED / 10) * 2.2 + 300) return res.status(400).json({ error: "implausible" });
 
     const key = name.toLocaleLowerCase();
     for (let attempt = 0; attempt < 5; attempt++) {
