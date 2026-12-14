@@ -68,14 +68,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?!api/).*)",
       "has": [
         {
           "type": "host",
-          "value": "www.midnightghost.shop"
+          "value": "midnight-ghost.vercel.app"
         }
       ],
-      "destination": "https://midnightghost.shop/:path*",
+      "destination": "https://midnightghost.shop/:path",
       "permanent": true
     }
   ]
