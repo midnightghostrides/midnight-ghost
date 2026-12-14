@@ -185,6 +185,25 @@
       if (!msg.value.trim()) { msg.value = `${M.names[estLane]} · ${M.pagesL}: ${pages.value}${add.length ? " · " + add.join(", ") : ""}\n`; paint(); }
     });
     const err = (id, m) => { const e = $("#e-" + id); if (e) e.textContent = m || ""; };
+    /* the brief folds into a letter and leaves on a light trail */
+    const paperEl = $(".paper");
+    const reveal = () => { form.hidden = true; sent.hidden = false; sent.classList.remove("in"); void sent.offsetWidth; sent.classList.add("in"); sent.focus({ preventScroll: true }); };
+    const dispatch = () => {
+      if (RM || !paperEl || !paperEl.offsetParent) { reveal(); return; }
+      stamp.classList.remove("slam"); void stamp.offsetWidth; stamp.classList.add("slam");
+      setTimeout(() => {
+        const r = paperEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const tr = document.createElement("i"); tr.className = "trail";
+        const dx = innerWidth + 200 - cx, dy = -cy - 200, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+        tr.style.cssText = `left:${cx}px;top:${cy}px;width:${len}px;transform:rotate(${ang}rad) scaleX(0)`;
+        document.body.appendChild(tr);
+        paperEl.classList.add("fly");
+        tr.animate([{ transform: `rotate(${ang}rad) scaleX(0)`, opacity: 1 }, { transform: `rotate(${ang}rad) scaleX(1)`, opacity: 1, offset: .55 }, { transform: `rotate(${ang}rad) scaleX(1) translateX(${len}px)`, opacity: 0 }],
+          { duration: 1300, delay: 380, easing: "cubic-bezier(.6,0,.2,1)" }).onfinish = () => tr.remove();
+        setTimeout(reveal, 700);
+        setTimeout(() => { paperEl.classList.remove("fly"); paperEl.classList.add("back"); setTimeout(() => paperEl.classList.remove("back"), 1000); }, 1800);
+      }, 520);
+    };
     form.addEventListener("submit", async e => {
       e.preventDefault(); const f = form.elements; let bad = null;
       err("name"); err("email"); err("msg"); err("send");
@@ -194,12 +213,20 @@
       if (bad) { bad.focus(); return; }
       const btn = $("button[type=submit]", form); btn.disabled = true; btn.firstChild.textContent = M.sending + " ";
       try {
-        const data = Object.fromEntries(new FormData(form)); data.subject = `${data.subject} · ${data.need || "?"} · ${data.budget || "?"}`;
-        const r = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+        const data = Object.fromEntries(new FormData(form)); data.lang = M.lang; data.page = location.pathname;
+        const post = async (url, body) => {
+          const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+        };
+        try { await post("https://mg-mail.midnightghost.workers.dev/", data); }
+        catch (x1) { // backup courier
+          const b = { ...data, subject: `${data.subject} · ${data.need || "?"} · ${data.budget || "?"}` };
+          await post(form.action, b);
+        }
         $("#sentp").textContent = M.sent.replace("{name}", f.name.value.trim()).replace("{email}", f.email.value.trim());
-        form.hidden = true; sent.hidden = false; sent.focus(); stamp.dataset.sent = 1; stamp.textContent = M.stamp[2]; stamp.classList.add("ok");
+        stamp.dataset.sent = 1; stamp.textContent = M.stamp[2]; stamp.classList.add("ok");
+        dispatch();
       } catch (x) { err("send", M.err.send); }
       btn.disabled = false; btn.firstChild.textContent = M.send + " ";
     });

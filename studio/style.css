@@ -389,3 +389,17 @@ input[type=range]{width:100%;margin-top:14px;accent-color:var(--acc);height:28px
   .foot{margin-bottom:60px}
 }
 html.dawn{--acc:#ff9db4}
+
+/* the brief leaves as a letter */
+.stamp.slam{animation:slam .5s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes slam{0%{transform:rotate(-16deg) scale(2.8);opacity:0}60%{opacity:1}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+.paper.fly{animation:fly 1.35s cubic-bezier(.6,0,.2,1) forwards;transform-origin:50% 50%}
+@keyframes fly{0%{transform:rotate(1.2deg)}16%{transform:rotate(-1.5deg) scale(1.03)}38%{transform:rotate(-8deg) scale(.42);border-radius:14px;box-shadow:0 0 60px 6px rgba(255,157,180,.5)}100%{transform:rotate(-18deg) scale(.08) translate(900%,-900%);opacity:0;box-shadow:0 0 90px 20px rgba(255,157,180,.8)}}
+.paper.back{animation:pback .9s var(--ease) both}
+@keyframes pback{from{opacity:0;transform:translateY(46px) rotate(1.2deg)}to{opacity:1;transform:rotate(1.2deg)}}
+.trail{position:fixed;height:2px;margin-top:-1px;pointer-events:none;z-index:60;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,rgba(255,157,180,0),#ff9db4 55%,#a593ff 85%,#fff);box-shadow:0 0 16px 3px rgba(255,157,180,.55),0 0 40px 8px rgba(165,147,255,.3)}
+.sent.in h3,.sent.in p,.sent.in .btn{animation:rise .8s var(--ease) both}
+.sent.in p{animation-delay:.12s}.sent.in .btn{animation-delay:.24s}
+.sent.in h3{background:linear-gradient(90deg,var(--ink) 40%,#ff9db4 50%,var(--ink) 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s var(--ease) both,shine 2.2s linear .5s 2}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
