@@ -65,5 +65,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.midnightghost.shop"
+        }
+      ],
+      "destination": "https://midnightghost.shop/:path*",
+      "permanent": true
+    }
   ]
 }

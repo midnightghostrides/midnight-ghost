@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://midnight-ghost.vercel.app/</loc>
+    <loc>https://midnightghost.shop/</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://midnight-ghost.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://midnight-ghost.vercel.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://midnight-ghost.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://midnightghost.shop/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://midnightghost.shop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://midnightghost.shop/"/>
   </url>
   <url>
-    <loc>https://midnight-ghost.vercel.app/fr/</loc>
+    <loc>https://midnightghost.shop/fr/</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://midnight-ghost.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://midnight-ghost.vercel.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://midnight-ghost.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://midnightghost.shop/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://midnightghost.shop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://midnightghost.shop/"/>
   </url>
   <url>
-    <loc>https://midnight-ghost.vercel.app/ride/</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://midnight-ghost.vercel.app/llms.txt</loc>
+    <loc>https://midnightghost.shop/ride/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://midnight-ghost.vercel.app/llms-full.txt</loc>
+    <loc>https://midnightghost.shop/llms.txt</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://midnight-ghost.vercel.app/fr/llms-full.txt</loc>
+    <loc>https://midnightghost.shop/llms-full.txt</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://midnightghost.shop/fr/llms-full.txt</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

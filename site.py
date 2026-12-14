@@ -2,7 +2,7 @@
 # from one template and two content dictionaries.  Run:  python site.py
 import json, html, os
 
-BASE = "https://midnight-ghost.vercel.app"
+BASE = "https://midnightghost.shop"
 WEB3 = "c2a3f2ca-a6af-4b78-9f56-8e1c0d5e480c"
 E = html.escape
 
@@ -60,7 +60,7 @@ T["en"] = dict(
        b=["A new channel about night bike rides, in English and French, with no name, no look and no audience yet.",
           "A ghost-on-a-bike mark, a night palette, banners, end screens and thumbnail templates in both languages.",
           "Two channels that look like one brand, ready for every upload."]),
-  dict(id="play", kick="Browser game · Interactive", h="Midnight Ghost Ride", img="game", url="midnight-ghost.vercel.app/ride",
+  dict(id="play", kick="Browser game · Interactive", h="Midnight Ghost Ride", img="game", url="midnightghost.shop/ride",
        p="An endless night-ride game that runs in any browser and installs like an app. Brands can ride along: Pain et Pinot has its own rooftop sign and delivery mission.",
        m=["Plays on any phone","Live leaderboards","Installs as an app","Brand placement"], links=[("Play now ↗","/ride/")],
        b=["Give fans something to do between videos, and give partner brands a fun place to appear.",
@@ -198,7 +198,7 @@ T["fr"] = dict(
        b=["Une nouvelle chaîne de balades à vélo de nuit, en anglais et en français, sans nom, sans style et sans public.",
           "Un logo fantôme à vélo, une palette de nuit, des bannières, des écrans de fin et des modèles de miniatures dans les deux langues.",
           "Deux chaînes qui forment une seule marque, prêtes pour chaque vidéo."]),
-  dict(id="play", kick="Jeu sur navigateur · Interactif", h="Midnight Ghost Ride", img="game", url="midnight-ghost.vercel.app/ride",
+  dict(id="play", kick="Jeu sur navigateur · Interactif", h="Midnight Ghost Ride", img="game", url="midnightghost.shop/ride",
        p="Un jeu de balade nocturne sans fin qui tourne dans tout navigateur et s’installe comme une appli. Les marques peuvent y figurer : Pain et Pinot a son enseigne sur les toits et sa mission de livraison.",
        m=["Sur tous les téléphones","Classements en direct","S’installe comme une appli","Placement de marque"], links=[("Jouer ↗","/ride/")],
        b=["Donner aux fans de quoi s’occuper entre deux vidéos, et offrir aux marques partenaires une place ludique.",

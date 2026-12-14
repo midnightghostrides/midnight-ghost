@@ -12,7 +12,7 @@ const KEEP = 100;            // players kept on file
 const SHOW = 10;             // players returned
 const MAX_SPEED = 560;       // px/s, same as the game: score can't grow faster than this allows
 
-const ORIGINS = ["https://midnight-ghost.vercel.app", "https://midnightghostrides.github.io"];
+const ORIGINS = ["https://midnightghost.shop", "https://www.midnightghost.shop", "https://midnight-ghost.vercel.app", "https://midnightghostrides.github.io"];
 const MAX_RUN_MS = 3 * 60 * 60 * 1000;   // a run longer than 3 hours is not a real run
 
 function cors(req, res) {

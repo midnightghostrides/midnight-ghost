@@ -2,7 +2,7 @@
 
 > An independent studio that designs and builds fast websites, web apps and AI assistants for restaurants, shops and growing brands. Clear starting prices, multilingual, live in weeks.
 
-Site: https://midnight-ghost.vercel.app/
+Site: https://midnightghost.shop/
 
 ## Work
 
@@ -207,4 +207,4 @@ Yes. Everything runs remotely: calls, previews and handover, wherever you are.
 
 ## Contact
 
-Answer a few questions. Your brief writes itself as you type and lands straight in our inbox. https://midnight-ghost.vercel.app/#start
+Answer a few questions. Your brief writes itself as you type and lands straight in our inbox. https://midnightghost.shop/#start

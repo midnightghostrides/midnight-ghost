@@ -305,7 +305,7 @@ function resetRun(daily = false) {
        as a suggestion in localStorage. Scores go to /api/scores on Vercel;
        if it can't be reached the game still works with the local best only.
    ===================================================================== */
-const API = location.hostname === "midnight-ghost.vercel.app" ? "/api/scores" : "https://midnight-ghost.vercel.app/api/scores";
+const API = ["midnightghost.shop", "www.midnightghost.shop", "midnight-ghost.vercel.app"].includes(location.hostname) ? "/api/scores" : "https://midnight-ghost.vercel.app/api/scores";
 const BOARD_ON = !CAPTURE && !Q.has("noboard");
 const Board = { top: [], status: "loading", rank: null, lastSent: 0 };
 const Player = {
@@ -1210,12 +1210,12 @@ async function shareCard() {
   T("ZONE " + (S.zone % ZONES.length + 1) + " · " + ZONES[S.zone % ZONES.length].name, 540, 1570, 40, "#c07bff", null, 700);
   T(S.orbsGot + " MOONS · x" + S.maxMult + " COMBO" + ((S.daily ? DBoard : Board).rank ? " · #" + (S.daily ? DBoard : Board).rank + (S.daily ? " TODAY" : " TOP 10") : ""), 540, 1635, 40, "#bff8ff", null, 700);
   T("CAN YOU BEAT IT?", 540, 1745, 58, C.ghost, C.purple);
-  T("midnight-ghost.vercel.app/ride", 540, 1830, 38, "#9aa6ff", null, 700);
+  T("midnightghost.shop/ride", 540, 1830, 38, "#9aa6ff", null, 700);
   g.strokeStyle = C.cyan; g.lineWidth = 6; g.shadowColor = C.cyan; g.shadowBlur = 20; g.strokeRect(24, 24, 1032, 1872);
   const blob = await new Promise(r => c.toBlob(r, "image/png")); if (!blob) return;
   const name = "midnight-ghost-ride-" + S.score + ".png", file = new File([blob], name, { type: "image/png" });
   try { if (TOUCH && navigator.canShare && navigator.canShare({ files: [file] })) {
-    await navigator.share({ files: [file], title: "Midnight Ghost Ride", text: "I scored " + S.score + " in Midnight Ghost Ride. Can you beat it? https://midnight-ghost.vercel.app/ride/" }); return; } }
+    await navigator.share({ files: [file], title: "Midnight Ghost Ride", text: "I scored " + S.score + " in Midnight Ghost Ride. Can you beat it? https://midnightghost.shop/ride/" }); return; } }
   catch (e) { if (e && e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); pop(R.x + 40, GROUND - 90, "CARD SAVED", "#ffd36b");

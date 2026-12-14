@@ -55,4 +55,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://midnight-ghost.vercel.app/sitemap.xml
+Sitemap: https://midnightghost.shop/sitemap.xml

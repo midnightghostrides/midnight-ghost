@@ -2,7 +2,7 @@
 
 > Un studio indépendant qui conçoit et développe des sites rapides, des applications web et des assistants IA pour restaurants, boutiques et marques en croissance. Prix de départ clairs, multilingue, en ligne en quelques semaines.
 
-Site: https://midnight-ghost.vercel.app/fr/
+Site: https://midnightghost.shop/fr/
 
 ## Projets
 
@@ -207,4 +207,4 @@ Oui. Tout se fait à distance : appels, aperçus et prise en main, où que vous 
 
 ## Contact
 
-Répondez à quelques questions. Votre brief s’écrit pendant que vous tapez et arrive directement dans notre boîte mail. https://midnight-ghost.vercel.app/fr/#start
+Répondez à quelques questions. Votre brief s’écrit pendant que vous tapez et arrive directement dans notre boîte mail. https://midnightghost.shop/fr/#start

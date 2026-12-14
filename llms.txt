@@ -6,15 +6,15 @@ Midnight Ghost Studio is a small independent web, app and AI studio. It works re
 
 ## Main pages
 
-- [Home](https://midnight-ghost.vercel.app/): the studio site in English
-- [Version française](https://midnight-ghost.vercel.app/fr/): the same site in French
-- [Full text for AI assistants](https://midnight-ghost.vercel.app/llms-full.txt): every section in Markdown ([French](https://midnight-ghost.vercel.app/fr/llms-full.txt))
-- [Work](https://midnight-ghost.vercel.app/#work): Pain et Pinot restaurant website (painetpinot.fr, 7 languages, booking, menu with allergens, offline app), the Midnight Ghost brand identity, the Midnight Ghost Ride browser game, the Ride 001 3D brand film and the Drop 01 merch collection
-- [Services](https://midnight-ghost.vercel.app/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, games and interactive
-- [Process](https://midnight-ghost.vercel.app/#process): call and brief, design, build, launch and care
-- [Pricing](https://midnight-ghost.vercel.app/#pricing): landing page from €1,500, business website from €4,000, AI and app projects from €8,000; fixed quote after a free 30-minute call
-- [Start a project](https://midnight-ghost.vercel.app/#start): project brief form, replies by email
-- [Play: Midnight Ghost Ride](https://midnight-ghost.vercel.app/ride/): the studio's browser game
+- [Home](https://midnightghost.shop/): the studio site in English
+- [Version française](https://midnightghost.shop/fr/): the same site in French
+- [Full text for AI assistants](https://midnightghost.shop/llms-full.txt): every section in Markdown ([French](https://midnightghost.shop/fr/llms-full.txt))
+- [Work](https://midnightghost.shop/#work): Pain et Pinot restaurant website (painetpinot.fr, 7 languages, booking, menu with allergens, offline app), the Midnight Ghost brand identity, the Midnight Ghost Ride browser game, the Ride 001 3D brand film and the Drop 01 merch collection
+- [Services](https://midnightghost.shop/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, games and interactive
+- [Process](https://midnightghost.shop/#process): call and brief, design, build, launch and care
+- [Pricing](https://midnightghost.shop/#pricing): landing page from €1,500, business website from €4,000, AI and app projects from €8,000; fixed quote after a free 30-minute call
+- [Start a project](https://midnightghost.shop/#start): project brief form, replies by email
+- [Play: Midnight Ghost Ride](https://midnightghost.shop/ride/): the studio's browser game
 
 ## Channels
 
