@@ -17,6 +17,8 @@
   #mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:2px solid #00f0ff;background:rgba(10,14,39,.7);color:#e8faff;font:20px/1 system-ui,sans-serif;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
   #mute:focus-visible,#who:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
   #who{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 54px);height:44px;max-width:46vw;padding:0 14px;border-radius:22px;border:2px solid #6b2fd1;background:rgba(10,14,39,.7);color:#e8faff;font:700 14px/1 "Courier New",ui-monospace,monospace;cursor:pointer;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #share{position:fixed;left:50%;top:70%;transform:translate(-50%,-50%);height:40px;padding:0 20px;border-radius:20px;border:2px solid #ffd36b;background:rgba(10,14,39,.9);color:#ffd36b;font:800 15px/1 "Courier New",ui-monospace,monospace;letter-spacing:.06em;cursor:pointer;z-index:3;white-space:nowrap;box-shadow:0 0 18px rgba(255,211,107,.35)}
+  #share:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
   /* name dialog */
   #namebox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,24,.78);z-index:5;padding:20px}
   #namebox.open{display:flex}
@@ -33,6 +35,7 @@
 <canvas id="game" aria-label="Midnight Ghost Ride game. Press Space or tap to jump, arrow down or swipe down to duck."></canvas>
 <button id="mute" type="button" aria-label="Mute sound" title="Mute (M)">🔊</button>
 <button id="who" type="button" aria-label="Change rider name" title="Change rider name" hidden></button>
+<button id="share" type="button" aria-label="Save or share your score card" hidden>📸 SHARE SCORE</button>
 <div id="namebox" role="dialog" aria-modal="true" aria-labelledby="nb-h">
   <form id="nameform" autocomplete="off">
     <h2 id="nb-h">YOUR RIDER NAME</h2>
@@ -70,11 +73,15 @@ const RAMP_FORCE   = 1.3;    // ramp launch = JUMP_FORCE × this
 const MAGNET_TIME  = 8;      // s
 const WINGS_TIME   = 10;     // s of double jump
 const ITEM_GAP     = [12, 20]; // s between power-ups
+const RIVAL_DT     = 0.2;    // s between samples of your best run (the ghost rival)
+const LIGHT_DRAIN  = 0.11;   // headlight battery used per second in the blackout zone
+const LIGHT_ORB    = 0.08;   // battery each moon orb gives back
 
 /* zones: every MILESTONE the ride moves to the next part of the city */
 const ZONES = [
   { name: "NEON DOWNTOWN",  sky: ["#060818", "#0a0e27", "#24125a"], haze: [107, 47, 209] },
   { name: "HARBOR FOG",     sky: ["#03101a", "#062030", "#0f3d4f"], haze: [0, 170, 200], fog: true },
+  { name: "BLACKOUT ALLEY", sky: ["#010104", "#03040c", "#0b0c22"], haze: [60, 50, 140], dark: true },
   { name: "RED RAIN",       sky: ["#12030c", "#260820", "#4a1038"], haze: [255, 56, 96], rain: true },
   { name: "AURORA HEIGHTS", sky: ["#020a10", "#081a2a", "#123f3a"], haze: [60, 230, 160], aurora: true }
 ];
@@ -150,7 +157,9 @@ const Audio_ = {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     this.ctx = new AC();
     this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : 0.8; this.master.connect(this.ctx.destination);
-    this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.32; this.musicGain.connect(this.master);
+    this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.32;
+    this.musicFilter = this.ctx.createBiquadFilter(); this.musicFilter.type = "lowpass"; this.musicFilter.frequency.value = 20000; this.musicFilter.Q.value = 0.8;
+    this.musicGain.connect(this.musicFilter).connect(this.master);   // the filter opens up as the combo grows
     this.noise = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
     const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     for (const [k, f] of Object.entries(SND_FILES)) if (AVAILABLE.has(f))
@@ -183,6 +192,10 @@ const Audio_ = {
   power() { if (!this.ctx) return; const t = this.ctx.currentTime;
     [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone("square", f, f, t + i * 0.05, 0.18, 0.05)); },
   shield() { if (!this.ctx) return; const t = this.ctx.currentTime; this.noiseHit(t, 0.3, 0.4, 3000, 400); this.tone("sine", 1200, 300, t, 0.3, 0.12); },
+  mood(cut, rate) { if (!this.ctx || !this.musicFilter) return; const t = this.ctx.currentTime;   // music follows the ride
+    this.musicFilter.frequency.setTargetAtTime(cut, t, 0.35); if (this.musicNode) this.musicNode.playbackRate.setTargetAtTime(rate, t, 0.6); },
+  passGhost() { if (!this.ctx) return; const t = this.ctx.currentTime;
+    [784, 988, 1175, 1568].forEach((f, i) => this.tone("sine", f, f * 1.01, t + i * 0.06, 0.4, 0.08)); this.noiseHit(t, 0.5, 0.12, 500, 5000); },
   ramp() { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone("sawtooth", 200, 1200, t, 0.3, 0.08); this.noiseHit(t, 0.25, 0.15, 800, 4000); },
   /* --- synthwave loop: 100 BPM, Am – F – C – G, bass, arp, pad, drums --- */
   startMusic() {
@@ -219,7 +232,8 @@ const Audio_ = {
 const S = { mode: "start", t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, best: 0, nextMilestone: MILESTONE,
             spawnIn: 1.6, obstacles: [], particles: [], ghostT: 0, shake: 0, overAt: 0, flash: 0,
             orbs: [], items: [], pops: [], bonus: 0, combo: 0, itemIn: 8, invuln: 0,
-            pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0, rain: [] };
+            pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0, rain: [],
+            rival: null, rivalRec: [0, 0], rivalT: 0, rivalAhead: false, battery: 1, moodT: 0, orbsGot: 0, maxMult: 1, trail: [], stop: 0 };
 const R = { x: 70, y: 0, vy: 0, w: 44, h: 34, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, deadVy: 0, deadY: 0, airJumps: 1 };
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -231,7 +245,10 @@ function resetRun() {
   Object.assign(S, { t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, nextMilestone: MILESTONE, spawnIn: 1.6,
                      obstacles: [], particles: [], ghostT: 0, shake: 0, flash: 0,
                      orbs: [], items: [], pops: [], bonus: 0, combo: 0, itemIn: rr(6, 10), invuln: 0,
-                     pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0 });
+                     pw: { shield: false, magnet: 0, wings: 0 }, zone: 0, prevZone: 0, zoneMix: 1, zoneT: 0,
+                     rival: CAPTURE ? null : store.get("mgr_rival", null), rivalRec: [0, 0], rivalT: 0, rivalAhead: false,
+                     battery: 1, moodT: 0, orbsGot: 0, maxMult: 1, trail: [], stop: 0 });
+  Audio_.mood(5200, 1);
   Object.assign(R, { y: GROUND, vy: 0, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, airJumps: 1 });
 }
 
@@ -594,6 +611,53 @@ function drawWeather(g, t, scroll) {                // drawn over the world: fog
     g.globalAlpha = 0.5 * L.k; for (let i = 0; i < 6; i++) { const x = ((i * 71 + Math.floor(t * 9) * 37) % VW); px(g, x, GROUND + 3 + (i % 3) * 6, 3, 1, "#ff9db0"); } g.globalAlpha = 1; }
 }
 
+/* ---------- ghost rival: a replay of your best run (distance + height every RIVAL_DT s) ---------- */
+function rivalNow() {
+  const r = S.rival; if (!r || !Array.isArray(r.s) || r.s.length < 4) return null;
+  const n = r.s.length / 2, f = S.runTime / (r.dt || RIVAL_DT), i = Math.floor(f);
+  if (i >= n - 1) return { d: r.s[(n - 1) * 2], h: 0, end: true };
+  const k = f - i; return { d: r.s[i * 2] + (r.s[i * 2 + 2] - r.s[i * 2]) * k, h: r.s[i * 2 + 1] + (r.s[i * 2 + 3] - r.s[i * 2 + 1]) * k, end: false };
+}
+function drawRival(g, t) {
+  const rv = S.mode === "playing" ? rivalNow() : null; if (!rv) return;
+  const x = R.x + (rv.d - S.dist); if (x < -60 || x > VW + 10) return;
+  if (rv.end) {                                     // where your best run ended: a little ghost waiting for you
+    const gx = Math.round(x + 18), gy = Math.round(GROUND - 34 + Math.sin(t * 3) * 3);
+    g.save(); g.globalAlpha = 0.75; g.shadowColor = "#c07bff"; g.shadowBlur = 10; g.fillStyle = "#e9d8ff";
+    g.beginPath(); g.arc(gx + 6, gy + 5, 6, Math.PI, 0); g.lineTo(gx + 12, gy + 15);
+    for (let i = 0; i < 4; i++) g.lineTo(gx + 10.5 - i * 3, gy + 13 + (i % 2) * 2); g.lineTo(gx, gy + 15); g.closePath(); g.fill(); g.restore();
+    px(g, gx + 4, gy + 4, 1, 3, C.navy); px(g, gx + 8, gy + 4, 1, 3, C.navy);
+    pixelText(g, "BEST", gx - 5, gy - 10, "#c07bff"); px(g, gx + 6, gy + 18, 1, GROUND - gy - 18, "rgba(192,123,255,.35)");
+    return;
+  }
+  g.save(); g.shadowColor = "#c07bff"; g.shadowBlur = 8; drawRiderOrImg(g, x, GROUND - rv.h, t, false, Math.floor(t * 10) % 2, 0.34); g.restore();
+}
+/* ---------- blackout zone: everything goes dark except your headlight ---------- */
+function darkness() { const A = ZONES[S.prevZone % ZONES.length], Z = ZONES[S.zone % ZONES.length]; return (Z.dark ? S.zoneMix : 0) + (A.dark && S.prevZone !== S.zone ? 1 - S.zoneMix : 0); }
+const dkc = document.createElement("canvas"), dkg = dkc.getContext("2d");
+function drawDark(g, t) {
+  const a = darkness(); if (a <= 0.01) return;
+  if (dkc.width !== VW || dkc.height !== VH) { dkc.width = VW; dkc.height = VH; }
+  const d = dkg, flick = S.battery < 0.15 ? (Math.sin(t * 37) > 0.2 ? 1 : 0.55) : 1;
+  const ry = R.dead ? GROUND : R.y, hx = R.x + 42, hy = ry - 16, len = (VW - R.x) * (0.4 + 0.6 * S.battery) * flick;
+  d.globalCompositeOperation = "source-over"; d.clearRect(0, 0, VW, VH);
+  d.fillStyle = `rgba(1,2,10,${0.9 * a})`; d.fillRect(0, 0, VW, VH);
+  d.globalCompositeOperation = "destination-out";
+  const beam = d.createLinearGradient(hx, 0, hx + len, 0); beam.addColorStop(0, "rgba(0,0,0,1)"); beam.addColorStop(0.7, "rgba(0,0,0,.85)"); beam.addColorStop(1, "rgba(0,0,0,0)");
+  d.fillStyle = beam; d.beginPath(); d.moveTo(hx, hy - 3); d.lineTo(hx + len, hy - 55); d.lineTo(hx + len, GROUND + 26); d.lineTo(hx, hy + 5); d.closePath(); d.fill();
+  const halo = d.createRadialGradient(R.x + 22, ry - 16, 4, R.x + 22, ry - 16, 44); halo.addColorStop(0, "rgba(0,0,0,1)"); halo.addColorStop(1, "rgba(0,0,0,0)");
+  d.fillStyle = halo; d.fillRect(R.x - 30, ry - 70, 110, 110);
+  g.drawImage(dkc, 0, 0);
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.09 * a * flick;           // warm beam tint
+  g.fillStyle = "#ffe9a0"; g.beginPath(); g.moveTo(hx, hy - 3); g.lineTo(hx + len, hy - 55); g.lineTo(hx + len, GROUND + 26); g.lineTo(hx, hy + 5); g.closePath(); g.fill(); g.restore();
+  // what still glows in the dark: moon orbs and the red lights on obstacles
+  g.globalAlpha = a; for (const o of S.orbs) drawOrb(g, o, t); g.globalAlpha = 1;
+  g.save(); g.shadowColor = C.red; g.shadowBlur = 6;
+  for (const o of S.obstacles) { const od = OB[o.type]; if (od.safe) continue; const on = Math.sin(t * 8 + o.ph) > -0.3;
+    if (on) px(g, o.x + od.w / 2 - 1, GROUND - obsLift(o) - od.h - 1, 2, 2, C.red); }
+  g.restore();
+}
+
 /* =====================================================================
    11. UPDATE (physics, spawning, scoring, collisions)
    ===================================================================== */
@@ -654,11 +718,15 @@ function update(dt) {
   S.dist += S.speed * dt; S.score = Math.floor(S.dist / 10) + S.bonus;
   if (S.score >= S.nextMilestone) {             // ghost mode + next zone of the city
     S.nextMilestone += MILESTONE; S.ghostT = GHOST_TIME; S.speed = Math.min(MAX_SPEED, S.speed + GHOST_STEP); Audio_.point();
-    S.prevZone = S.zone; S.zone++; S.zoneMix = 0; S.zoneT = 2.6;
+    S.prevZone = S.zone; S.zone++; S.zoneMix = 0; S.zoneT = 2.6; S.shake = Math.max(S.shake, 0.12);
+    if (ZONES[S.zone % ZONES.length].dark) S.battery = 1;
   }
   S.ghostT = Math.max(0, S.ghostT - dt); S.invuln = Math.max(0, S.invuln - dt);
   S.zoneMix = Math.min(1, S.zoneMix + dt / 1.8); S.zoneT = Math.max(0, S.zoneT - dt);
   S.pw.magnet = Math.max(0, S.pw.magnet - dt); S.pw.wings = Math.max(0, S.pw.wings - dt);
+  const dk = darkness(); if (dk > 0.5) S.battery = Math.max(0, S.battery - LIGHT_DRAIN * dt);
+  if ((S.moodT -= dt) <= 0) { S.moodT = 0.25;                       // music: muffled in the dark, opens up with the combo
+    Audio_.mood(dk > 0.5 ? 1100 : [5200, 9000, 14000, 20000][mult() - 1], 1 + 0.05 * (S.speed - START_SPEED) / (MAX_SPEED - START_SPEED)); }
   // rider physics
   R.sinceGround = R.onGround ? 0 : R.sinceGround + dt; R.bufferT = Math.max(0, R.bufferT - dt);
   if (R.bufferT > 0 && (R.onGround || R.sinceGround < COYOTE) && R.vy >= 0) {
@@ -680,7 +748,7 @@ function update(dt) {
     const d = OB[o.type];
     if (d.safe) {                                   // ramp: roll onto it and get launched
       if (!o.used && R.onGround && R.x + 38 > o.x + 4 && R.x + 20 < o.x + d.w) {
-        o.used = true; R.vy = -JUMP_FORCE * RAMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.airJumps = 1; Audio_.ramp();
+        o.used = true; R.vy = -JUMP_FORCE * RAMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.airJumps = 1; Audio_.ramp(); S.shake = Math.max(S.shake, 0.08);
         addBonus(10, R.x + 24, R.y - 44, "AIR! +10", "#ffd36b");
       } continue; }
     const ob = obsBox(o);
@@ -689,7 +757,7 @@ function update(dt) {
       if (o.minGap >= 0 && o.minGap < 7 && !phase) addBonus(5 * mult(), R.x + 30, R.y - 40, "CLOSE! +" + 5 * mult(), C.red); }
     if (!o.dead && !phase && hit(rb, ob)) {
       if (S.pw.shield) {                            // shield takes the hit
-        S.pw.shield = false; S.invuln = 1; o.dead = true; S.shake = 0.15; Audio_.shield(); pop(R.x + 24, R.y - 44, "SHIELD SAVED YOU", C.cyan);
+        S.pw.shield = false; S.invuln = 1; o.dead = true; S.shake = 0.15; Audio_.shield(); buzz(30); pop(R.x + 24, R.y - 44, "SHIELD SAVED YOU", C.cyan);
         for (let i = 0; i < 18; i++) S.particles.push({ x: o.x + d.w / 2, y: ob.y + ob.h / 2, vx: rr(-60, 220), vy: rr(-200, 40), life: rr(0.4, 0.8), c: [C.cyan, C.ghost][i % 2] });
       } else { crash(); return; }
     }
@@ -702,6 +770,7 @@ function update(dt) {
     if (S.pw.magnet > 0 && dd < 120) { const k = Math.min(1, dt * 9); o.x += dx * k; o.y += dy * k; }
     if (Math.abs(dx) < rb.w / 2 + 5 && Math.abs(dy) < rb.h / 2 + 5) {
       o.got = true; S.combo++; const m = mult(), n = ORB_PTS * m; S.bonus += n; Audio_.orb(S.combo);
+      S.orbsGot++; S.maxMult = Math.max(S.maxMult, m); S.battery = Math.min(1, S.battery + LIGHT_ORB);
       if (S.combo % COMBO_STEP === 0 && m > 1 && S.combo / COMBO_STEP < COMBO_MAX) pop(o.x, o.y - 10, "COMBO x" + m, "#ffd36b"); else pop(o.x, o.y - 6, "+" + n, "#bff8ff");
       for (let i = 0; i < 5; i++) S.particles.push({ x: o.x, y: o.y, vx: rr(-60, 60), vy: rr(-90, 10), life: rr(0.2, 0.4), c: "#bff8ff" });
     } else if (o.x < R.x - 8 && S.combo) { S.combo = 0; }
@@ -716,12 +785,24 @@ function update(dt) {
   }
   S.items = S.items.filter(it => !it.got && it.x > -12);
   if (R.onGround && Math.floor(S.t * 30) % 3 === 0) dust(1);
+  // ghost rival: record this run, notice when you pass your best one
+  S.rivalT += dt; if (S.rivalT >= RIVAL_DT && S.rivalRec.length < 40000) { S.rivalT -= RIVAL_DT; S.rivalRec.push(Math.round(S.dist), Math.round(GROUND - R.y)); }
+  const rv = rivalNow();
+  if (rv) { const ahead = rv.d > S.dist;            // the rival rides your old line; you "pass" it where that run ended
+    if (S.rivalAhead && !ahead && rv.end && S.runTime > 2) { pop(R.x + 24, R.y - 52, "GHOST PASSED!", "#c07bff"); Audio_.passGhost(); S.shake = Math.max(S.shake, 0.1); buzz(20);
+      for (let i = 0; i < 16; i++) S.particles.push({ x: R.x + 22, y: R.y - 18, vx: rr(-140, 140), vy: rr(-160, 20), life: rr(0.3, 0.7), c: ["#c07bff", C.ghost][i % 2] }); }
+    S.rivalAhead = ahead; }
+  // combo afterimages
+  S.trail.unshift({ x: R.x, y: R.y, duck: R.duck && R.onGround }); if (S.trail.length > 6) S.trail.length = 6;
   updateParticles(dt);
 }
+function buzz(ms) { if (TOUCH && navigator.vibrate && !CAPTURE) try { navigator.vibrate(ms); } catch (e) {} }
 function crash() {
   S.mode = "over"; S.overAt = S.t; S.shake = 0.35; S.flash = 1; R.dead = true; R.deadVy = -260; R.deadY = R.y - 20;
   for (let i = 0; i < 26; i++) S.particles.push({ x: R.x + 22, y: R.y - 14, vx: rr(-160, 200), vy: rr(-260, -40), life: rr(0.5, 1.1), c: [C.cyan, C.ghost, C.purple][i % 3] });
   if (S.score > S.best && !CAPTURE) { S.best = S.score; store.set("mgr_best", S.best); S.newBest = true; } else S.newBest = false;
+  if (!CAPTURE && S.rivalRec.length > 10 && (S.newBest || !S.rival)) { S.rivalRec.push(Math.round(S.dist), 0); store.set("mgr_rival", { dt: RIVAL_DT, s: S.rivalRec, score: S.score }); }
+  S.stop = 0.09; buzz(70);
   Audio_.crash(); Audio_.stopMusic();
   if (BOARD_ON) submitScore(S.score, S.runTime * 1000);
 }
@@ -742,10 +823,14 @@ function render() {
   for (const o of S.obstacles) drawObstacle(g, o, t);
   for (const o of S.orbs) drawOrb(g, o, t);
   for (const it of S.items) drawItem(g, it, t);
+  drawRival(g, t);
   // rider + wet-road reflection
   const frame = Math.floor(t * (8 + S.speed / 40)) % 2;
   const ghostFlicker = S.ghostT > 0 ? (S.ghostT < 0.8 && Math.floor(t * 20) % 2 ? 0.3 : 0.55) : S.invuln > 0 ? (Math.floor(t * 20) % 2 ? 0.35 : 1) : 1;
   if (!R.dead) {
+    if (S.mode === "playing" && mult() > 1) for (let i = 2; i < S.trail.length; i += 2) {   // combo afterimages
+      const p = S.trail[i]; g.save(); g.shadowColor = mult() > 3 ? "#ffd36b" : C.cyan; g.shadowBlur = 6;
+      drawRiderOrImg(g, p.x - i * 3.2, p.y, t, p.duck, frame, 0.16 * (1 - i / 7) * (mult() - 1)); g.restore(); }
     g.save(); g.translate(0, GROUND * 2 + 2); g.scale(1, -1); drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, 0.18); g.restore();
     drawRiderOrImg(g, R.x, R.y, t, R.duck && R.onGround, frame, ghostFlicker);
     const rb = riderBox(), cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2;
@@ -762,6 +847,11 @@ function render() {
     px(g, gx + 4, gy + 4, 1, 3, C.navy); px(g, gx + 8, gy + 4, 1, 3, C.navy);
   }
   for (const p of S.particles) { g.globalAlpha = Math.min(1, p.life * 2); px(g, p.x, p.y, 2, 2, p.c); } g.globalAlpha = 1;
+  if (S.mode === "playing" && S.speed > 400) {     // speed lines
+    const k = (S.speed - 400) / (MAX_SPEED - 400); g.globalAlpha = 0.1 + 0.15 * k;
+    for (let i = 0; i < 9; i++) { const y = 10 + (i * 53.7) % (GROUND - 24), x = VW - ((t * S.speed * 1.7 + i * 131) % (VW + 90));
+      px(g, x, y, Math.round(14 + 30 * k), 1, C.ghost); } g.globalAlpha = 1; }
+  drawDark(g, t);
   drawWeather(g, t, scroll);
   if (S.ghostT > 0) { g.fillStyle = `rgba(0,240,255,${0.08 * Math.abs(Math.sin(t * 20))})`; g.fillRect(0, 0, VW, VH); }
   if (S.flash > 0) { g.fillStyle = `rgba(255,56,96,${0.35 * S.flash})`; g.fillRect(0, 0, VW, VH); }
@@ -771,8 +861,17 @@ function render() {
   // upscale to screen
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
   ctx.drawImage(buf, 0, 0, VW, VH, 0, 0, VW * SCALE, VH * SCALE);
+  if (FX.on) {                                     // soft neon bloom: a blurred quarter-size copy added on top
+    const bw = Math.ceil(VW / 4), bh = Math.ceil(VH / 4); if (FX.c.width !== bw || FX.c.height !== bh) { FX.c.width = bw; FX.c.height = bh; }
+    FX.g.imageSmoothingEnabled = true; FX.g.clearRect(0, 0, bw, bh); FX.g.drawImage(buf, 0, 0, VW, VH, 0, 0, bw, bh);
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.2; ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(FX.c, 0, 0, bw, bh, 0, 0, VW * SCALE, VH * SCALE); ctx.restore(); }
+  const showShare = S.mode === "over" && S.t - S.overAt > 0.45 && !CAPTURE && !nameOpen;
+  if (shareBtn.hidden === showShare) shareBtn.hidden = !showShare;
   drawUI();
 }
+const FX = { on: !CAPTURE && !Q.has("nofx"), c: document.createElement("canvas"), avg: 16 };
+FX.g = FX.c.getContext("2d");
 function drawRiderOrImg(g, x, y, t, duck, frame, alpha) {
   if (IMG.rider) {
     const im = IMG.rider, sheet = im.width >= im.height * 3.5;   // 3-frame sheet, or one plain sprite
@@ -815,8 +914,14 @@ function drawUI() {
       text("ZONE " + (S.zone % ZONES.length + 1) + " · " + ZONES[S.zone % ZONES.length].name, W / 2, H * 0.2 + u * 5, u * 2.6, C.cyan, "center", C.cyan); ctx.globalAlpha = 1; }
     else if (S.ghostT > 0) text("GHOST MODE", W / 2, H * 0.2, u * 4.5, C.ghost, "center", C.purple);
     if (mult() > 1) text("x" + mult() + " COMBO", W - u * 12, top + u * 9.6, u * 2.2, "#ffd36b", "right", "#ffd36b");
+    // ghost rival indicator when it is ahead, off screen
+    const rvEnd = S.rival && Array.isArray(S.rival.s) && S.rival.s.length >= 4 ? S.rival.s[S.rival.s.length - 2] : 0;
+    if (rvEnd > S.dist) text("GHOST " + Math.ceil((rvEnd - S.dist) / 10) + "m", W - u * 12, top + u * 12.6, u * 2.2, "#c07bff", "right", "#c07bff", 800);
     // active power-ups, bottom-left: icon + time bar
     let px0 = Math.max(16, W * 0.03); const py = H - u * 4.5;
+    if (darkness() > 0.3) { const low = S.battery < 0.2, col = low ? C.red : "#ffe9a0";
+      text("LIGHT", px0, py, u * 1.9, col, "left", col, 800); ctx.font = `800 ${u * 1.9}px "Courier New", ui-monospace, monospace`; const tw = ctx.measureText("LIGHT").width + u * 3;
+      ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(px0, py + u * 1.4, tw, u * 0.5); ctx.fillStyle = col; ctx.fillRect(px0, py + u * 1.4, tw * S.battery, u * 0.5); px0 += tw + u * 3; }
     for (const k of ["shield", "magnet", "wings"]) {
       const on = k === "shield" ? S.pw.shield : S.pw[k] > 0; if (!on) continue;
       const it = ITEMS[k]; text(it.label, px0, py, u * 1.9, it.col, "left", it.col, 800);
@@ -835,7 +940,8 @@ function drawUI() {
     text(TOUCH ? "tap = jump · swipe down = duck" : "SPACE / UP jump · DOWN duck · M mute", W / 2, H * 0.24 + u * 22, u * 2, "#9aa6ff", "center", null, 600);
     text("grab moons for combos · ramps make you fly", W / 2, H * 0.24 + u * 25, u * 1.8, "#ffd36b", "center", null, 600);
     text("S shield · M magnet · 2 double jump", W / 2, H * 0.24 + u * 27.6, u * 1.8, "#ffd36b", "center", null, 600);
-    if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 31, u * 2.2, C.cyan);
+    text("race your ghost · moons refill your light", W / 2, H * 0.24 + u * 30.2, u * 1.8, "#c07bff", "center", null, 600);
+    if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 33.6, u * 2.2, C.cyan);
     // top 3 riders, top-left corner
     if (BOARD_ON && Board.top.length) { const v = Math.min(W / 66, H / 60) * 0.9, x0 = Math.max(16, W * 0.03), y0 = top + v * 1.5;
       text("TOP RIDERS", x0, y0, v * 2.1, C.cyan, "left", C.cyan);
@@ -850,7 +956,9 @@ function drawUI() {
     text("GAME OVER", W / 2, by + v * 5, v * 5, C.red, "center", C.red);
     text("SCORE " + S.score + "   " + (S.newBest ? "NEW BEST!" : "BEST " + S.best), W / 2, by + v * 11, v * 2.8, S.newBest ? C.cyan : C.ghost, "center", S.newBest ? C.cyan : null);
     drawBoard(bx + v * 3, by + v * 16, bw - v * 6, v, true);
-    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4); text(TOUCH ? "Tap to ride again" : "Space / tap to ride again", W / 2, by + bh - v * 4, v * 2.6, C.ghost); ctx.globalAlpha = 1;
+    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4); text(TOUCH ? "Tap to ride again" : "Space / tap to ride again", W / 2, by + bh - v * 9.5, v * 2.6, C.ghost); ctx.globalAlpha = 1;
+    const k = CAPTURE ? 1 : DPR, sTop = Math.round((by + bh - v * 4) / k) + "px";
+    if (shareBtn.style.top !== sTop) { shareBtn.style.top = sTop; shareBtn.style.fontSize = Math.max(13, v * 2.1 / k) + "px"; shareBtn.style.height = Math.max(36, v * 4.2 / k) + "px"; shareBtn.style.borderRadius = "999px"; }
   }
   if (paused && S.mode === "playing") text("PAUSED", W / 2, H / 2, u * 6, C.ghost, "center", C.cyan);
 }
@@ -872,6 +980,7 @@ function startRun() { resetRun(); S.mode = "playing"; Audio_.startMusic(); }
 window.addEventListener("keydown", e => {
   if (nameOpen) return;
   if (e.code === "KeyM") { toggleMute(); return; }
+  if (e.code === "KeyC" && S.mode === "over" && !shareBtn.hidden) { shareCard(); return; }
   if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { e.preventDefault(); if (!e.repeat) primary(); }
   if (["ArrowDown", "KeyS"].includes(e.code)) { e.preventDefault(); R.duck = true; }
 });
@@ -895,6 +1004,36 @@ canvas.addEventListener("touchend", e => { e.preventDefault(); if (!touch) retur
   R.duck = false; touch = null; }, { passive: false });
 canvas.addEventListener("mousedown", () => primary());   // touch input calls preventDefault, so no double fire
 canvas.addEventListener("mouseup", () => jumpReleased());
+const shareBtn = document.getElementById("share");
+shareBtn.addEventListener("click", e => { e.stopPropagation(); shareBtn.blur(); shareCard(); });
+["touchstart", "mousedown"].forEach(ev => shareBtn.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+/* score card: a 1080×1920 picture of this run, shared (phones) or downloaded (computers) */
+async function shareCard() {
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const g = c.getContext("2d");
+  g.fillStyle = C.deep; g.fillRect(0, 0, 1080, 1920);
+  const sc = Math.max(1080 / VW, 1150 / VH), sw = 1080 / sc, sx = Math.max(0, Math.min(VW - sw, R.x + 60 - sw / 2));
+  g.imageSmoothingEnabled = false; g.drawImage(buf, sx, 0, sw, Math.min(VH, 1150 / sc), 0, 120, 1080, Math.min(VH, 1150 / sc) * sc);
+  const fade = g.createLinearGradient(0, 900, 0, 1320); fade.addColorStop(0, "rgba(6,8,24,0)"); fade.addColorStop(1, "rgba(6,8,24,1)"); g.fillStyle = fade; g.fillRect(0, 900, 1080, 1020);
+  g.fillStyle = C.deep; g.fillRect(0, 1320, 1080, 600); const top = g.createLinearGradient(0, 0, 0, 260); top.addColorStop(0, "rgba(6,8,24,1)"); top.addColorStop(1, "rgba(6,8,24,0)"); g.fillStyle = top; g.fillRect(0, 0, 1080, 260);
+  const T = (s, x, y, size, col, glow, w = 800) => { g.font = `${w} ${size}px "Courier New", ui-monospace, monospace`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = glow || "transparent"; g.shadowBlur = glow ? size * 0.5 : 0; g.fillStyle = col; g.fillText(s, x, y); g.shadowBlur = 0; };
+  T("MIDNIGHT GHOST RIDE", 540, 110, 64, C.ghost, C.cyan);
+  if (Player.name) T(Player.name.toUpperCase(), 540, 1180, 56, "#c8d2ff", null, 700);
+  T(String(S.score), 540, 1330, 210, C.cyan, C.cyan, 900);
+  T(S.newBest ? "NEW PERSONAL BEST!" : "BEST " + S.best, 540, 1470, 52, S.newBest ? "#ffd36b" : C.ghost, S.newBest ? "#ffd36b" : null);
+  T("ZONE " + (S.zone % ZONES.length + 1) + " · " + ZONES[S.zone % ZONES.length].name, 540, 1570, 40, "#c07bff", null, 700);
+  T(S.orbsGot + " MOONS · x" + S.maxMult + " COMBO" + (Board.rank ? " · #" + Board.rank + " TOP 10" : ""), 540, 1635, 40, "#bff8ff", null, 700);
+  T("CAN YOU BEAT IT?", 540, 1745, 58, C.ghost, C.purple);
+  T("midnight-ghost.vercel.app/ride", 540, 1830, 38, "#9aa6ff", null, 700);
+  g.strokeStyle = C.cyan; g.lineWidth = 6; g.shadowColor = C.cyan; g.shadowBlur = 20; g.strokeRect(24, 24, 1032, 1872);
+  const blob = await new Promise(r => c.toBlob(r, "image/png")); if (!blob) return;
+  const name = "midnight-ghost-ride-" + S.score + ".png", file = new File([blob], name, { type: "image/png" });
+  try { if (TOUCH && navigator.canShare && navigator.canShare({ files: [file] })) {
+    await navigator.share({ files: [file], title: "Midnight Ghost Ride", text: "I scored " + S.score + " in Midnight Ghost Ride. Can you beat it? https://midnight-ghost.vercel.app/ride/" }); return; } }
+  catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); pop(R.x + 40, GROUND - 90, "CARD SAVED", "#ffd36b");
+}
 const muteBtn = document.getElementById("mute");
 function toggleMute() { Audio_.setMuted(!Audio_.muted); store.set("mgr_muted", Audio_.muted); syncMute(); }
 function syncMute() { muteBtn.textContent = Audio_.muted ? "🔇" : "🔊"; muteBtn.setAttribute("aria-label", Audio_.muted ? "Unmute sound" : "Mute sound"); }
@@ -913,7 +1052,9 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("blur", () => { if (S.mode === "playing" && !CAPTURE) paused = true; });
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (!paused) update(dt); else S.t += 0;
+  if (!paused) { if (S.stop > 0) S.stop -= dt; else update(dt); }
+  if (FX.on && S.mode === "playing" && !document.hidden) { FX.avg = FX.avg * 0.97 + Math.min(100, now - (frame.prev || now)) * 0.03; if (FX.avg > 30 && S.runTime > 4) FX.on = false; }
+  frame.prev = now;
   render();
   requestAnimationFrame(frame);
 }

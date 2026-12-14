@@ -21,7 +21,11 @@ Play: https://midnightghostrides.github.io/ride/
 - **Moon orbs** give 5 points each. Every 5 in a row raises the combo multiplier (up to x4); missing one resets it.
 - **Power-ups:** S shield (takes one hit), M magnet (pulls orbs in, 8 s), 2 double jump (10 s).
 - **CLOSE!** bonus for passing an obstacle by a hair.
-- **Every 500 points:** 3 s of ghost mode (you pass through everything), and the city moves to the next zone: Neon Downtown, Harbor Fog, Red Rain, Aurora Heights.
+- **Every 500 points:** 3 s of ghost mode (you pass through everything), and the city moves to the next zone: Neon Downtown, Harbor Fog, Blackout Alley, Red Rain, Aurora Heights.
+- **Blackout Alley:** the lights go out and only your headlight shows the road. Its battery drains in the dark; every moon orb refills a little. Orbs and the red lights on obstacles still glow.
+- **Ghost rival:** your best run is recorded (distance and height every 0.2 s, in localStorage) and replayed as a violet ghost rider. The HUD shows how far away its end is; ride past that point to pass your ghost.
+- **Share card:** after a run, SHARE SCORE (or C) makes a 1080×1920 picture of the run with score, zone, moons and combo. Phones open the share sheet; computers download the PNG.
+- **Effects:** neon bloom, combo afterimages, speed lines, screen shake, a short hit-stop on crash, phone vibration, and music that is muffled in the dark and opens up as the combo grows. Effects switch off by themselves on slow devices (or with `?nofx`).
 
 ## Assets
 
