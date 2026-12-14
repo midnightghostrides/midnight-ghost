@@ -187,7 +187,7 @@
     const err = (id, m) => { const e = $("#e-" + id); if (e) e.textContent = m || ""; };
     /* the brief folds into a letter and leaves on a light trail */
     const paperEl = $(".paper");
-    const reveal = () => { form.hidden = true; sent.hidden = false; sent.classList.remove("in"); void sent.offsetWidth; sent.classList.add("in"); sent.focus({ preventScroll: true }); };
+    const reveal = () => { form.hidden = true; sent.hidden = false; sent.classList.remove("in"); void sent.offsetWidth; sent.classList.add("in"); sent.focus({ preventScroll: true }); const y = sent.getBoundingClientRect().top; if (y < 80 || y > innerHeight * .7) scrollTo({ top: scrollY + y - innerHeight * .25, behavior: RM ? "auto" : "smooth" }); };
     const dispatch = () => {
       if (RM || !paperEl || !paperEl.offsetParent) { reveal(); return; }
       stamp.classList.remove("slam"); void stamp.offsetWidth; stamp.classList.add("slam");
