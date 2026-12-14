@@ -20,8 +20,38 @@ WIRES = [
  '<svg viewBox="0 0 200 150"><rect x="8" y="8" width="184" height="134" rx="6"/><path d="M100 30 C120 50 120 80 100 104 C80 80 80 50 100 30 Z"/><circle cx="100" cy="62" r="8"/><path d="M86 96 l-14 18 l20 -6"/><path d="M114 96 l14 18 l-20 -6"/><line x1="92" y1="118" x2="92" y2="132"/><line x1="100" y1="116" x2="100" y2="136"/><line x1="108" y1="118" x2="108" y2="132"/><line x1="30" y1="40" x2="46" y2="40"/><line x1="150" y1="56" x2="170" y2="56"/><line x1="34" y1="90" x2="54" y2="90"/></svg>',
 ]
 
+
+# Drop 01: products (views share one card) and lookbook photos; images built by drop-web.py
+DROP = [  # (cat, [views: (img, en_view, fr_view)], en_name, fr_name)
+ ("apparel", [("ghost-hoodie-front","Front","Devant"),("ghost-hoodie-back","Back","Dos"),("ghost-hoodie-side","Side","Profil")], "Ghost hoodie", "Sweat Ghost"),
+ ("apparel", [("ride-hoodie-black","Black","Noir"),("ride-hoodie-white","White","Blanc")], "Ride hoodie", "Sweat Ride"),
+ ("apparel", [("ghost-tee-black-front","Black · front","Noir · devant"),("ghost-tee-black-back","Black · back","Noir · dos"),("ghost-tee-white-front","White · front","Blanc · devant"),("ghost-tee-white-back","White · back","Blanc · dos"),("ghost-tee-white-side","White · side","Blanc · profil")], "Ghost tee", "T-shirt Ghost"),
+ ("apparel", [("ride-tee-white-front","White · front","Blanc · devant"),("ride-tee-white-back","White · back","Blanc · dos"),("ride-tee-black-front","Black · front","Noir · devant"),("ride-tee-black-back","Black · back","Noir · dos")], "Ride tee · game edition", "T-shirt Ride · édition jeu"),
+ ("apparel", [("rider-beanie-black","Black","Noir"),("rider-beanie-white","White","Blanc")], "Rider beanie", "Bonnet Rider"),
+ ("apparel", [("night-socks-black","Black","Noir"),("night-socks-white","White","Blanc")], "Night socks", "Chaussettes Night"),
+ ("apparel", [("dad-cap","Embroidered","Brodée")], "Dad cap", "Casquette"),
+ ("glow", [("keychain-day","Day","Jour"),("keychain-glow","Lights off","Lumières éteintes")], "Glow keychain", "Porte-clés phosphorescent"),
+ ("glow", [("band-day","Day","Jour"),("band-lit","In headlights","Dans les phares")], "Reflective snap band", "Bracelet réfléchissant"),
+ ("everyday", [("mug-black","Black","Noir"),("mug-white","White","Blanc")], "Mug", "Mug"),
+ ("everyday", [("tote-black","Black","Noir"),("tote-natural","Natural","Naturel")], "Tote bag", "Tote bag"),
+ ("everyday", [("phone-case","Gloss","Brillant")], "Phone case", "Coque de téléphone"),
+ ("everyday", [("notebook","A5 · dotted","A5 · pointillé")], "Night notes notebook", "Carnet Night notes"),
+ ("everyday", [("mouse-pad","Game edition","Édition jeu")], "Mouse pad", "Tapis de souris"),
+ ("everyday", [("bike-bottle","750 ml","750 ml")], "Bike bottle", "Gourde vélo"),
+ ("everyday", [("pen-set","3 colours","3 couleurs")], "Pen set", "Set de stylos"),
+ ("everyday", [("sticker-pack","6 die-cut","6 découpés")], "Sticker pack", "Pack de stickers"),
+ ("everyday", [("pin-set","Set of 3","Lot de 3")], "Enamel pins", "Pin's émaillés"),
+]
+LOOK = ["look-hoodie-black-m","look-hoodie-white-w","look-ride-hoodie-w","look-hoodie-black-w","look-ride-tee-w","look-hoodie-white-m"]
+
 T = {}
 T["en"] = dict(
+ drop_kick="Drop 01 · <b>Merch</b>", drop_h='Merch that <em class="s">rides</em> after dark',
+ drop_lede="One character, a whole line: things people wear on the street, things they use every day, and two that light up when the lights go out. Every piece has mock-ups from each side and print files ready for production.",
+ drop_f=[("all","All"),("apparel","Apparel"),("everyday","Everyday"),("glow","Glows at night")], drop_lights="Lights off",
+ drop_look="Worn on the street", drop_n="{n} products · {v} mock-ups", drop_open="Open", drop_views="views",
+ drop_close="Close", drop_prev="Previous", drop_next="Next", drop_cta="Want a line like this for your brand?", drop_btn="Start a merch project",
+ drop_link="See the whole drop ↓",
  lang="en", locale="en_US", path="/", other="/fr/", other_label="FR", other_name="Version française",
  title="Midnight Ghost Studio · Websites, web apps & AI for growing businesses",
  desc="An independent studio that designs and builds fast websites, web apps and AI assistants for restaurants, shops and growing brands. Clear starting prices, multilingual, live in weeks.",
@@ -74,7 +104,7 @@ T["en"] = dict(
           "A reusable 3D character and a reel cut for YouTube, Shorts and TikTok."]),
   dict(id="merch", kick="Merch & product design", h="Drop 01", img="merch", url="Drop 01 · design preview",
        p="Eighteen print-ready products built around one brand: hoodies, tees, caps, mugs, stickers, a glow-in-the-dark keychain and more.",
-       m=["18 products","Front, back & side views","Print-on-demand ready"], links=[],
+       m=["18 products","Front, back & side views","Print-on-demand ready"], links=[("See the whole drop ↓","#drop")],
        b=["Turn a channel’s character into things fans actually want to wear and use.",
           "A full collection with mock-ups from every side, plus print files ready for production.",
           "A shop-ready line that keeps the brand in people’s hands between videos."]),
@@ -160,6 +190,12 @@ T["en"] = dict(
 )
 
 T["fr"] = dict(
+ drop_kick="Drop 01 · <b>Merch</b>", drop_h='Du merch qui <em class="s">roule</em> la nuit',
+ drop_lede="Un personnage, toute une ligne : des pièces à porter dans la rue, des objets du quotidien, et deux qui s’allument quand on éteint la lumière. Chaque pièce a ses mock-ups sous tous les angles et ses fichiers prêts pour l’impression.",
+ drop_f=[("all","Tout"),("apparel","Vêtements"),("everyday","Quotidien"),("glow","Brille la nuit")], drop_lights="Lumières éteintes",
+ drop_look="Porté dans la rue", drop_n="{n} produits · {v} mock-ups", drop_open="Ouvrir", drop_views="vues",
+ drop_close="Fermer", drop_prev="Précédent", drop_next="Suivant", drop_cta="Une ligne comme celle-ci pour votre marque ?", drop_btn="Lancer un projet merch",
+ drop_link="Voir toute la collection ↓",
  lang="fr", locale="fr_FR", path="/fr/", other="/", other_label="EN", other_name="English version",
  title="Midnight Ghost Studio · Sites web, applications et IA pour entreprises en croissance",
  desc="Un studio indépendant qui conçoit et développe des sites rapides, des applications web et des assistants IA pour restaurants, boutiques et marques en croissance. Prix de départ clairs, multilingue, en ligne en quelques semaines.",
@@ -212,7 +248,7 @@ T["fr"] = dict(
           "Un personnage 3D réutilisable et un film décliné pour YouTube, Shorts et TikTok."]),
   dict(id="merch", kick="Merch & design produit", h="Drop 01", img="merch", url="Drop 01 · aperçu du design",
        p="Dix-huit produits prêts à imprimer autour d’une seule marque : sweats, t-shirts, casquettes, mugs, stickers, un porte-clés phosphorescent et plus encore.",
-       m=["18 produits","Vues face, dos & côté","Prêt pour l’impression à la demande"], links=[],
+       m=["18 produits","Vues face, dos & côté","Prêt pour l’impression à la demande"], links=[("Voir toute la collection ↓","#drop")],
        b=["Transformer le personnage d’une chaîne en objets que les fans ont envie de porter et d’utiliser.",
           "Une collection complète avec des visuels sous tous les angles et des fichiers prêts pour la production.",
           "Une gamme prête à vendre qui garde la marque entre les mains des fans entre deux vidéos."]),
@@ -303,6 +339,37 @@ def code_lines(s):
     for k, v in s["l"]:
         out.append(f'<span class="ln"><span class="k">{E(k.ljust(w))}</span>  → <span class="v">{E(v)}</span></span>')
     return "".join(out)
+
+
+def drop_html(t, fr):
+    E_ = E; nv = sum(len(v) for _, v, _, _ in DROP) + len(LOOK)
+    o = [f'''<section class="sec drop" id="drop" aria-labelledby="drop-h">
+ <div class="wrap">
+  <div class="sechead reveal"><div><p class="kick">{t["drop_kick"]}</p><h2 class="h2" id="drop-h">{t["drop_h"]}</h2></div>
+   <div><p class="lede">{E_(t["drop_lede"])}</p><p class="dropn">{E_(t["drop_n"].format(n=len(DROP), v=nv))}</p></div></div>
+  <div class="dropctl reveal"><div class="chips" role="group" aria-label="Filter">''']
+    for k, (key, lab) in enumerate(t["drop_f"]):
+        o.append(f'<button type="button" class="chipf" data-f="{key}" aria-pressed="{"true" if k == 0 else "false"}">{E_(lab)}</button>')
+    o.append(f'''</div><button class="switch lights" type="button" aria-pressed="false"><span class="k" aria-hidden="true"></span>{E_(t["drop_lights"])}</button></div>
+  <p class="kick looklab reveal">{E_(t["drop_look"])}</p>
+  <div class="look" role="list">''')
+    for i, name in enumerate(LOOK):
+        o.append(f'<button type="button" class="lk" role="listitem" data-lb="look:{i}" aria-label="{E_(t["drop_open"])}: {E_(t["drop_look"])} {i + 1}"><img src="/studio/drop/{name}-s.webp" srcset="/studio/drop/{name}-s.webp 480w, /studio/drop/{name}-m.webp 960w" sizes="(min-width: 900px) 30vw, 70vw" width="480" height="720" alt="" loading="lazy" decoding="async"></button>')
+    o.append('</div>\n  <div class="pgrid">')
+    for j, (cat, views, n_en, n_fr) in enumerate(DROP):
+        name = n_fr if fr else n_en; first = views[0][0]
+        vlab = [(v[2] if fr else v[1]) for v in views]
+        dots = "".join(f'<button type="button" class="vd" data-v="{k}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{E_(vlab[k])}"></button>' for k in range(len(views))) if len(views) > 1 else ""
+        data_v = "|".join(f"{v[0]}~{lab}" for v, lab in zip(views, vlab))
+        o.append(f'''<figure class="pc" data-cat="{cat}" data-views="{E_(data_v)}"><button type="button" class="pimg" data-lb="p:{j}" aria-label="{E_(t["drop_open"])}: {E_(name)}"><img src="/studio/drop/{first}-s.webp" srcset="/studio/drop/{first}-s.webp 320w, /studio/drop/{first}-m.webp 640w" sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" width="320" height="400" alt="{E_(name)} · {E_(vlab[0])}" loading="lazy" decoding="async"></button>
+   <figcaption><b>{E_(name)}</b><span class="vl">{E_(vlab[0])}</span>{f'<span class="vds" role="group" aria-label="{E_(t["drop_views"])}">{dots}</span>' if dots else ""}</figcaption></figure>''')
+    o.append(f'''</div>
+  <div class="dropcta reveal"><p>{E_(t["drop_cta"])}</p><a class="btn p" href="#start" data-need="3">{E_(t["drop_btn"])} <i>→</i></a></div>
+ </div>
+ <dialog class="lbox" id="lbox" aria-label="Drop 01"><button type="button" class="lbx" aria-label="{E_(t["drop_close"])}">×</button><button type="button" class="lbp" aria-label="{E_(t["drop_prev"])}">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lbn" aria-label="{E_(t["drop_next"])}">›</button></dialog>
+</section>
+''')
+    return "\n".join(o)
 
 def page(t):
     L = t["lang"]; url = BASE + t["path"]
@@ -428,7 +495,9 @@ def page(t):
     a(f'''</div><div class="desk" aria-hidden="true"></div>
  </div></div>
 </section>
-
+''')
+    a(drop_html(t, t is T["fr"]))
+    a(f'''
 <section class="sec services" id="services" aria-labelledby="svc-h">
  <div class="wrap">
   <div class="sechead reveal"><div><p class="kick">{t["svc_kick"]}</p><h2 class="h2" id="svc-h">{t["svc_h"]}</h2></div><p class="lede">{E(t["svc_lede"])}</p></div>

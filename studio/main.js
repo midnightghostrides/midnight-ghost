@@ -268,5 +268,49 @@
   const resize = () => { vw = innerWidth; vh = innerHeight; sizeFilm(); lbOn = null; caseOn = -1; if (small() && track) track.style.transform = ""; };
   addEventListener("resize", resize); resize();
   if (RM && night) loadFrames();
+
+  /* ---- Drop 01: filters, views, lights off, lightbox ---- */
+  const drop = $("#drop");
+  if (drop) {
+    const cards = $$(".pc", drop), D = "/studio/drop/";
+    const views = c => c.dataset.views.split("|").map(x => { const [img, lab] = x.split("~"); return { img, lab }; });
+    const setView = (c, k) => {
+      const v = views(c)[k], im = $("img", c);
+      im.src = D + v.img + "-s.webp"; im.srcset = `${D}${v.img}-s.webp 320w, ${D}${v.img}-m.webp 640w`;
+      im.alt = $("b", c).textContent + " · " + v.lab; $(".vl", c).textContent = v.lab; c.dataset.k = k;
+      $$(".vd", c).forEach((d, i) => d.setAttribute("aria-pressed", i === k));
+    };
+    cards.forEach(c => $$(".vd", c).forEach((d, i) => d.addEventListener("click", () => setView(c, i))));
+    // filters
+    $$(".chipf", drop).forEach(b => b.addEventListener("click", () => {
+      $$(".chipf", drop).forEach(x => x.setAttribute("aria-pressed", x === b));
+      const f = b.dataset.f; cards.forEach(c => c.hidden = f !== "all" && c.dataset.cat !== f);
+      $(".look", drop).hidden = !(f === "all" || f === "apparel"); $(".looklab", drop).hidden = $(".look", drop).hidden;
+    }));
+    // lights off: the glowing pieces switch to their night view, everything else sinks into the dark
+    const lights = $(".lights", drop);
+    lights.addEventListener("click", () => {
+      const off = lights.getAttribute("aria-pressed") !== "true"; lights.setAttribute("aria-pressed", off); drop.classList.toggle("off", off);
+      cards.filter(c => c.dataset.cat === "glow").forEach(c => setView(c, off ? 1 : 0));
+    });
+    // lightbox over every product view and lookbook photo
+    const lb = $("#lbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
+    const looks = $$(".lk img", drop).map(i => ({ src: i.srcset.split(", ")[1].split(" ")[0], cap: $(".looklab", drop).textContent }));
+    let list = [], at = 0;
+    const show = () => { const it = list[at]; lbImg.src = it.src; lbImg.alt = it.cap; lbCap.textContent = `${it.cap}  ·  ${at + 1} / ${list.length}`; };
+    const open = (l, i) => { list = l; at = i; show(); lb.showModal(); };
+    const step = d => { at = (at + d + list.length) % list.length; show(); };
+    $$("[data-lb]", drop).forEach(b => b.addEventListener("click", () => {
+      const [kind, i] = b.dataset.lb.split(":");
+      if (kind === "look") return open(looks, +i);
+      const c = b.closest(".pc"), name = $("b", c).textContent;
+      open(views(c).map(v => ({ src: D + v.img + "-m.webp", cap: name + " · " + v.lab })), +(c.dataset.k || 0));
+    }));
+    $(".lbx", lb).onclick = () => lb.close(); $(".lbp", lb).onclick = () => step(-1); $(".lbn", lb).onclick = () => step(1);
+    lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+    let sx = null; lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+  }
   requestAnimationFrame(loop);
 })();
