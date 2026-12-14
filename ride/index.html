@@ -292,7 +292,7 @@ function resetRun(daily = false) {
   // the obstacle course has its own random stream: same seed = same course (the Daily Ride is the same for everyone)
   S.daily = !!daily; S.day = utcDay(); S.spawnSeed = CAPTURE ? 2026 : daily ? hashStr("mgr-daily-" + S.day) : (seed ^ 0x5bd1e995) & 0x7fffffff;
   S.order = null; S.ppLap = -1; S.banner = null; S.goalT = 0.5; S.goalsThisRun = [];
-  S.run = { orbs: 0, ramps: 0, cats: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
+  S.run = { orbs: 0, ramps: 0, tables: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
   S.best = CAPTURE ? 1250 : daily ? dailyBest() : store.get("mgr_best", 0);
   S.rival = CAPTURE ? null : store.get(rivalKey(), null);
   if (S.rival && daily && S.rival.day !== S.day) S.rival = null;
@@ -463,40 +463,27 @@ const SPONSORS = [
   { name: "YOUR AD HERE", col: "#e8faff" }
 ];
 /* real client on the skyline: Pain et Pinot (Georgian restaurant, Nice), brand cream + brick red,
-   with a pixel Adjarian khachapuri on the roof: bread boat, melted cheese, egg yolk, butter */
+   with a pixel plate of khinkali on the roof: pleated dough, a knob on top, steam */
 const CLIENT = { name: "PAIN ET PINOT", cream: "#f7efdf", brick: "#b8322a", deep: "#8f241e", amber: "#e2a53d" };
-let KHACHA = null;                               // 54×21 pixel sprite, built once
-function khachaSprite() {
-  if (KHACHA) return KHACHA;
-  const W = 54, H = 22, HW = 26.5, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
-  const inBoat = (x, y) => { const u = (x + 0.5 - W / 2) / HW, a = Math.abs(u); if (a > 1) return false;
-    return y >= 3 + 4 * a * a - 6 * a ** 6 && y <= 21 - 12 * a ** 1.8; };            // boat: thick rim all round, ends twisted up into points
-  const cav = (x, y, k = 1) => { const u = (x + 0.5 - W / 2) / (HW * 0.6 * k), v = (y + 0.5 - 11.8) / (4.4 * k); return u * u + v * v <= 1; };
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    if (!inBoat(x, y)) continue;
-    const edge = !inBoat(x - 1, y) || !inBoat(x + 1, y) || !inBoat(x, y - 1) || !inBoat(x, y + 1);
-    let col;
-    if (cav(x, y)) col = cav(x, y, 0.72) ? ((x + y) % 7 === 0 ? "#f3c95c" : "#ffe9a0") : "#f6cf62";   // melted sulguni, bubbly
-    else if (edge) col = "#5a2f0e";                                                                     // dark crust outline
-    else if (!inBoat(x, y - 2)) col = "#efb35a";                                                        // top crust highlight
-    else if (!inBoat(x, y + 2)) col = "#8c4a17";                                                        // belly shadow
-    else col = cav(x, y, 1.18) ? "#a95f22" : "#cf8636";                                                 // golden crust, darker lip by the cheese
-    g.fillStyle = col; g.fillRect(x, y, 1, 1);
-  }
-  const ex = W / 2 - 0.5, ey = 12;                                                                      // egg: white, yolk, shine, butter
-  g.fillStyle = "#fffaf0"; g.beginPath(); g.ellipse(ex, ey, 5, 3, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#ff9a12"; g.beginPath(); g.arc(ex, ey, 2.8, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#d96f00"; g.fillRect(Math.round(ex) - 1, ey + 2, 3, 1);
-  g.fillStyle = "#ffd88a"; g.fillRect(Math.round(ex) - 2, ey - 2, 2, 1);
-  g.fillStyle = "#fff6c8"; g.fillRect(Math.round(ex) + 1, ey - 4, 4, 3); g.fillStyle = "#e8d690"; g.fillRect(Math.round(ex) + 1, ey - 1, 4, 1);
-  return (KHACHA = c);
+let KHINK = null;                                // 40×19 pixel sprite: three khinkali on a plate, built once
+const KHINKALI_PX = [                            // one dumpling, 15×11: knob (kudi), pleats, wide round belly
+  "......ooo......", ".....okkko.....", "....odpkpdo....", "...odpdddpdo...", "..ohdpdddpddo..", ".ohhdddpdddsdo.",
+  "ohhdddddddddsso", "ohddddddddddsso", "odddddddddddsso", ".odsssssssssso.", "..ooooooooooo.."];
+const KHINKALI_COL = { o: "#8a6f48", k: "#e6d3aa", p: "#c4a979", d: "#f3e6c8", h: "#fff8ea", s: "#d6bf93" };
+function khinkaliSprite() {
+  if (KHINK) return KHINK;
+  const W = 40, H = 19, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const one = (ox, oy) => KHINKALI_PX.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") { g.fillStyle = KHINKALI_COL[ch]; g.fillRect(ox + x, oy + y, 1, 1); } }));
+  one(12, 1); one(4, 6); one(21, 6);                                            // one on top, two in front
+  g.fillStyle = "#e8faff"; g.fillRect(0, 16, W, 2); g.fillStyle = "#9fb0c6"; g.fillRect(3, 18, W - 6, 1);   // plate
+  return (KHINK = c);
 }
-function drawKhachapuri(g, cx, by, t) {          // (cx, by) = bottom centre of the sprite
-  const sp = khachaSprite(), x = Math.round(cx - sp.width / 2), y = Math.round(by - sp.height);
+function drawKhinkali(g, cx, by, t) {            // (cx, by) = bottom centre of the sprite
+  const sp = khinkaliSprite(), x = Math.round(cx - sp.width / 2), y = Math.round(by - sp.height);
   g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = 10; g.drawImage(sp, x, y); g.restore();
   for (let i = 0; i < 3; i++) {                                                   // steam
     const s = (t * 0.7 + i / 3) % 1; g.globalAlpha = 0.5 * (1 - s);
-    px(g, cx - 9 + i * 9 + Math.round(Math.sin(t * 3 + i) * 1.5), y + 2 - s * 12, 1, 3, C.ghost); }
+    px(g, cx - 9 + i * 9 + Math.round(Math.sin(t * 3 + i) * 1.5), y - 1 - s * 12, 1, 3, C.ghost); }
   g.globalAlpha = 1;
 }
 function drawClientSign(g, x, roofY, t) {        // x = left edge of the board
@@ -507,7 +494,7 @@ function drawClientSign(g, x, roofY, t) {        // x = left edge of the board
   g.strokeStyle = CLIENT.brick; g.lineWidth = 1; g.strokeRect(bx + 1.5, by + 1.5, w - 3, h - 3);
   pixelText(g, CLIENT.name, bx + 5, by + 4, CLIENT.brick);
   g.globalAlpha = 0.3; px(g, bx + 2, by + h, w - 4, 1, CLIENT.amber); g.globalAlpha = 1;   // warm under-glow
-  drawKhachapuri(g, bx + w / 2, by - 1, t);
+  drawKhinkali(g, bx + w / 2, by - 1, t);
 }
 const FONT5 = {"A":15621670449,"B":32801506878,"C":16660316687,"D":32801080894,"E":33840644639,"F":33840644624,"G":16660416047,"H":18842895921,"I":33424543903,"J":7585466956,"K":18879369809,"L":17734058527,"M":19182306865,"N":19115132465,"O":15621211694,"P":32801505808,"Q":15621215821,"R":32801509969,"S":16660235326,"T":33424543876,"U":18842437166,"V":18842436932,"W":18842572458,"X":18834663985,"Y":18834657412,"Z":33321787935,"0":15623448110,"1":4701950094,"2":15603929375,"3":32247317566,"4":2359917634,"5":33854359086,"6":15587034670,"7":33321787656,"8":15621113390,"9":15621129262,"-":1015808,"&":13510137421,"!":4433514500,".":4,"'":4429185024};               // 35-bit glyphs, row-major
 const textW = str => str.length * 6 - 1;
@@ -527,14 +514,32 @@ function drawBillboard(g, x, roofY, ad, t) {
   g.globalAlpha = 0.25; px(g, bx + 2, by + h - 2, w - 4, 1, ad.col); g.globalAlpha = 1;   // under-glow
 }
 
-function drawCat(g, x, y, t) {                             // 18×11 black street cat running at you, glowing eyes
-  const leg = Math.sin(t * 30) > 0;
-  px(g, x + 4, y - 8, 12, 5, C.black); px(g, x + 1, y - 11, 6, 6, C.black);           // body + head
-  px(g, x + 1, y - 12, 1, 2, C.black); px(g, x + 5, y - 12, 1, 2, C.black);           // ears
-  px(g, x + 15, y - 11 + (leg ? 0 : 1), 2, 4, C.black); px(g, x + 16, y - 12 + (leg ? 0 : 1), 2, 2, C.black); // tail
-  px(g, x + (leg ? 4 : 6), y - 3, 2, 3, C.black); px(g, x + (leg ? 13 : 11), y - 3, 2, 3, C.black);           // legs
-  g.save(); g.shadowColor = "#ffd36b"; g.shadowBlur = 5; px(g, x + 2, y - 9, 1, 1, "#ffd36b"); px(g, x + 4, y - 9, 1, 1, "#ffd36b"); g.restore();
-  px(g, x + 4, y - 8, 12, 1, C.steel);
+function drawTable(g, x, y, t) {                           // 34×19 café table on the pavement: two diners, red wine, a candle
+  const toast = Math.sin(t * 2.2) > 0.82, lift = toast ? 2 : 0;                     // every few seconds they raise their glasses
+  // chairs (backs facing out) and seats
+  px(g, x, y - 15, 2, 15, C.steel); px(g, x, y - 7, 9, 2, C.steel); px(g, x + 7, y - 5, 1, 5, C.steel);
+  px(g, x + 32, y - 15, 2, 15, C.steel); px(g, x + 25, y - 7, 9, 2, C.steel); px(g, x + 26, y - 5, 1, 5, C.steel);
+  // left diner: dark hair, lilac jacket, leaning in
+  px(g, x + 3, y - 15, 5, 8, "#7a4fd6"); px(g, x + 3, y - 15, 1, 8, "#5a36b0");      // torso
+  px(g, x + 4, y - 20, 4, 4, "#f1c27d"); px(g, x + 3, y - 21, 5, 2, "#2a1a12");      // face, hair
+  px(g, x + 7, y - 19, 1, 1, "#2a1a12");                                            // eye
+  px(g, x + 5, y - 7, 5, 2, "#1b1e3c"); px(g, x + 8, y - 5, 2, 5, "#1b1e3c");        // legs under the table
+  px(g, x + 8, y - 12 - lift, 4, 1, "#7a4fd6");                                      // arm toward the glass
+  // right diner: long hair, rose dress
+  px(g, x + 26, y - 15, 5, 8, "#ff6fb5"); px(g, x + 30, y - 15, 1, 8, "#d94e93");
+  px(g, x + 26, y - 20, 4, 4, "#e8b07a"); px(g, x + 26, y - 21, 5, 2, "#6b2f1a"); px(g, x + 30, y - 20, 1, 6, "#6b2f1a");
+  px(g, x + 26, y - 19, 1, 1, "#2a1a12");
+  px(g, x + 24, y - 7, 5, 2, "#1b1e3c"); px(g, x + 24, y - 5, 2, 5, "#1b1e3c");
+  px(g, x + 22, y - 12 - lift, 4, 1, "#ff6fb5");
+  // table: cream cloth with a brick-red hem, one leg
+  px(g, x + 10, y - 12, 14, 2, CLIENT.cream); px(g, x + 10, y - 10, 14, 1, CLIENT.brick); px(g, x + 16, y - 9, 2, 9, C.steel); px(g, x + 13, y - 1, 8, 1, C.steel);
+  // two glasses of red wine (bowl, wine, stem, foot) and a candle between them
+  for (const gx of [x + 11 - (toast ? -1 : 0), x + 21 + (toast ? -1 : 0)]) {
+    const gy = y - 12 - lift; px(g, gx, gy - 1, 1, 1, C.ghost); px(g, gx - 1, gy, 3, 1, C.ghost);
+    px(g, gx - 1, gy - 4, 3, 3, "rgba(232,250,255,.55)"); px(g, gx - 1, gy - 3, 3, 2, "#9b1730"); px(g, gx, gy - 2, 1, 1, "#c8254a"); }
+  px(g, x + 16, y - 15, 2, 3, "#f7efdf");
+  g.save(); g.shadowColor = "#ffd36b"; g.shadowBlur = 8; px(g, x + 16, y - 17 - (Math.sin(t * 17) > 0 ? 1 : 0), 2, 2, "#ffd36b"); g.restore();
+  if (toast) { g.save(); g.globalAlpha = 0.9; px(g, x + 16, y - 22, 1, 1, C.ghost); px(g, x + 14, y - 21, 1, 1, C.ghost); px(g, x + 18, y - 21, 1, 1, C.ghost); g.restore(); }  // clink sparkle
 }
 function drawSwoop(g, x, y, t) {                           // red-eyed swooping bat (moves up and down)
   drawBat(g, x, y, t * 1.4); g.save(); g.globalAlpha = 0.5; g.shadowColor = C.red; g.shadowBlur = 8; px(g, x + 8, y - 8, 4, 1, C.red); g.restore();
@@ -552,7 +557,7 @@ const OB = {                                  // obstacle catalogue: size, heigh
   cone2:   { w: 26, h: 16, lift: 0, draw: (g, x, y, t) => { drawCone(g, x, y); drawCone(g, x + 14, y); }, img: "cone" },
   bat:     { w: 20, h: 12, lift: 24, draw: drawBat, air: true },
   drone:   { w: 24, h: 10, lift: 23, draw: drawDrone, air: true },
-  cat:     { w: 18, h: 11, lift: 0, draw: drawCat, vx: 80 },               // runs toward you
+  table:   { w: 34, h: 19, lift: 0, draw: drawTable },                      // café table, two diners: jump it
   swoop:   { w: 20, h: 12, lift: 26, draw: drawSwoop, air: true, swing: 13 },   // flies up and down
   ramp:    { w: 34, h: 11, lift: 0, draw: drawRamp, safe: true }            // launches you up
 };
@@ -707,7 +712,7 @@ function drawDark(g, t) {
   g.restore();
 }
 
-/* ---------- Pain et Pinot delivery: grab the khachapuri by the restaurant, jump it into the DROP window ---------- */
+/* ---------- Pain et Pinot delivery: grab the khinkali by the restaurant, jump them into the DROP window ---------- */
 function updateOrder(dt, rb) {
   const nb = near.find(n => n.client);
   if (nb && !S.order && S.runTime > 3) { const o2 = (S.dist * 0.35) % layerW, lap = Math.floor(S.dist * 0.35 / layerW);
@@ -727,11 +732,11 @@ function updateOrder(dt, rb) {
     else if (o.x + 22 < R.x - 6) { S.order = null; pop(R.x + 30, R.y - 44, "ORDER MISSED", C.red); } }
 }
 function drawOrder(g, t) {
-  const o = S.order; if (!o || S.mode !== "playing") return; const sp = khachaSprite();
+  const o = S.order; if (!o || S.mode !== "playing") return; const sp = khinkaliSprite();
   if (o.phase === "pickup") { const y = Math.round(o.y + Math.sin(t * 5) * 2);
-    g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = 10; g.drawImage(sp, Math.round(o.x - 14), y - 6, 28, 11); g.restore();
-    pixelText(g, "ORDER", Math.round(o.x - 14), y - 16, CLIENT.amber); return; }
-  g.drawImage(sp, Math.round(R.x + 4), Math.round(R.y - 44), 20, 8);              // riding on your back
+    g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = 10; g.drawImage(sp, Math.round(o.x - 14), y - 9, 28, 13); g.restore();
+    pixelText(g, "ORDER", Math.round(o.x - 14), y - 19, CLIENT.amber); return; }
+  g.drawImage(sp, Math.round(R.x + 2), Math.round(R.y - 46), 22, 10);             // riding on your back
   if (o.phase === "drop") { const x = Math.round(o.x), y = Math.round(o.y), on = Math.sin(t * 8) > 0;
     g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = on ? 12 : 6; px(g, x, y, 22, 26, CLIENT.brick); px(g, x + 3, y + 3, 16, 20, on ? "#ffe9a0" : CLIENT.cream); g.restore();
     px(g, x + 10, y + 3, 2, 20, CLIENT.brick); px(g, x + 3, y + 12, 16, 2, CLIENT.brick);
@@ -742,15 +747,15 @@ const GOALS = [
   { id: "moons30",   txt: "Collect 30 moons in one ride",       goal: 30,   v: r => r.orbs },
   { id: "fog",       txt: "Reach Harbor Fog (500 points)",      goal: 500,  v: r => r.score },
   { id: "ramps5",    txt: "Launch off 5 ramps",                 goal: 5,    v: (r, T) => T.ramps, cum: true },
-  { id: "deliver1",  txt: "Deliver a Pain et Pinot khachapuri", goal: 1,    v: (r, T) => T.deliveries, cum: true },
+  { id: "deliver1",  txt: "Deliver Pain et Pinot khinkali",     goal: 1,    v: (r, T) => T.deliveries, cum: true },
   { id: "combo3",    txt: "Reach a x3 combo",                   goal: 3,    v: r => r.maxMult },
   { id: "ghost",     txt: "Pass your ghost",                    goal: 1,    v: (r, T) => T.ghosts, cum: true },
   { id: "close3",    txt: "3 CLOSE! bonuses in one ride",       goal: 3,    v: r => r.close },
   { id: "blackout",  txt: "Ride out of Blackout Alley (1500)",  goal: 1500, v: r => r.score },
   { id: "daily",     txt: "Finish a Daily Ride",                goal: 1,    v: (r, T) => T.dailies, cum: true },
-  { id: "cats10",    txt: "Jump 10 running cats",               goal: 10,   v: (r, T) => T.cats, cum: true },
+  { id: "tables10",  txt: "Jump 10 café tables",                goal: 10,   v: (r, T) => T.tables, cum: true },
   { id: "items10",   txt: "Grab 10 power-ups",                  goal: 10,   v: (r, T) => T.items, cum: true },
-  { id: "deliver5",  txt: "Deliver 5 khachapuri",               goal: 5,    v: (r, T) => T.deliveries, cum: true },
+  { id: "deliver5",  txt: "Deliver 5 plates of khinkali",       goal: 5,    v: (r, T) => T.deliveries, cum: true },
   { id: "combo4",    txt: "Reach a x4 combo",                   goal: 4,    v: r => r.maxMult },
   { id: "score3000", txt: "Score 3000 in one ride",             goal: 3000, v: r => r.score },
   { id: "moons100",  txt: "Collect 100 moons in one ride",      goal: 100,  v: r => r.orbs }
@@ -758,11 +763,15 @@ const GOALS = [
 const SKINS = [
   { name: "GHOST", col: "#00f0ff", need: 0 }, { name: "SAKURA", col: "#ff6fb5", need: 1 }, { name: "GOLD", col: "#ffd36b", need: 3 },
   { name: "TOXIC", col: "#8dff5a", need: 5 }, { name: "VIOLET", col: "#c07bff", need: 7 }, { name: "INFERNO", col: "#ff6a2a", need: 10 },
-  { name: "KHACHAPURI", col: "#e2a53d", need: 13 }
+  { name: "KHINKALI", col: "#f0d9a8", need: 13 }
 ];
 const Goals = { done: CAPTURE ? [] : store.get("mgr_goals", []),
-  tot: Object.assign({ ramps: 0, cats: 0, items: 0, deliveries: 0, ghosts: 0, dailies: 0 }, CAPTURE ? {} : store.get("mgr_totals", {})) };
-const sumT = r => { const T = Goals.tot; return { ramps: T.ramps + r.ramps, cats: T.cats + r.cats, items: T.items + r.items, deliveries: T.deliveries + r.deliveries, ghosts: T.ghosts + r.ghosts, dailies: T.dailies + r.daily }; };
+  tot: Object.assign({ ramps: 0, tables: 0, items: 0, deliveries: 0, ghosts: 0, dailies: 0 }, CAPTURE ? {} : store.get("mgr_totals", {})) };
+if (!CAPTURE) {                                  // progress saved before tables replaced cats
+  if (Goals.tot.cats) { Goals.tot.tables = (Goals.tot.tables || 0) + Goals.tot.cats; delete Goals.tot.cats; store.set("mgr_totals", Goals.tot); }
+  const ci = Goals.done.indexOf("cats10"); if (ci >= 0) { Goals.done[ci] = "tables10"; store.set("mgr_goals", Goals.done); }
+}
+const sumT = r => { const T = Goals.tot; return { ramps: T.ramps + r.ramps, tables: T.tables + r.tables, items: T.items + r.items, deliveries: T.deliveries + r.deliveries, ghosts: T.ghosts + r.ghosts, dailies: T.dailies + r.daily }; };
 function goalsCheck(r, T) {
   for (const gl of GOALS) { if (Goals.done.includes(gl.id) || gl.v(r, T) < gl.goal) continue;
     Goals.done.push(gl.id); store.set("mgr_goals", Goals.done); S.goalsThisRun.push(gl.txt);
@@ -793,7 +802,7 @@ function spawnInner() {
   const easy = S.runTime < EASY_TIME, x = VW + 10;
   let types = ["barrier", "cone", "cone"];
   if (!easy) types = types.concat(["bat", "drone", "barrier", "ramp"]);
-  if (S.runTime > 20) types.push("cone2", "cat", "cat");
+  if (S.runTime > 20) types.push("cone2", "table", "table");
   if (S.runTime > 32) types.push("swoop", "swoop", "ramp");
   let type = types[Math.floor(rnd() * types.length)];
   const prev = S.obstacles[S.obstacles.length - 1];
@@ -878,7 +887,7 @@ function update(dt) {
       } continue; }
     const ob = obsBox(o);
     if (rb.x < ob.x + ob.w && rb.x + rb.w > ob.x) o.minGap = Math.min(o.minGap, d.air ? ob.y - (rb.y + rb.h) >= 0 ? 99 : rb.y - (ob.y + ob.h) : ob.y - (rb.y + rb.h));
-    if (!o.passed && o.x + d.w < R.x + 4) { o.passed = true; if (o.type === "cat" && !phase) S.run.cats++;
+    if (!o.passed && o.x + d.w < R.x + 4) { o.passed = true; if (o.type === "table" && !phase) S.run.tables++;
       if (o.minGap >= 0 && o.minGap < 7 && !phase) { S.run.close++; addBonus(5 * mult(), R.x + 30, R.y - 40, "CLOSE! +" + 5 * mult(), C.red); } }
     if (!o.dead && !phase && hit(rb, ob)) {
       if (S.pw.shield) {                            // shield takes the hit
@@ -1165,7 +1174,7 @@ function closeGoals() { goalsOpen = false; goalsEl.classList.remove("open"); las
 function renderGoals() {
   document.getElementById("gl-stars").textContent = "★ " + Goals.done.length + " / " + GOALS.length + " goals done";
   const ul = document.getElementById("gl-list"); ul.textContent = "";
-  const zero = { orbs: 0, ramps: 0, cats: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
+  const zero = { orbs: 0, ramps: 0, tables: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
   const next = GOALS.filter(gl => !Goals.done.includes(gl.id)).slice(0, 3);
   for (const gl of next) { const li = document.createElement("li"), cur = gl.cum ? Math.min(gl.goal, gl.v(zero, Goals.tot)) : 0;
     li.append(gl.txt + " "); const sm = document.createElement("small"); sm.textContent = gl.cum ? cur + "/" + gl.goal : "in one ride"; li.append(sm);

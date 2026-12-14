@@ -16,7 +16,7 @@ Play: https://midnightghostrides.github.io/ride/
 
 ## Gameplay
 
-- **Obstacles:** barriers, cones, running cats (jump); bats and drones (duck); red swooping bats that move up and down (time it).
+- **Obstacles:** barriers, cones, café tables with two diners and red wine (jump); bats and drones (duck); red swooping bats that move up and down (time it).
 - **Ramps** launch you high: ride onto them for +10 and a trail of moon orbs.
 - **Moon orbs** give 5 points each. Every 5 in a row raises the combo multiplier (up to x4); missing one resets it.
 - **Power-ups:** S shield (takes one hit), M magnet (pulls orbs in, 8 s), 2 double jump (10 s).
@@ -24,9 +24,9 @@ Play: https://midnightghostrides.github.io/ride/
 - **Every 500 points:** 3 s of ghost mode (you pass through everything), and the city moves to the next zone: Neon Downtown, Harbor Fog, Blackout Alley, Red Rain, Aurora Heights.
 - **Blackout Alley:** the lights go out and only your headlight shows the road. Its battery drains in the dark; every moon orb refills a little. Orbs and the red lights on obstacles still glow.
 - **Ghost rival:** your best run is recorded (distance and height every 0.2 s, in localStorage) and replayed as a violet ghost rider. The HUD shows how far away its end is; ride past that point to pass your ghost.
-- **Pain et Pinot delivery:** when the restaurant passes by, a khachapuri waits on the road. Grab it, then jump into the glowing DROP window a few seconds later for +40.
+- **Pain et Pinot delivery:** when the restaurant passes by, a plate of khinkali waits on the road. Grab it, then jump into the glowing DROP window a few seconds later for +40.
 - **Daily Ride:** the 📅 DAILY button (or D) plays today's course, the same for everyone (seeded by the UTC date), with its own TODAY'S TOP 10 board and its own ghost.
-- **Goals:** 15 challenges (🏆 GOALS or G). Every few goals unlock a rider colour: Sakura, Gold, Toxic, Violet, Inferno, Khachapuri. Progress lives in localStorage.
+- **Goals:** 15 challenges (🏆 GOALS or G). Every few goals unlock a rider colour: Sakura, Gold, Toxic, Violet, Inferno, Khinkali. Progress lives in localStorage.
 - **Install:** the game is a PWA (`manifest.webmanifest`, `sw.js`): installable where the browser offers it (⬇ INSTALL) and playable offline; the leaderboard is never cached.
 - **Share card:** after a run, SHARE SCORE (or C) makes a 1080×1920 picture of the run with score, zone, moons and combo. Phones open the share sheet; computers download the PNG.
 - **Effects:** neon bloom, combo afterimages, speed lines, screen shake, a short hit-stop on crash, phone vibration, and music that is muffled in the dark and opens up as the combo grows. Effects switch off by themselves on slow devices (or with `?nofx`).

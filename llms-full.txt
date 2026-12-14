@@ -43,7 +43,7 @@ An endless night-ride game that runs in any browser and installs like an app. Br
 
 The brief: Give fans something to do between videos, and give partner brands a fun place to appear.
 What we built: A fast arcade game with a daily challenge, goals, unlockable colours and a score card people share.
-The result: Free to play in one tap, no download, with a partner restaurant delivering khachapuri inside the game.
+The result: Free to play in one tap, no download, with a partner restaurant delivering khinkali inside the game.
 
 ### Ride 001 (3D animated brand film)
 

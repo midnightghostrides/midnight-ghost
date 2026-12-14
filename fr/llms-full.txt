@@ -43,7 +43,7 @@ Un jeu de balade nocturne sans fin qui tourne dans tout navigateur et s’instal
 
 Le brief: Donner aux fans de quoi s’occuper entre deux vidéos, et offrir aux marques partenaires une place ludique.
 Ce que nous avons fait: Un jeu d’arcade rapide avec un défi du jour, des objectifs, des couleurs à débloquer et une carte de score à partager.
-Le résultat: Gratuit en un geste, sans téléchargement, avec un restaurant partenaire qui livre des khachapuris dans le jeu.
+Le résultat: Gratuit en un geste, sans téléchargement, avec un restaurant partenaire qui livre des khinkalis dans le jeu.
 
 ### Ride 001 (Film de marque animé en 3D)
 
