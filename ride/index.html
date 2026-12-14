@@ -10,6 +10,12 @@
 <meta property="og:description" content="Tap to ride. An endless neon night ride by Midnight Ghost.">
 <meta property="og:image" content="https://midnightghostrides.github.io/ride/promo/cover_1920x1080.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   /* ---------- PAGE: full-screen canvas, no scroll ---------- */
   html,body{margin:0;height:100%;background:#0a0e27;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -17,8 +23,32 @@
   #mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:2px solid #00f0ff;background:rgba(10,14,39,.7);color:#e8faff;font:20px/1 system-ui,sans-serif;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
   #mute:focus-visible,#who:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
   #who{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 54px);height:44px;max-width:46vw;padding:0 14px;border-radius:22px;border:2px solid #6b2fd1;background:rgba(10,14,39,.7);color:#e8faff;font:700 14px/1 "Courier New",ui-monospace,monospace;cursor:pointer;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #share{position:fixed;left:50%;top:70%;transform:translate(-50%,-50%);height:40px;padding:0 20px;border-radius:20px;border:2px solid #ffd36b;background:rgba(10,14,39,.9);color:#ffd36b;font:800 15px/1 "Courier New",ui-monospace,monospace;letter-spacing:.06em;cursor:pointer;z-index:3;white-space:nowrap;box-shadow:0 0 18px rgba(255,211,107,.35)}
-  #share:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
+  /* buttons under the start screen and the game-over card */
+  #row{position:fixed;left:50%;top:70%;transform:translate(-50%,-50%);display:flex;gap:8px;z-index:3;white-space:nowrap}
+  #row[hidden],#row button[hidden]{display:none}
+  #row button{height:40px;padding:0 14px;border-radius:999px;border:2px solid #ffd36b;background:rgba(10,14,39,.9);color:#ffd36b;font:800 14px/1 "Courier New",ui-monospace,monospace;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 14px rgba(255,211,107,.3)}
+  #row #daily{border-color:#00f0ff;color:#00f0ff;box-shadow:0 0 14px rgba(0,240,255,.3)}
+  #row #goalsBtn{border-color:#c07bff;color:#c07bff;box-shadow:0 0 14px rgba(192,123,255,.3)}
+  #row #install{border-color:#8dff5a;color:#8dff5a;box-shadow:0 0 14px rgba(141,255,90,.3)}
+  #row button:focus-visible{outline:3px solid #e8faff;outline-offset:2px}
+  /* goals dialog */
+  #goals{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,24,.82);z-index:6;padding:16px}
+  #goals.open{display:flex}
+  #goals .panel{width:min(94vw,460px);max-height:92vh;overflow:auto;box-sizing:border-box;background:#0a0e27;border:2px solid #c07bff;border-radius:16px;padding:20px;box-shadow:0 0 40px rgba(192,123,255,.25);font-family:"Courier New",ui-monospace,monospace;color:#e8faff}
+  #goals h2{margin:0;font-size:22px;letter-spacing:.06em;color:#c07bff;text-shadow:0 0 12px #c07bff;text-align:center}
+  #goals .stars{text-align:center;color:#ffd36b;margin:6px 0 14px;font-weight:700}
+  #goals ul{list-style:none;margin:0;padding:0}
+  #goals li{margin:0 0 12px;font-size:14px;line-height:1.35}
+  #goals li small{color:#9aa6ff}
+  #goals .bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:5px;overflow:hidden}
+  #goals .bar i{display:block;height:100%;background:#c07bff}
+  #goals h3{font-size:14px;letter-spacing:.08em;color:#00f0ff;margin:16px 0 8px}
+  #skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  #skins button{font:700 12px "Courier New",ui-monospace,monospace;color:#e8faff;background:#060818;border:2px solid #3a3f66;border-radius:10px;padding:8px 4px;cursor:pointer}
+  #skins .sw{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px}
+  #skins button[aria-pressed="true"]{border-color:#e8faff;box-shadow:0 0 12px rgba(232,250,255,.4)}
+  #skins button:disabled{opacity:.45;cursor:default}
+  #goals .close{margin-top:16px;width:100%;font:800 16px "Courier New",ui-monospace,monospace;color:#0a0e27;background:#c07bff;border:0;border-radius:999px;padding:12px;cursor:pointer}
   /* name dialog */
   #namebox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,24,.78);z-index:5;padding:20px}
   #namebox.open{display:flex}
@@ -35,7 +65,13 @@
 <canvas id="game" aria-label="Midnight Ghost Ride game. Press Space or tap to jump, arrow down or swipe down to duck."></canvas>
 <button id="mute" type="button" aria-label="Mute sound" title="Mute (M)">🔊</button>
 <button id="who" type="button" aria-label="Change rider name" title="Change rider name" hidden></button>
-<button id="share" type="button" aria-label="Save or share your score card" hidden>📸 SHARE SCORE</button>
+<div id="row" hidden><button id="share" type="button" aria-label="Save or share your score card" hidden>📸 SHARE</button><button id="daily" type="button" aria-label="Play today's Daily Ride">📅 DAILY</button><button id="goalsBtn" type="button" aria-label="Goals and rider colors">🏆 GOALS</button><button id="install" type="button" aria-label="Install the game as an app" hidden>⬇ INSTALL</button></div>
+<div id="goals" role="dialog" aria-modal="true" aria-labelledby="gl-h"><div class="panel">
+  <h2 id="gl-h">🏆 GOALS</h2><div class="stars" id="gl-stars"></div>
+  <ul id="gl-list"></ul>
+  <h3>RIDER COLORS</h3><div id="skins"></div>
+  <button class="close" id="gl-close" type="button">BACK TO THE RIDE ▸</button>
+</div></div>
 <div id="namebox" role="dialog" aria-modal="true" aria-labelledby="nb-h">
   <form id="nameform" autocomplete="off">
     <h2 id="nb-h">YOUR RIDER NAME</h2>
@@ -238,9 +274,13 @@ const R = { x: 70, y: 0, vy: 0, w: 44, h: 34, onGround: true, duck: false, since
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 S.best = CAPTURE ? 1250 : store.get("mgr_best", 0);
+const utcDay = () => new Date().toISOString().slice(0, 10);                 // the Daily Ride changes at midnight UTC
+function hashStr(str) { let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) & 0x7fffffff; }
+const rivalKey = () => S.daily ? "mgr_rival_daily" : "mgr_rival";
+function dailyBest() { const d = store.get("mgr_best_daily", null); return d && d.day === utcDay() ? d.score : 0; }
 Audio_.muted = store.get("mgr_muted", false);
 
-function resetRun() {
+function resetRun(daily = false) {
   seed = CAPTURE ? 2026 : (Date.now() & 0xffff);
   Object.assign(S, { t: 0, runTime: 0, speed: START_SPEED, dist: 0, score: 0, nextMilestone: MILESTONE, spawnIn: 1.6,
                      obstacles: [], particles: [], ghostT: 0, shake: 0, flash: 0,
@@ -249,6 +289,13 @@ function resetRun() {
                      rival: CAPTURE ? null : store.get("mgr_rival", null), rivalRec: [0, 0], rivalT: 0, rivalAhead: false,
                      battery: 1, moodT: 0, orbsGot: 0, maxMult: 1, trail: [], stop: 0 });
   Audio_.mood(5200, 1);
+  // the obstacle course has its own random stream: same seed = same course (the Daily Ride is the same for everyone)
+  S.daily = !!daily; S.day = utcDay(); S.spawnSeed = CAPTURE ? 2026 : daily ? hashStr("mgr-daily-" + S.day) : (seed ^ 0x5bd1e995) & 0x7fffffff;
+  S.order = null; S.ppLap = -1; S.banner = null; S.goalT = 0.5; S.goalsThisRun = [];
+  S.run = { orbs: 0, ramps: 0, cats: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
+  S.best = CAPTURE ? 1250 : daily ? dailyBest() : store.get("mgr_best", 0);
+  S.rival = CAPTURE ? null : store.get(rivalKey(), null);
+  if (S.rival && daily && S.rival.day !== S.day) S.rival = null;
   Object.assign(R, { y: GROUND, vy: 0, onGround: true, duck: false, sinceGround: 0, bufferT: 0, holdJump: false, dead: false, airJumps: 1 });
 }
 
@@ -267,19 +314,21 @@ const Player = {
   set(n) { this.name = n; store.set("mgr_name", n); document.cookie = "mgr_session=1; path=/; SameSite=Lax"; syncWho(); }   // no expiry = ends with the browser session
 };
 function cleanName(n) { n = (n || "").normalize("NFC").replace(/[^\p{L}\p{N} _.\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 12); return n.length >= 2 ? n : null; }
-async function boardFetch(opts) {
-  if (!BOARD_ON) { Board.status = "off"; return; }
+const DBoard = { top: [], status: "loading", rank: null };              // today's Daily Ride board
+async function boardFetch(opts, daily) {
+  const B = daily ? DBoard : Board;
+  if (!BOARD_ON) { B.status = "off"; return; }
   try {
-    const r = await fetch(API, Object.assign({ cache: "no-store" }, opts || {}));
+    const r = await fetch(API + (daily ? "?board=daily" : ""), Object.assign({ cache: "no-store" }, opts || {}));
     const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
-    Board.top = j.top || []; Board.status = "ok"; if ("rank" in j) Board.rank = j.rank;
-  } catch (e) { Board.status = "offline"; }
+    B.top = j.top || []; B.status = "ok"; if ("rank" in j) B.rank = j.rank;
+  } catch (e) { B.status = "offline"; }
 }
-function submitScore(score, ms) {
-  Board.rank = null;
+function submitScore(score, ms, daily) {
+  const B = daily ? DBoard : Board; B.rank = null;
   if (!Player.name || score < 1) return;
-  Board.status = "sending";
-  boardFetch({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: Player.name, score, ms: Math.round(ms) }) });
+  B.status = "sending";
+  boardFetch({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: Player.name, score, ms: Math.round(ms), board: daily ? "daily" : "all" }) }, daily);
 }
 let nameOpen = false, afterName = null;
 const nameBox = document.getElementById("namebox"), nameIn = document.getElementById("namein"), nameErr = document.getElementById("nameerr"), whoBtn = document.getElementById("who");
@@ -658,13 +707,89 @@ function drawDark(g, t) {
   g.restore();
 }
 
+/* ---------- Pain et Pinot delivery: grab the khachapuri by the restaurant, jump it into the DROP window ---------- */
+function updateOrder(dt, rb) {
+  const nb = near.find(n => n.client);
+  if (nb && !S.order && S.runTime > 3) { const o2 = (S.dist * 0.35) % layerW, lap = Math.floor(S.dist * 0.35 / layerW);
+    for (const k of [0, layerW]) { const bx = nb.x - o2 + k, key = lap + (k ? 1 : 0);
+      if (bx < VW - 40 && bx > VW - 170 && S.ppLap !== key) { S.ppLap = key; S.order = { phase: "pickup", x: VW + 30, y: GROUND - 30 }; } } }
+  const o = S.order; if (!o) return;
+  const cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2;
+  if (o.phase === "pickup") { o.x -= S.speed * dt;
+    if (Math.abs(cx - o.x) < rb.w / 2 + 10 && Math.abs(cy - o.y) < rb.h / 2 + 22) {   // generous: works on the ground or mid-jump
+      S.order = { phase: "carry", t: rr(3.5, 5) }; Audio_.power(); pop(R.x + 24, R.y - 48, "ORDER UP! DELIVER IT", CLIENT.amber); }
+    else if (o.x < -20) S.order = null; }
+  else if (o.phase === "carry") { o.t -= dt; if (o.t <= 0) S.order = { phase: "drop", x: VW + 30, y: GROUND - 74 + Math.round(rr(0, 12)) }; }
+  else { o.x -= S.speed * dt;
+    if (hit(rb, { x: o.x, y: o.y, w: 22, h: 26 })) {
+      S.order = null; S.run.deliveries++; addBonus(40, o.x + 11, o.y - 6, "DELIVERED! +40", CLIENT.amber); Audio_.point(); S.shake = Math.max(S.shake, 0.08); buzz(25);
+      for (let i = 0; i < 18; i++) S.particles.push({ x: o.x + 11, y: o.y + 12, vx: rr(-120, 120), vy: rr(-180, 20), life: rr(0.3, 0.8), c: [CLIENT.amber, CLIENT.cream, CLIENT.brick][i % 3] }); }
+    else if (o.x + 22 < R.x - 6) { S.order = null; pop(R.x + 30, R.y - 44, "ORDER MISSED", C.red); } }
+}
+function drawOrder(g, t) {
+  const o = S.order; if (!o || S.mode !== "playing") return; const sp = khachaSprite();
+  if (o.phase === "pickup") { const y = Math.round(o.y + Math.sin(t * 5) * 2);
+    g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = 10; g.drawImage(sp, Math.round(o.x - 14), y - 6, 28, 11); g.restore();
+    pixelText(g, "ORDER", Math.round(o.x - 14), y - 16, CLIENT.amber); return; }
+  g.drawImage(sp, Math.round(R.x + 4), Math.round(R.y - 44), 20, 8);              // riding on your back
+  if (o.phase === "drop") { const x = Math.round(o.x), y = Math.round(o.y), on = Math.sin(t * 8) > 0;
+    g.save(); g.shadowColor = CLIENT.amber; g.shadowBlur = on ? 12 : 6; px(g, x, y, 22, 26, CLIENT.brick); px(g, x + 3, y + 3, 16, 20, on ? "#ffe9a0" : CLIENT.cream); g.restore();
+    px(g, x + 10, y + 3, 2, 20, CLIENT.brick); px(g, x + 3, y + 12, 16, 2, CLIENT.brick);
+    pixelText(g, "DROP", x - 1, y - 11, CLIENT.amber); }
+}
+/* ---------- goals: 15 challenges, every few unlock a rider colour ---------- */
+const GOALS = [
+  { id: "moons30",   txt: "Collect 30 moons in one ride",       goal: 30,   v: r => r.orbs },
+  { id: "fog",       txt: "Reach Harbor Fog (500 points)",      goal: 500,  v: r => r.score },
+  { id: "ramps5",    txt: "Launch off 5 ramps",                 goal: 5,    v: (r, T) => T.ramps, cum: true },
+  { id: "deliver1",  txt: "Deliver a Pain et Pinot khachapuri", goal: 1,    v: (r, T) => T.deliveries, cum: true },
+  { id: "combo3",    txt: "Reach a x3 combo",                   goal: 3,    v: r => r.maxMult },
+  { id: "ghost",     txt: "Pass your ghost",                    goal: 1,    v: (r, T) => T.ghosts, cum: true },
+  { id: "close3",    txt: "3 CLOSE! bonuses in one ride",       goal: 3,    v: r => r.close },
+  { id: "blackout",  txt: "Ride out of Blackout Alley (1500)",  goal: 1500, v: r => r.score },
+  { id: "daily",     txt: "Finish a Daily Ride",                goal: 1,    v: (r, T) => T.dailies, cum: true },
+  { id: "cats10",    txt: "Jump 10 running cats",               goal: 10,   v: (r, T) => T.cats, cum: true },
+  { id: "items10",   txt: "Grab 10 power-ups",                  goal: 10,   v: (r, T) => T.items, cum: true },
+  { id: "deliver5",  txt: "Deliver 5 khachapuri",               goal: 5,    v: (r, T) => T.deliveries, cum: true },
+  { id: "combo4",    txt: "Reach a x4 combo",                   goal: 4,    v: r => r.maxMult },
+  { id: "score3000", txt: "Score 3000 in one ride",             goal: 3000, v: r => r.score },
+  { id: "moons100",  txt: "Collect 100 moons in one ride",      goal: 100,  v: r => r.orbs }
+];
+const SKINS = [
+  { name: "GHOST", col: "#00f0ff", need: 0 }, { name: "SAKURA", col: "#ff6fb5", need: 1 }, { name: "GOLD", col: "#ffd36b", need: 3 },
+  { name: "TOXIC", col: "#8dff5a", need: 5 }, { name: "VIOLET", col: "#c07bff", need: 7 }, { name: "INFERNO", col: "#ff6a2a", need: 10 },
+  { name: "KHACHAPURI", col: "#e2a53d", need: 13 }
+];
+const Goals = { done: CAPTURE ? [] : store.get("mgr_goals", []),
+  tot: Object.assign({ ramps: 0, cats: 0, items: 0, deliveries: 0, ghosts: 0, dailies: 0 }, CAPTURE ? {} : store.get("mgr_totals", {})) };
+const sumT = r => { const T = Goals.tot; return { ramps: T.ramps + r.ramps, cats: T.cats + r.cats, items: T.items + r.items, deliveries: T.deliveries + r.deliveries, ghosts: T.ghosts + r.ghosts, dailies: T.dailies + r.daily }; };
+function goalsCheck(r, T) {
+  for (const gl of GOALS) { if (Goals.done.includes(gl.id) || gl.v(r, T) < gl.goal) continue;
+    Goals.done.push(gl.id); store.set("mgr_goals", Goals.done); S.goalsThisRun.push(gl.txt);
+    const sk = SKINS.find(k => k.need === Goals.done.length);
+    S.banner = { txt: gl.txt, sub: sk ? "NEW RIDER COLOR: " + sk.name : "★ " + Goals.done.length + " / " + GOALS.length, t: 3 }; Audio_.power(); }
+}
+function goalsLive() { if (CAPTURE) return; S.run.score = S.score; goalsCheck(S.run, sumT(S.run)); }
+function goalsFinish() { const T = sumT(S.run); Goals.tot = T; store.set("mgr_totals", T); goalsCheck(S.run, T); }
+let skinIdx = CAPTURE ? 0 : Math.max(0, Math.min(SKINS.length - 1, store.get("mgr_skin", 0) | 0));
+const skinUnlocked = i => Goals.done.length >= SKINS[i].need;
+if (!skinUnlocked(skinIdx)) skinIdx = 0;
+const tintCache = {};
+function tintedRider(im, col) {
+  if (tintCache[col]) return tintCache[col];
+  const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d");
+  g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-atop"; g.globalAlpha = 0.42; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height);
+  return (tintCache[col] = c);
+}
+
 /* =====================================================================
    11. UPDATE (physics, spawning, scoring, collisions)
    ===================================================================== */
 function jumpPressed() { R.bufferT = JUMP_BUFFER; R.holdJump = true; }
 function jumpReleased() { R.holdJump = false; if (R.vy < 0) R.vy *= JUMP_CUT; }
 
-function spawn() {
+function spawn() { const keep = seed; seed = S.spawnSeed; try { spawnInner(); } finally { S.spawnSeed = seed; seed = keep; } }
+function spawnInner() {
   const easy = S.runTime < EASY_TIME, x = VW + 10;
   let types = ["barrier", "cone", "cone"];
   if (!easy) types = types.concat(["bat", "drone", "barrier", "ramp"]);
@@ -748,13 +873,13 @@ function update(dt) {
     const d = OB[o.type];
     if (d.safe) {                                   // ramp: roll onto it and get launched
       if (!o.used && R.onGround && R.x + 38 > o.x + 4 && R.x + 20 < o.x + d.w) {
-        o.used = true; R.vy = -JUMP_FORCE * RAMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.airJumps = 1; Audio_.ramp(); S.shake = Math.max(S.shake, 0.08);
+        o.used = true; R.vy = -JUMP_FORCE * RAMP_FORCE; R.onGround = false; R.sinceGround = COYOTE; R.airJumps = 1; Audio_.ramp(); S.shake = Math.max(S.shake, 0.08); S.run.ramps++;
         addBonus(10, R.x + 24, R.y - 44, "AIR! +10", "#ffd36b");
       } continue; }
     const ob = obsBox(o);
     if (rb.x < ob.x + ob.w && rb.x + rb.w > ob.x) o.minGap = Math.min(o.minGap, d.air ? ob.y - (rb.y + rb.h) >= 0 ? 99 : rb.y - (ob.y + ob.h) : ob.y - (rb.y + rb.h));
-    if (!o.passed && o.x + d.w < R.x + 4) { o.passed = true;
-      if (o.minGap >= 0 && o.minGap < 7 && !phase) addBonus(5 * mult(), R.x + 30, R.y - 40, "CLOSE! +" + 5 * mult(), C.red); }
+    if (!o.passed && o.x + d.w < R.x + 4) { o.passed = true; if (o.type === "cat" && !phase) S.run.cats++;
+      if (o.minGap >= 0 && o.minGap < 7 && !phase) { S.run.close++; addBonus(5 * mult(), R.x + 30, R.y - 40, "CLOSE! +" + 5 * mult(), C.red); } }
     if (!o.dead && !phase && hit(rb, ob)) {
       if (S.pw.shield) {                            // shield takes the hit
         S.pw.shield = false; S.invuln = 1; o.dead = true; S.shake = 0.15; Audio_.shield(); buzz(30); pop(R.x + 24, R.y - 44, "SHIELD SAVED YOU", C.cyan);
@@ -770,7 +895,7 @@ function update(dt) {
     if (S.pw.magnet > 0 && dd < 120) { const k = Math.min(1, dt * 9); o.x += dx * k; o.y += dy * k; }
     if (Math.abs(dx) < rb.w / 2 + 5 && Math.abs(dy) < rb.h / 2 + 5) {
       o.got = true; S.combo++; const m = mult(), n = ORB_PTS * m; S.bonus += n; Audio_.orb(S.combo);
-      S.orbsGot++; S.maxMult = Math.max(S.maxMult, m); S.battery = Math.min(1, S.battery + LIGHT_ORB);
+      S.orbsGot++; S.maxMult = Math.max(S.maxMult, m); S.run.orbs++; S.run.maxMult = S.maxMult; S.battery = Math.min(1, S.battery + LIGHT_ORB);
       if (S.combo % COMBO_STEP === 0 && m > 1 && S.combo / COMBO_STEP < COMBO_MAX) pop(o.x, o.y - 10, "COMBO x" + m, "#ffd36b"); else pop(o.x, o.y - 6, "+" + n, "#bff8ff");
       for (let i = 0; i < 5; i++) S.particles.push({ x: o.x, y: o.y, vx: rr(-60, 60), vy: rr(-90, 10), life: rr(0.2, 0.4), c: "#bff8ff" });
     } else if (o.x < R.x - 8 && S.combo) { S.combo = 0; }
@@ -779,7 +904,7 @@ function update(dt) {
   // power-ups
   for (const it of S.items) {
     if (Math.abs(rcx - it.x) < rb.w / 2 + 7 && Math.abs(rcy - it.y) < rb.h / 2 + 7) {
-      it.got = true; Audio_.power(); pop(it.x, it.y - 12, ITEMS[it.kind].label + "!", ITEMS[it.kind].col);
+      it.got = true; Audio_.power(); S.run.items++; pop(it.x, it.y - 12, ITEMS[it.kind].label + "!", ITEMS[it.kind].col);
       if (it.kind === "shield") S.pw.shield = true; else if (it.kind === "magnet") S.pw.magnet = MAGNET_TIME; else S.pw.wings = WINGS_TIME;
     }
   }
@@ -789,9 +914,12 @@ function update(dt) {
   S.rivalT += dt; if (S.rivalT >= RIVAL_DT && S.rivalRec.length < 40000) { S.rivalT -= RIVAL_DT; S.rivalRec.push(Math.round(S.dist), Math.round(GROUND - R.y)); }
   const rv = rivalNow();
   if (rv) { const ahead = rv.d > S.dist;            // the rival rides your old line; you "pass" it where that run ended
-    if (S.rivalAhead && !ahead && rv.end && S.runTime > 2) { pop(R.x + 24, R.y - 52, "GHOST PASSED!", "#c07bff"); Audio_.passGhost(); S.shake = Math.max(S.shake, 0.1); buzz(20);
+    if (S.rivalAhead && !ahead && rv.end && S.runTime > 2) { pop(R.x + 24, R.y - 52, "GHOST PASSED!", "#c07bff"); Audio_.passGhost(); S.run.ghosts++; S.shake = Math.max(S.shake, 0.1); buzz(20);
       for (let i = 0; i < 16; i++) S.particles.push({ x: R.x + 22, y: R.y - 18, vx: rr(-140, 140), vy: rr(-160, 20), life: rr(0.3, 0.7), c: ["#c07bff", C.ghost][i % 2] }); }
     S.rivalAhead = ahead; }
+  updateOrder(dt, rb);
+  if (S.banner) { S.banner.t -= dt; if (S.banner.t <= 0) S.banner = null; }
+  if ((S.goalT -= dt) <= 0) { S.goalT = 0.5; goalsLive(); }
   // combo afterimages
   S.trail.unshift({ x: R.x, y: R.y, duck: R.duck && R.onGround }); if (S.trail.length > 6) S.trail.length = 6;
   updateParticles(dt);
@@ -800,14 +928,15 @@ function buzz(ms) { if (TOUCH && navigator.vibrate && !CAPTURE) try { navigator.
 function crash() {
   S.mode = "over"; S.overAt = S.t; S.shake = 0.35; S.flash = 1; R.dead = true; R.deadVy = -260; R.deadY = R.y - 20;
   for (let i = 0; i < 26; i++) S.particles.push({ x: R.x + 22, y: R.y - 14, vx: rr(-160, 200), vy: rr(-260, -40), life: rr(0.5, 1.1), c: [C.cyan, C.ghost, C.purple][i % 3] });
-  if (S.score > S.best && !CAPTURE) { S.best = S.score; store.set("mgr_best", S.best); S.newBest = true; } else S.newBest = false;
-  if (!CAPTURE && S.rivalRec.length > 10 && (S.newBest || !S.rival)) { S.rivalRec.push(Math.round(S.dist), 0); store.set("mgr_rival", { dt: RIVAL_DT, s: S.rivalRec, score: S.score }); }
+  if (S.score > S.best && !CAPTURE) { S.best = S.score; if (S.daily) store.set("mgr_best_daily", { day: S.day, score: S.score }); else store.set("mgr_best", S.best); S.newBest = true; } else S.newBest = false;
+  if (!CAPTURE && S.rivalRec.length > 10 && (S.newBest || !S.rival)) { S.rivalRec.push(Math.round(S.dist), 0); store.set(rivalKey(), { dt: RIVAL_DT, s: S.rivalRec, score: S.score, day: S.daily ? S.day : undefined }); }
+  if (!CAPTURE) { S.run.score = S.score; S.run.daily = S.daily ? 1 : 0; S.order = null; S.banner = null; goalsFinish(); }
   S.stop = 0.09; buzz(70);
   Audio_.crash(); Audio_.stopMusic();
-  if (BOARD_ON) submitScore(S.score, S.runTime * 1000);
+  if (BOARD_ON) submitScore(S.score, S.runTime * 1000, S.daily);
 }
 function updateDeath(dt) { R.deadVy += 60 * dt; R.deadY += R.deadVy * dt * 0.5; S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt * 2.5); }
-function dust(n) { for (let i = 0; i < n; i++) S.particles.push({ x: R.x + 2, y: GROUND - 1, vx: rr(-90, -30), vy: rr(-30, -5), life: rr(0.15, 0.35), c: "rgba(0,240,255,.6)" }); }
+function dust(n) { for (let i = 0; i < n; i++) S.particles.push({ x: R.x + 2, y: GROUND - 1, vx: rr(-90, -30), vy: rr(-30, -5), life: rr(0.15, 0.35), c: skinIdx ? SKINS[skinIdx].col : "rgba(0,240,255,.6)" }); }
 function updateParticles(dt) { for (const p of S.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt; } S.particles = S.particles.filter(p => p.life > 0);
   for (const p of S.pops) { p.y -= 22 * dt; p.life -= dt; } S.pops = S.pops.filter(p => p.life > 0); }
 
@@ -824,6 +953,7 @@ function render() {
   for (const o of S.orbs) drawOrb(g, o, t);
   for (const it of S.items) drawItem(g, it, t);
   drawRival(g, t);
+  drawOrder(g, t);
   // rider + wet-road reflection
   const frame = Math.floor(t * (8 + S.speed / 40)) % 2;
   const ghostFlicker = S.ghostT > 0 ? (S.ghostT < 0.8 && Math.floor(t * 20) % 2 ? 0.3 : 0.55) : S.invuln > 0 ? (Math.floor(t * 20) % 2 ? 0.35 : 1) : 1;
@@ -866,20 +996,21 @@ function render() {
     FX.g.imageSmoothingEnabled = true; FX.g.clearRect(0, 0, bw, bh); FX.g.drawImage(buf, 0, 0, VW, VH, 0, 0, bw, bh);
     ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.2; ctx.imageSmoothingEnabled = true;
     ctx.drawImage(FX.c, 0, 0, bw, bh, 0, 0, VW * SCALE, VH * SCALE); ctx.restore(); }
-  const showShare = S.mode === "over" && S.t - S.overAt > 0.45 && !CAPTURE && !nameOpen;
-  if (shareBtn.hidden === showShare) shareBtn.hidden = !showShare;
+  const showRow = (S.mode === "start" || (S.mode === "over" && S.t - S.overAt > 0.45)) && !CAPTURE && !nameOpen && !goalsOpen;
+  if (rowEl.hidden === showRow) rowEl.hidden = !showRow;
+  const showShare = S.mode === "over"; if (shareBtn.hidden === showShare) shareBtn.hidden = !showShare;
   drawUI();
 }
 const FX = { on: !CAPTURE && !Q.has("nofx"), c: document.createElement("canvas"), avg: 16 };
 FX.g = FX.c.getContext("2d");
 function drawRiderOrImg(g, x, y, t, duck, frame, alpha) {
   if (IMG.rider) {
-    const im = IMG.rider, sheet = im.width >= im.height * 3.5;   // 3-frame sheet, or one plain sprite
+    const im = skinIdx && !CAPTURE ? tintedRider(IMG.rider, SKINS[skinIdx].col) : IMG.rider, sheet = im.width >= im.height * 3.5;   // 3-frame sheet, or one plain sprite
     g.save(); g.globalAlpha = alpha;
     if (sheet) { const fw = im.width / 3, f = duck ? 2 : frame; g.drawImage(im, f * fw, 0, fw, im.height, x - 3, y - 36, 50, 36); }
     else { const h = duck ? 26 : 36; g.drawImage(im, x - 3, y - h + (Math.sin(t * 18) > 0 ? 0 : 1), 50, h); }
     g.restore(); }
-  else drawRider(g, x, y, t, duck, frame, alpha);
+  else { const keep = C.cyan; if (skinIdx && !CAPTURE) C.cyan = SKINS[skinIdx].col; drawRider(g, x, y, t, duck, frame, alpha); C.cyan = keep; }
 }
 
 /* ---------- UI text (crisp, full resolution) ---------- */
@@ -887,12 +1018,12 @@ function text(s, x, y, size, col, align = "center", glow = null, weight = 800) {
   ctx.font = `${weight} ${size}px "Courier New", ui-monospace, monospace`; ctx.textAlign = align; ctx.textBaseline = "middle";
   if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = size * 0.6; } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.shadowBlur = 0;
 }
-function drawBoard(x, y, w, v, full) {         // TOP 10 list in two columns (5 + 5)
-  text("TOP 10 RIDERS", x + w / 2, y, v * 2.4, C.cyan, "center", C.cyan);
+function drawBoard(x, y, w, v, full, B = Board) {         // TOP 10 list in two columns (5 + 5)
+  text(B === DBoard ? "TODAY'S TOP 10" : "TOP 10 RIDERS", x + w / 2, y, v * 2.4, C.cyan, "center", C.cyan);
   if (!BOARD_ON) return;
-  if (!Board.top.length) { text(Board.status === "offline" ? "leaderboard offline" : Board.status === "ok" ? "be the first on the board" : "loading…", x + w / 2, y + v * 6, v * 2, "#9aa6ff", "center", null, 600); return; }
+  if (!B.top.length) { text(B.status === "offline" ? "leaderboard offline" : B.status === "ok" ? "be the first on the board" : "loading…", x + w / 2, y + v * 6, v * 2, "#9aa6ff", "center", null, 600); return; }
   const colW = w / 2, rowH = v * 3.4, me = (Player.name || "").toLocaleLowerCase();
-  Board.top.slice(0, 10).forEach((p, i) => {
+  B.top.slice(0, 10).forEach((p, i) => {
     const cx = x + (i < 5 ? 0 : colW), cy = y + v * 4.6 + (i % 5) * rowH, mine = p.name.toLocaleLowerCase() === me;
     if (mine) { ctx.fillStyle = "rgba(0,240,255,.14)"; ctx.fillRect(cx + v * 0.4, cy - rowH * 0.45, colW - v * 0.8, rowH * 0.9); }
     const col = mine ? C.cyan : i === 0 ? "#ffd36b" : C.ghost;
@@ -900,8 +1031,12 @@ function drawBoard(x, y, w, v, full) {         // TOP 10 list in two columns (5 
     text(p.name, cx + v * 6, cy, v * 2, col, "left", null, 700);
     text(String(p.score), cx + colW - v * 1.4, cy, v * 2, col, "right", null, 800);
   });
-  if (Board.status === "sending") text("saving…", x + w / 2, y + v * 4.6 + 5 * rowH, v * 1.7, "#9aa6ff", "center", null, 600);
-  else if (Board.status === "offline") text("leaderboard offline", x + w / 2, y + v * 4.6 + 5 * rowH, v * 1.7, C.red, "center", null, 600);
+  if (B.status === "sending") text("saving…", x + w / 2, y + v * 4.6 + 5 * rowH, v * 1.7, "#9aa6ff", "center", null, 600);
+  else if (B.status === "offline") text("leaderboard offline", x + w / 2, y + v * 4.6 + 5 * rowH, v * 1.7, C.red, "center", null, 600);
+}
+function placeRow(cy, v) {                     // the HTML button row follows the canvas layout
+  const k = CAPTURE ? 1 : DPR, top = Math.round(cy / k) + "px"; if (rowEl.style.top === top) return; rowEl.style.top = top;
+  const fs = Math.max(12, v * 1.9 / k) + "px", h = Math.max(34, v * 4 / k) + "px"; for (const el of rowEl.children) { el.style.fontSize = fs; el.style.height = h; }
 }
 function drawUI() {
   const W = canvas.width, H = canvas.height, u = Math.min(W, H) / 60, top = Math.max(H * 0.04, 20 * (CAPTURE ? 1 : DPR));
@@ -922,6 +1057,8 @@ function drawUI() {
     if (darkness() > 0.3) { const low = S.battery < 0.2, col = low ? C.red : "#ffe9a0";
       text("LIGHT", px0, py, u * 1.9, col, "left", col, 800); ctx.font = `800 ${u * 1.9}px "Courier New", ui-monospace, monospace`; const tw = ctx.measureText("LIGHT").width + u * 3;
       ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(px0, py + u * 1.4, tw, u * 0.5); ctx.fillStyle = col; ctx.fillRect(px0, py + u * 1.4, tw * S.battery, u * 0.5); px0 += tw + u * 3; }
+    if (S.order && S.order.phase !== "pickup") { text(S.order.phase === "drop" ? "ORDER ▸ JUMP IN" : "ORDER", px0, py, u * 1.9, CLIENT.amber, "left", CLIENT.amber, 800);
+      ctx.font = `800 ${u * 1.9}px "Courier New", ui-monospace, monospace`; px0 += ctx.measureText(S.order.phase === "drop" ? "ORDER ▸ JUMP IN" : "ORDER").width + u * 3; }
     for (const k of ["shield", "magnet", "wings"]) {
       const on = k === "shield" ? S.pw.shield : S.pw[k] > 0; if (!on) continue;
       const it = ITEMS[k]; text(it.label, px0, py, u * 1.9, it.col, "left", it.col, 800);
@@ -942,23 +1079,29 @@ function drawUI() {
     text("S shield · M magnet · 2 double jump", W / 2, H * 0.24 + u * 27.6, u * 1.8, "#ffd36b", "center", null, 600);
     text("race your ghost · moons refill your light", W / 2, H * 0.24 + u * 30.2, u * 1.8, "#c07bff", "center", null, 600);
     if (S.best) text("BEST " + S.best, W / 2, H * 0.24 + u * 33.6, u * 2.2, C.cyan);
+    placeRow(H * 0.24 + u * 38, Math.min(W / 66, H / 60));
     // top 3 riders, top-left corner
     if (BOARD_ON && Board.top.length) { const v = Math.min(W / 66, H / 60) * 0.9, x0 = Math.max(16, W * 0.03), y0 = top + v * 1.5;
       text("TOP RIDERS", x0, y0, v * 2.1, C.cyan, "left", C.cyan);
       Board.top.slice(0, 3).forEach((p, i) => text(`${i + 1}. ${p.name}  ${p.score}`, x0, y0 + v * 3 * (i + 1), v * 1.9, i ? "#c8d2ff" : C.ghost, "left", null, 700)); }
   }
   if (S.mode === "playing" && Player.name && !CAPTURE) text(Player.name, Math.max(16, W * 0.03), top + u * 2.2, u * 2.2, "#c8d2ff", "left", null, 700);
+  if (S.mode === "playing" && S.daily) text("DAILY RIDE " + S.day.slice(5).replace("-", "/"), Math.max(16, W * 0.03), top + u * 5.4, u * 2, C.cyan, "left", C.cyan, 800);
+  if (S.mode === "playing" && S.banner) { ctx.globalAlpha = Math.min(1, S.banner.t * 1.5);
+    text("GOAL DONE ★", W / 2, H * 0.34, u * 3, "#ffd36b", "center", "#ffd36b");
+    text(S.banner.txt, W / 2, H * 0.34 + u * 3.6, u * 2, C.ghost, "center", null, 700);
+    text(S.banner.sub, W / 2, H * 0.34 + u * 6.3, u * 1.9, "#c07bff", "center", null, 700); ctx.globalAlpha = 1; }
   if (S.mode === "over" && S.t - S.overAt > 0.45) {
     // game-over card: score, best, then the global TOP 10 in two columns
     const v = Math.min(W / 66, H / 60);
     ctx.fillStyle = "rgba(10,14,39,.86)"; const bw = Math.min(W * 0.94, v * 64), bh = v * 52, bx = (W - bw) / 2, by = Math.max(v * 2, (H - bh) / 2 - v * 2);
     ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = C.cyan; ctx.lineWidth = Math.max(2, v * 0.3); ctx.strokeRect(bx, by, bw, bh);
-    text("GAME OVER", W / 2, by + v * 5, v * 5, C.red, "center", C.red);
+    text(S.daily ? "DAILY RIDE OVER" : "GAME OVER", W / 2, by + v * 5, v * (S.daily ? 4.2 : 5), C.red, "center", C.red);
     text("SCORE " + S.score + "   " + (S.newBest ? "NEW BEST!" : "BEST " + S.best), W / 2, by + v * 11, v * 2.8, S.newBest ? C.cyan : C.ghost, "center", S.newBest ? C.cyan : null);
-    drawBoard(bx + v * 3, by + v * 16, bw - v * 6, v, true);
+    if (S.goalsThisRun.length) text("★ GOAL: " + S.goalsThisRun[0] + (S.goalsThisRun.length > 1 ? "  +" + (S.goalsThisRun.length - 1) : ""), W / 2, by + v * 13.4, v * 1.8, "#c07bff", "center", null, 700);
+    drawBoard(bx + v * 3, by + v * 16, bw - v * 6, v, true, S.daily ? DBoard : Board);
     ctx.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4); text(TOUCH ? "Tap to ride again" : "Space / tap to ride again", W / 2, by + bh - v * 9.5, v * 2.6, C.ghost); ctx.globalAlpha = 1;
-    const k = CAPTURE ? 1 : DPR, sTop = Math.round((by + bh - v * 4) / k) + "px";
-    if (shareBtn.style.top !== sTop) { shareBtn.style.top = sTop; shareBtn.style.fontSize = Math.max(13, v * 2.1 / k) + "px"; shareBtn.style.height = Math.max(36, v * 4.2 / k) + "px"; shareBtn.style.borderRadius = "999px"; }
+    placeRow(by + bh - v * 4, v);
   }
   if (paused && S.mode === "playing") text("PAUSED", W / 2, H / 2, u * 6, C.ghost, "center", C.cyan);
 }
@@ -969,16 +1112,23 @@ function drawUI() {
 const TOUCH = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 function primary() {                       // the main action: start / jump / restart
   Audio_.init();
-  if (nameOpen) return;
-  if (S.mode !== "playing" && !Player.sessionOK() && BOARD_ON) { if (S.mode === "start" || S.t - S.overAt > 0.5) askName(() => startRun()); return; }
+  if (nameOpen || goalsOpen) return;
+  if (S.mode !== "playing" && !Player.sessionOK() && BOARD_ON) { if (S.mode === "start" || S.t - S.overAt > 0.5) { const d = S.mode === "over" && S.daily; askName(() => startRun(d)); } return; }
   if (S.mode === "start") { startRun(); jumpPressed(); return; }
-  if (S.mode === "over") { if (S.t - S.overAt > 0.5) { startRun(); } return; }
+  if (S.mode === "over") { if (S.t - S.overAt > 0.5) { startRun(S.daily); } return; }
   if (paused) { paused = false; last = performance.now(); return; }
   jumpPressed();
 }
-function startRun() { resetRun(); S.mode = "playing"; Audio_.startMusic(); }
+function startRun(daily) { resetRun(daily); S.mode = "playing"; Audio_.startMusic(); }
+function startDaily() {
+  Audio_.init(); if (nameOpen || goalsOpen || S.mode === "playing" || (S.mode === "over" && S.t - S.overAt < 0.5)) return;
+  if (!Player.sessionOK() && BOARD_ON) { askName(() => startRun(true)); return; }
+  startRun(true);
+}
 window.addEventListener("keydown", e => {
-  if (nameOpen) return;
+  if (nameOpen || goalsOpen) return;
+  if (e.code === "KeyD" && S.mode !== "playing") { startDaily(); return; }
+  if (e.code === "KeyG" && S.mode !== "playing") { openGoals(); return; }
   if (e.code === "KeyM") { toggleMute(); return; }
   if (e.code === "KeyC" && S.mode === "over" && !shareBtn.hidden) { shareCard(); return; }
   if (["Space", "ArrowUp", "KeyW"].includes(e.code)) { e.preventDefault(); if (!e.repeat) primary(); }
@@ -1004,7 +1154,42 @@ canvas.addEventListener("touchend", e => { e.preventDefault(); if (!touch) retur
   R.duck = false; touch = null; }, { passive: false });
 canvas.addEventListener("mousedown", () => primary());   // touch input calls preventDefault, so no double fire
 canvas.addEventListener("mouseup", () => jumpReleased());
-const shareBtn = document.getElementById("share");
+const shareBtn = document.getElementById("share"), rowEl = document.getElementById("row");
+document.getElementById("daily").addEventListener("click", e => { e.stopPropagation(); e.currentTarget.blur(); startDaily(); });
+document.getElementById("goalsBtn").addEventListener("click", e => { e.stopPropagation(); e.currentTarget.blur(); openGoals(); });
+for (const el of rowEl.children) ["touchstart", "mousedown"].forEach(ev => el.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+/* goals dialog */
+let goalsOpen = false; const goalsEl = document.getElementById("goals");
+function openGoals() { if (S.mode === "playing") return; renderGoals(); goalsOpen = true; goalsEl.classList.add("open"); document.getElementById("gl-close").focus(); }
+function closeGoals() { goalsOpen = false; goalsEl.classList.remove("open"); last = performance.now(); }
+function renderGoals() {
+  document.getElementById("gl-stars").textContent = "★ " + Goals.done.length + " / " + GOALS.length + " goals done";
+  const ul = document.getElementById("gl-list"); ul.textContent = "";
+  const zero = { orbs: 0, ramps: 0, cats: 0, close: 0, items: 0, deliveries: 0, ghosts: 0, maxMult: 1, score: 0, daily: 0 };
+  const next = GOALS.filter(gl => !Goals.done.includes(gl.id)).slice(0, 3);
+  for (const gl of next) { const li = document.createElement("li"), cur = gl.cum ? Math.min(gl.goal, gl.v(zero, Goals.tot)) : 0;
+    li.append(gl.txt + " "); const sm = document.createElement("small"); sm.textContent = gl.cum ? cur + "/" + gl.goal : "in one ride"; li.append(sm);
+    if (gl.cum) { const bar = document.createElement("div"), fill = document.createElement("i"); bar.className = "bar"; fill.style.width = (100 * cur / gl.goal) + "%"; bar.append(fill); li.append(bar); }
+    ul.append(li); }
+  if (!next.length) { const li = document.createElement("li"); li.textContent = "Every goal done. Legend of the night."; ul.append(li); }
+  const sk = document.getElementById("skins"); sk.textContent = "";
+  SKINS.forEach((k, i) => { const b = document.createElement("button"), sw = document.createElement("span"), open = skinUnlocked(i);
+    b.type = "button"; sw.className = "sw"; sw.style.background = k.col; sw.style.boxShadow = "0 0 10px " + k.col;
+    b.append(sw, open ? k.name : "🔒 ★" + k.need); b.disabled = !open; b.setAttribute("aria-pressed", String(i === skinIdx));
+    b.setAttribute("aria-label", k.name + (open ? "" : ", unlocks at " + k.need + " goals"));
+    b.addEventListener("click", () => { skinIdx = i; store.set("mgr_skin", i); renderGoals(); }); sk.append(b); });
+}
+document.getElementById("gl-close").addEventListener("click", e => { e.stopPropagation(); closeGoals(); });
+goalsEl.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") closeGoals(); });
+["touchstart", "mousedown"].forEach(ev => goalsEl.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+goalsEl.addEventListener("click", e => { if (e.target === goalsEl) closeGoals(); });
+/* installable app: offline cache (sw.js) + install button where the browser offers it */
+let installEvt = null; const installBtn = document.getElementById("install");
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+window.addEventListener("appinstalled", () => { installEvt = null; installBtn.hidden = true; });
+installBtn.addEventListener("click", async e => { e.stopPropagation(); installBtn.blur(); if (!installEvt) return;
+  installEvt.prompt(); try { await installEvt.userChoice; } catch (er) {} installEvt = null; installBtn.hidden = true; });
+if ("serviceWorker" in navigator && !CAPTURE && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 shareBtn.addEventListener("click", e => { e.stopPropagation(); shareBtn.blur(); shareCard(); });
 ["touchstart", "mousedown"].forEach(ev => shareBtn.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
 /* score card: a 1080×1920 picture of this run, shared (phones) or downloaded (computers) */
@@ -1018,11 +1203,12 @@ async function shareCard() {
   const T = (s, x, y, size, col, glow, w = 800) => { g.font = `${w} ${size}px "Courier New", ui-monospace, monospace`; g.textAlign = "center"; g.textBaseline = "middle";
     g.shadowColor = glow || "transparent"; g.shadowBlur = glow ? size * 0.5 : 0; g.fillStyle = col; g.fillText(s, x, y); g.shadowBlur = 0; };
   T("MIDNIGHT GHOST RIDE", 540, 110, 64, C.ghost, C.cyan);
+  if (S.daily) T("DAILY RIDE · " + S.day, 540, 178, 36, C.cyan, null, 700);
   if (Player.name) T(Player.name.toUpperCase(), 540, 1180, 56, "#c8d2ff", null, 700);
   T(String(S.score), 540, 1330, 210, C.cyan, C.cyan, 900);
   T(S.newBest ? "NEW PERSONAL BEST!" : "BEST " + S.best, 540, 1470, 52, S.newBest ? "#ffd36b" : C.ghost, S.newBest ? "#ffd36b" : null);
   T("ZONE " + (S.zone % ZONES.length + 1) + " · " + ZONES[S.zone % ZONES.length].name, 540, 1570, 40, "#c07bff", null, 700);
-  T(S.orbsGot + " MOONS · x" + S.maxMult + " COMBO" + (Board.rank ? " · #" + Board.rank + " TOP 10" : ""), 540, 1635, 40, "#bff8ff", null, 700);
+  T(S.orbsGot + " MOONS · x" + S.maxMult + " COMBO" + ((S.daily ? DBoard : Board).rank ? " · #" + (S.daily ? DBoard : Board).rank + (S.daily ? " TODAY" : " TOP 10") : ""), 540, 1635, 40, "#bff8ff", null, 700);
   T("CAN YOU BEAT IT?", 540, 1745, 58, C.ghost, C.purple);
   T("midnight-ghost.vercel.app/ride", 540, 1830, 38, "#9aa6ff", null, 700);
   g.strokeStyle = C.cyan; g.lineWidth = 6; g.shadowColor = C.cyan; g.shadowBlur = 20; g.strokeRect(24, 24, 1032, 1872);
@@ -1159,7 +1345,7 @@ window.addEventListener("resize", () => {            // rotate / resize: keep th
   if (S.mode === "start") resetRun();
 });
 syncMute(); syncWho();
-if (BOARD_ON) boardFetch();
+if (BOARD_ON) { boardFetch(); boardFetch(null, true); }
 if (CAPTURE) { muteBtn.style.display = "none"; runCapture(); }
 else { resize(); resetRun(); loadImages(); requestAnimationFrame(frame); }
 </script>
