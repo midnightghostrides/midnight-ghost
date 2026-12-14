@@ -132,7 +132,7 @@ T["en"] = dict(
  q_budget="Budget", budgets=["€1.5k–4k","€4k–8k","€8k+","Not sure"],
  q_msg="Tell us about the project", ph_msg="What does your business do, and what should the new site or app achieve?",
  send="Send the brief", sending="Sending…",
- st_note="Sent securely by Web3Forms. Your email is only used to reply. Replies usually within two working days.",
+ st_note="Sent securely, straight to the studio inbox. Your email is only used to reply. Replies usually within two working days.", st_mail="Prefer email? Write to",
  paper_h="Brief", paper_dt=["Client","Email","Needs","Budget","Project"], stamp_wait="Draft", stamp_ok="Ready to send", stamp_sent="Received",
  err_name="Please add your name.", err_email="Please check your email address.", err_msg="A sentence or two about the project, please.",
  err_send="Something went wrong while sending. Please try again in a minute.",
@@ -270,7 +270,7 @@ T["fr"] = dict(
  q_budget="Budget", budgets=["1,5 k–4 k €","4 k–8 k €","8 k € et plus","Je ne sais pas"],
  q_msg="Parlez-nous du projet", ph_msg="Que fait votre entreprise, et que doit apporter le nouveau site ou la nouvelle appli ?",
  send="Envoyer le brief", sending="Envoi…",
- st_note="Envoi sécurisé par Web3Forms. Votre e-mail sert uniquement à vous répondre. Réponse en général sous deux jours ouvrés.",
+ st_note="Envoi sécurisé, directement dans la boîte du studio. Votre e-mail sert uniquement à vous répondre. Réponse en général sous deux jours ouvrés.", st_mail="Plutôt par e-mail ? Écrivez à",
  paper_h="Brief", paper_dt=["Client","E-mail","Besoin","Budget","Projet"], stamp_wait="Brouillon", stamp_ok="Prêt à envoyer", stamp_sent="Reçu",
  err_name="Indiquez votre nom.", err_email="Vérifiez votre adresse e-mail.", err_msg="Une phrase ou deux sur le projet, s’il vous plaît.",
  err_send="Un problème est survenu pendant l’envoi. Réessayez dans une minute.",
@@ -498,7 +498,7 @@ def page(t):
      <div class="q"><fieldset><legend>{E(t["q_budget"])}</legend><div class="opts">{"".join(f'<label class="chip"><input type="radio" name="budget" value="{E(n)}"><span>{E(n)}</span></label>' for n in t["budgets"])}</div></fieldset></div>
      <div class="q"><label for="f-msg">{E(t["q_msg"])}</label><textarea id="f-msg" name="message" rows="4" required maxlength="3000" placeholder="{E(t["ph_msg"])}"></textarea><span class="err" id="e-msg"></span></div>
      <div class="send"><button class="btn p" type="submit">{E(t["send"])} <i>→</i></button><span class="err" id="e-send" role="alert"></span></div>
-     <p class="note">{E(t["st_note"])}</p>
+     <p class="note">{E(t["st_note"])} {E(t["st_mail"])} <a href="mailto:hello@midnightghost.shop">hello@midnightghost.shop</a></p>
     </form>
     <div class="sent" id="sent" hidden tabindex="-1"><h3>{E(t["sent_h"])}</h3><p id="sentp"></p><button class="btn g" type="button" id="again">{E(t["sent_again"])}</button></div>
    </div>
