@@ -46,6 +46,7 @@ LOOK = ["look-hoodie-black-m","look-hoodie-white-w","look-ride-hoodie-w","look-h
 
 T = {}
 T["en"] = dict(
+ join_label="Join the game: Midnight Ghost Ride",
  drop_kick="Drop 01 · <b>Merch</b>", drop_h='Merch that <em class="s">rides</em> after dark',
  drop_lede="One character, a whole line: things people wear on the street, things they use every day, and two that light up when the lights go out. Every piece has mock-ups from each side and print files ready for production.",
  drop_f=[("all","All"),("apparel","Apparel"),("everyday","Everyday"),("glow","Glows at night")], drop_lights="Lights off",
@@ -190,6 +191,7 @@ T["en"] = dict(
 )
 
 T["fr"] = dict(
+ join_label="Rejoindre le jeu : Midnight Ghost Ride",
  drop_kick="Drop 01 · <b>Merch</b>", drop_h='Du merch qui <em class="s">roule</em> la nuit',
  drop_lede="Un personnage, toute une ligne : des pièces à porter dans la rue, des objets du quotidien, et deux qui s’allument quand on éteint la lumière. Chaque pièce a ses mock-ups sous tous les angles et ses fichiers prêts pour l’impression.",
  drop_f=[("all","Tout"),("apparel","Vêtements"),("everyday","Quotidien"),("glow","Brille la nuit")], drop_lights="Lumières éteintes",
@@ -437,6 +439,7 @@ def page(t):
         a(f'<li><a href="{href}"><span>EXIT {n}</span><b>{E(label)}</b></a></li>')
     a(f'''</ul></nav>
   <div class="gtools"><span class="clock" aria-hidden="true">{t["shift"]} <b id="clk">--:--</b></span>
+  <a class="join" href="/ride/" aria-label="{E(t["join_label"])}"><span class="garland" aria-hidden="true"><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 1 Q25 10 50 8 Q75 10 100 1"/></svg><i style="--x:8%;--y:1px;--c:#ff4d6d;--d:0s"></i><i style="--x:27%;--y:5px;--c:#ffd36b;--d:0.35s"></i><i style="--x:50%;--y:7px;--c:#4dff9a;--d:0.7s"></i><i style="--x:73%;--y:5px;--c:#5ee7ff;--d:1.05s"></i><i style="--x:92%;--y:1px;--c:#ff9db4;--d:1.4s"></i></span><span class="jt">Join</span><b aria-hidden="true">▶</b></a>
   <a class="lang" href="{t["other"]}" hreflang="{"fr" if L == "en" else "en"}" lang="{"fr" if L == "en" else "en"}" aria-label="{E(t["other_name"])}">{t["other_label"]}</a>
   <a class="btn p" href="#start">{E(t["cta"])} <i>→</i></a></div>
 </header>

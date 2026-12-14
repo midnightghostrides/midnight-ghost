@@ -445,3 +445,16 @@ html.dawn{--acc:#ff9db4}
 .lbx{top:18px;right:18px}.lbp{left:16px;top:50%;transform:translateY(-50%)}.lbn{right:16px;top:50%;transform:translateY(-50%)}
 @media (max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}.look{grid-auto-columns:68%}.pc figcaption{padding:10px 11px 12px}.pc figcaption b{font-size:14px}.dropctl{flex-direction:column;align-items:flex-start}.lbp,.lbn{top:auto;bottom:22px;transform:none}.lbp{left:calc(50% - 64px)}.lbn{right:calc(50% - 64px)}}
+
+/* header: Join the game, dressed in New Year string lights */
+.join{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 13px 8px 14px;border-radius:999px;text-decoration:none;font:700 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#0b0916;background:linear-gradient(180deg,#ffb3c6,#ff8fae);box-shadow:0 0 0 1px rgba(255,157,180,.35),0 6px 22px -6px rgba(255,120,160,.75);transition:transform .3s var(--ease),box-shadow .3s}
+.join b{font-size:8px;transform:translateY(-.5px)}
+.join:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,157,180,.6),0 10px 30px -6px rgba(255,120,160,.95)}
+.garland{position:absolute;left:-6px;right:-6px;top:-8px;height:14px;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:12px;overflow:visible}
+.garland path{fill:none;stroke:#2f6b3a;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.garland i{position:absolute;left:var(--x);top:var(--y);width:5px;height:7px;margin-left:-2.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 1px var(--c),0 0 14px 2px var(--c);animation:twinkle 1.75s ease-in-out var(--d) infinite}
+.garland i::before{content:"";position:absolute;left:1px;top:-2px;width:3px;height:2px;border-radius:1px;background:#3d4a35}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}45%{opacity:.35;filter:brightness(.6);box-shadow:0 0 2px 0 var(--c)}}
+.rm .garland i{animation:none}
+@media (max-width:420px){.join{padding:8px 11px 7px 12px;letter-spacing:.1em}.join b{display:none}}
