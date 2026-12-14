@@ -1,189 +1,210 @@
-# Midnight Ghost · Portfolio AI Workflow Designer et systèmes de marque
+# Midnight Ghost Studio
 
-Source : https://midnight-ghost.vercel.app/fr/
-English version: https://midnight-ghost.vercel.app/ (full text: https://midnight-ghost.vercel.app/llms-full.txt)
-Mis à jour : 2026-12-09
+> Un studio indépendant qui conçoit et développe des sites rapides, des applications web et des assistants IA pour restaurants, boutiques et marques en croissance. Prix de départ clairs, multilingue, en ligne en quelques semaines.
 
-Midnight Ghost (en français : Fantôme de Minuit) travaille sur la conception de workflows IA et les systèmes de marque. Un parcours de la génération Y, commencé avec le C et le C++, qui passe aujourd’hui par les agents IA. Rôles : AI Workflow Designer · Systèmes de marque · Creator Ops.
+Site: https://midnight-ghost.vercel.app/fr/
 
-## Parcours de compétences (auto-évalué)
+## Projets
 
-Un parcours inspiré des échelles de certification informatique par niveaux. Il n’est délivré ni par CompTIA ni par aucun organisme d’examen ; chaque niveau s’appuie sur les preuves de projet listées.
+### Pain et Pinot (Site de restaurant · Nice, France)
 
-### Niveau 1 · Fondamentaux — Creator Ops+ (démontré)
-Domaines : configuration de chaîne et métadonnées ; publication bilingue, anglais et français ; recherche et visibilité ; paramètres d’importation par défaut.
-Preuves :
-- Deux chaînes YouTube configurées de bout en bout
-- 16 mots-clés de chaîne en anglais et 15 en français
-- Tags, catégorie, langues et modération par défaut sur les deux chaînes
-- Liens croisés entre les chaînes, filigrane sur chaque vidéo
+Un restaurant et bar à vin géorgien voulait que touristes et habitants le trouvent, lisent la carte dans leur langue et réservent une table.
 
-### Niveau 2 · Design — Brand Systems+ (démontré)
-Domaines : identité et emblème ; système de couleurs et de typographie ; systèmes de modèles ; localisation.
-Preuves :
-- Emblème du fantôme à vélo et charte de marque
-- Bannières 2560×1440 et écrans de fin 1920×1080, en anglais et en français
-- Incrustations de direction par langue et cartes de lieu vierges
-- Cinq modèles Canva : miniatures, couvertures verticales, avatar
+- 7 langues
+- Réservation en ligne
+- Carte avec allergènes
+- Fonctionne hors ligne
 
-### Niveau 3 · Spécialiste — AI Workflow+ (démontré)
-Domaines : diriger un agent IA ; graphismes générés par le code ; outils de design pilotés par API ; relecture humaine dans la boucle.
-Preuves :
-- Chaîne Python → SVG → PNG rendue dans Chrome sans interface
-- Designs Canva créés et modifiés via son connecteur
-- Réglages de YouTube Studio appliqués par automatisation du navigateur, vérifiés après enregistrement
-- Corrections repérées en relecture : une faute dans un identifiant, du texte qui se chevauche
+Le brief: Un nouveau restaurant, pas de site, des clients de toute l’Europe et toutes les réservations par téléphone.
+Ce que nous avons fait: Un site en sept langues avec toute la carte et les 14 allergènes européens, un formulaire de réservation et une appli que les clients gardent sur leur téléphone.
+Le résultat: Les clients lisent la carte et réservent dans leur langue, et les assistants IA peuvent le trouver et le recommander.
 
-### Niveau 4 · Expert — AI Orchestration (en cours)
-Domaines : évaluer la production d’IA à grande échelle ; déploiement multiplateforme ; boucle de retour par les statistiques ; automatisation des visuels par vidéo.
-Preuves prévues : chaînes TikTok dans les deux langues ; miniatures et incrustations automatisées pour chaque balade.
+### Midnight Ghost (Identité de marque · YouTube)
 
-## La génération qui a appris sur C++ et travaille aujourd’hui avec l’IA
+Une identité complète pour une chaîne bilingue de balades nocturnes : logo, couleurs, typographie, bannières, modèles et deux chaînes configurées de A à Z.
 
-Les milléniaux, nés entre 1981 et 1996, sont la dernière génération à avoir appris l’informatique en partant de la machine. Un premier cours, c’était un compilateur C ou C++, des pointeurs qui faisaient planter le programme et une mémoire qu’il fallait libérer soi-même. Puis sont arrivés C# et .NET, avec le ramasse-miettes et Visual Studio : le métier changeait pour la première fois.
+- Logo & charte
+- Anglais + français
+- 5 modèles graphiques
+- 2 chaînes en ligne
 
-Il n’a plus cessé de changer. Le web, les smartphones puis le cloud ont chacun réécrit le travail du développeur, et cette génération a refait ses compétences tous les quelques ans. Chaque vague a déplacé le travail d’un cran vers le haut, de la gestion de la mémoire à la conception de systèmes.
+Le brief: Une nouvelle chaîne de balades à vélo de nuit, en anglais et en français, sans nom, sans style et sans public.
+Ce que nous avons fait: Un logo fantôme à vélo, une palette de nuit, des bannières, des écrans de fin et des modèles de miniatures dans les deux langues.
+Le résultat: Deux chaînes qui forment une seule marque, prêtes pour chaque vidéo.
 
-L’IA est le cran suivant. Les modèles écrivent désormais une grande partie du code : la compétence qui compte n’est plus de taper la syntaxe. C’est savoir comment un système doit se comporter, vérifier qu’il le fait, et diriger les outils pour y arriver. Les réflexes forgés par des compilateurs exigeants sont justement ceux dont le travail avec l’IA a besoin.
+### Midnight Ghost Ride (Jeu sur navigateur · Interactif)
 
-Frise :
-- 1985 — C++ : première version commerciale
-- 1995 — Java et JavaScript : le web se programme
-- 2000 — C# et .NET : arrivée du code managé
-- 2005 — YouTube : la vidéo pour tous
-- 2006 — AWS : l’ère du cloud
-- 2007 — iPhone : les applis mobiles
-- 2012 — AlexNet : percée de l’apprentissage profond
-- 2017 — Transformer : « Attention Is All You Need »
-- 2020 — GPT-3 : les modèles de langage changent d’échelle
-- 2022 — ChatGPT : l’IA devient grand public
-- 2024 — MCP et agents : les modèles utilisent de vrais outils
-- 2026 — Ce portfolio : des agents livrent une marque
-(Les milléniaux avaient environ 15 ans entre 1996 et 2011 : les années de leurs premiers cours de programmation.)
+Un jeu de balade nocturne sans fin qui tourne dans tout navigateur et s’installe comme une appli. Les marques peuvent y figurer : Pain et Pinot a son enseigne sur les toits et sa mission de livraison.
 
-Ce qui se transmet du C et du C++ :
-- Pointeurs, types et limites mémoire → fenêtres de contexte, tokens et coût
-- Débogage et traces d’appel → évaluer et tracer les réponses du modèle
-- Architecture de classes et de systèmes → concevoir agents, outils et flux de données
-- Tests unitaires et de non-régression → evals d’IA et jeux de tests red team
-- Lire attentivement les erreurs du compilateur → lire attentivement les modes d’échec des modèles
+- Sur tous les téléphones
+- Classements en direct
+- S’installe comme une appli
+- Placement de marque
 
-## Des métiers de l’IA qui vont bien au-delà du « prompteur »
+Le brief: Donner aux fans de quoi s’occuper entre deux vidéos, et offrir aux marques partenaires une place ludique.
+Ce que nous avons fait: Un jeu d’arcade rapide avec un défi du jour, des objectifs, des couleurs à débloquer et une carte de score à partager.
+Le résultat: Gratuit en un geste, sans téléchargement, avec un restaurant partenaire qui livre des khachapuris dans le jeu.
 
-Écrire des prompts n’est qu’une petite compétence au sein de ces métiers. Les intitulés restent en anglais, comme dans la plupart des offres d’emploi.
+### Ride 001 (Film de marque animé en 3D)
 
-| Intitulé | Le métier | Ce qu’apporte un départ en C#/C++ |
-|---|---|---|
-| **Construire** | | |
-| AI Engineer | Construit des produits sur des modèles : API, appels d’outils, recherche documentaire et déploiement. | Interfaces typées, gestion des erreurs, pensée système. |
-| Agent Engineer | Conçoit des agents qui planifient et agissent via des outils comme des serveurs MCP, des navigateurs et des API. | Boucles d’événements, machines à états, contrats d’interface. |
-| Retrieval (RAG) Engineer | Relie les modèles aux connaissances d’une organisation : découpage, embeddings, recherche et classement. | Structures de données et algorithmes de recherche. |
-| LLMOps / MLOps Engineer | Fait tourner les modèles en production et surveille coût, latence, qualité et versions. | Profilage, budgets de performance, discipline de livraison. |
-| Machine Learning Engineer | Entraîne et affine les modèles, et construit les chaînes de données qui les alimentent. | Code numérique ; PyTorch et CUDA reposent sur le C++. |
-| AI Infrastructure Engineer | Gère des clusters GPU et des serveurs d’inférence, et optimise les noyaux de calcul. | C++ et optimisation bas niveau, utilisés tels quels. |
-| **Qualité et sécurité** | | |
-| AI Evaluation Engineer | Écrit des suites de tests qui mesurent la performance des modèles et des agents. | Tests unitaires et suites de non-régression. |
-| AI Red Teamer | Attaque les systèmes d’IA pour trouver défaillances, jailbreaks et failles d’injection de prompt. | Culture de la sécurité, validation des entrées. |
-| AI Safety Researcher | Étudie et oriente le comportement des modèles, et la façon de les garder fiables. | Débogage rigoureux et raisonnement formel. |
-| **Produit et design** | | |
-| AI Solutions Architect | Conçoit la place de l’IA dans les systèmes existants d’une organisation. | Expérience de l’architecture et de l’intégration. |
-| Forward Deployed Engineer | Travaille au sein de l’équipe d’un client pour livrer des solutions d’IA sous contraintes réelles. | Livrer du logiciel face aux délais et au code existant. |
-| AI Product Manager | Décide quelles fonctions d’IA construire et comment les mesurer. | Sait ce qui est simple techniquement et ce qui est difficile. |
-| AI Interaction Designer | Conçoit la façon dont les gens travaillent avec l’IA : parcours, étapes de relecture et passages de relais. | Interfaces et gestion d’événements héritées de WinForms et WPF. |
-| **Création et gouvernance** | | |
-| AI Workflow Designer (profil du portfolio) | Enchaîne agents IA et outils en chaînes de production reproductibles. | Réflexes d’automatisation et de script. |
-| AI Creative Technologist (profil du portfolio) | Utilise le code et les outils génératifs pour produire des visuels de marque et des médias. | Générer des graphismes par le code. |
-| AI Governance Lead | Pilote la politique, les risques et la conformité de l’IA, comme l’AI Act européen. | Rigueur des processus et documentation. |
+Un logo plat devenu un court-métrage 3D : le fantôme traverse la vieille ville, passe un pont et monte jusqu’à la lune.
 
-## Étude de cas : une marque bilingue de balades nocturnes, du brief aux chaînes en ligne
+- Film de 18 secondes
+- Formats Shorts & Reels
+- Musique & sons de nuit
+- 28 images clés
 
-Un brief, deux langues, deux chaînes YouTube. Dirigé par Midnight Ghost et réalisé avec un agent IA travaillant par le code, Canva et YouTube Studio ; chaque étape de compte qui demandait un humain a été faite à la main.
+Le brief: La mascotte n’existait qu’en logo plat. La chaîne avait besoin d’une intro digne d’un film.
+Ce que nous avons fait: Chaque plan conçu, choisi image par image et animé, puis mis en musique avec des sons de nuit.
+Le résultat: Un personnage 3D réutilisable et un film décliné pour YouTube, Shorts et TikTok.
 
-Étapes :
-- A · Brief — des balades de nuit d’un lieu à un autre, en anglais et en français, sans paroles
-- 1 · Identité — emblème du cycliste, palette, Fraunces et Inter, charte de marque
-- 2 · Kit — bannières, écrans de fin, filigrane et incrustations générés par le code
-- 3 · Modèles — miniatures, couvertures verticales et avatar créés dans Canva, en anglais et en français
-- B · En ligne — les deux chaînes habillées, reliées, trouvables et prêtes pour les vidéos
+### Drop 01 (Merch & design produit)
 
-Chiffres : 2 chaînes (une par langue) · 5 modèles Canva · 31 mots-clés de chaîne · 4 couleurs de marque.
-Palette : Nuit #12102A · Fantôme #ECEBF7 · Lilas #9D8CFF · Lune #F2DFA4.
+Dix-huit produits prêts à imprimer autour d’une seule marque : sweats, t-shirts, casquettes, mugs, stickers, un porte-clés phosphorescent et plus encore.
 
-### Labo vidéo IA : d’un logo plat à une balade en 3D
+- 18 produits
+- Vues face, dos & côté
+- Prêt pour l’impression à la demande
 
-Ride 001 a été réalisé de bout en bout par l’agent IA, puis refait. La première version gardait le logo à plat : un vélo dessiné en tubes, sans rayons, pédales ni chaîne, et un fantôme qui flottait à côté. Le brief a été réécrit, chaque plan régénéré en quatre variantes, la meilleure choisie image par image, et seulement ensuite animée.
+Le brief: Transformer le personnage d’une chaîne en objets que les fans ont envie de porter et d’utiliser.
+Ce que nous avons fait: Une collection complète avec des visuels sous tous les angles et des fichiers prêts pour la production.
+Le résultat: Une gamme prête à vendre qui garde la marque entre les mains des fans entre deux vidéos.
 
-- 1 · Mascotte : logo vectoriel plat, la référence du personnage
-- 2 · Image clé v1 (Higgsfield) : le logo posé dans une scène, encore plat
-- 3 · Mouvement v1 (Kling) : ça bouge, mais le vélo n’a pas de vraies pièces
-- 4 · Premier passage 3D (Nano Banana 3) : un vrai vélo, mais le fantôme flotte
-- 5 · Image clé affinée : assis sur la selle, ombres de contact, lumière volumétrique
-- 6 · Mouvement v2 (Kling 4.0) : il pédale, les rayons tournent, les ombres bougent
+## Services
 
-Résultat : une bande 3D de 18 secondes, un Short vertical et des plans de coupe, avec musique et sons de nuit ElevenLabs. 28 images clés et 5 clips pour une bande.
+### Des sites qui amènent des clients
 
-### Jouer : Midnight Ghost Ride
+- design + textes: une allure et des mots qui vous ressemblent
+- mobile d’abord: rapide sur chaque téléphone
+- langues: autant que vos clients en parlent
+- visible: Google, Maps et assistants IA
+- conversion: boutons réserver, appeler, contacter
+- autonomie: vous modifiez textes et photos
+- Prix de départ: 1 500 € (Landing page. Site complet à partir de 4 000 €.)
+- Délai: 1 à 5 semaines
+- Idéal pour: Restaurants, boutiques, services locaux et nouvelles marques.
 
-Un jeu de balade nocturne sans fin, jouable dans le navigateur : https://midnight-ghost.vercel.app/ride/ (intégré sur https://midnight-ghost.vercel.app/fr/#play). Un seul fichier HTML, Canvas et JavaScript, pixel art néon et synthwave Web Audio dessinés en code.
+### Applications web & réservations
 
-### Réseaux sociaux
+- réservations: tables, chambres, rendez-vous, cours
+- tableaux de bord: commandes et réservations au même endroit
+- documents: devis et factures en PDF
+- espace client: comptes pour vos clients ou votre équipe
+- installable: comme une appli, même hors ligne
+- sécurisé: hébergement, sauvegardes et sécurité inclus
+- Prix de départ: 8 000 € (Prix de départ pour une application sur mesure.)
+- Délai: 4 à 10 semaines
+- Idéal pour: Entreprises qui remplacent tableurs et appels téléphoniques.
 
-- YouTube (anglais) : https://www.youtube.com/@midnightghostrides
-- YouTube (français) : https://www.youtube.com/@fantomedeminuitvelo
-- TikTok : https://www.tiktok.com/@midnightghostrides
-- Instagram : https://www.instagram.com/midnightghostrides/
+### Assistants IA & automatisation
 
-## Expérience : l’informatique de terrain avant la couche IA
+- assistant: répond à vos clients 24h/24 dans leur langue
+- vos infos: basé sur votre carte, vos prix et votre FAQ
+- relais: vous transmet les questions délicates
+- automatisations: e-mails, devis, publications, rapports
+- recherche IA: pour que ChatGPT & co vous recommandent
+- contrôlé: testé avant le lancement, mesuré après
+- Prix de départ: 8 000 € (Prix de départ pour un assistant ou une automatisation.)
+- Délai: 3 à 8 semaines
+- Idéal pour: Équipes qui répondent aux mêmes questions tous les jours.
 
-**Certifié CompTIA A+.** Le socle de tout le reste : matériel PC et mobile, systèmes d’exploitation, réseaux, bases de la virtualisation et du cloud, dépannage, sécurité et procédures opérationnelles.
+### Marque, design & film 3D
 
-Plus de quinze ans d’informatique pratique ont précédé Midnight Ghost. Les rôles sont décrits par le travail accompli ; les employeurs ne sont pas nommés.
+- identité: logo, couleurs, typographies, charte
+- kit réseaux: bannières, couvertures, modèles de posts
+- film 3D: intros animées et courts reels
+- merch: designs produits et fichiers d’impression
+- langues: chaque visuel dans chaque langue utile
+- Prix de départ: Sur devis (Chiffré après un court appel. Souvent ajouté à un site.)
+- Délai: 2 à 6 semaines
+- Idéal pour: Nouvelles entreprises et marques qui se lancent.
 
-- IA et automatisation · AI Workflow Designer — Midnight Ghost · Fantôme de Minuit, chaînes bilingues. Dirige des agents IA pour concevoir, construire et publier une marque en deux langues, des graphismes générés par le code jusqu’aux chaînes entièrement configurées, avec une relecture humaine à chaque étape de compte. Compétences : Agents IA, Outils MCP, Python → SVG → PNG, Systèmes de marque, Automatisation.
-- Crédit jeu AAA · Contributeur, Grand Theft Auto VI — Cité dans les crédits officiels du jeu. Crédité pour une contribution au projet GTA VI. Ce crédit prolonge des années de travail sur des serveurs de jeu et des backends multijoueurs de l’univers GTA. Compétences : GTA VI, Développement de jeu AAA, Multijoueur.
-- Backend de jeu · Responsable du développement de projets, serveurs de jeu — Serveurs multijoueurs de jeu de rôle sur FiveM (GTA V). A créé, scripté et exploité des serveurs de jeu de bout en bout : fonctions backend pour un jeu de rôle multijoueur immersif, configuration, mises à jour et exploitation au quotidien. Compétences : JavaScript, FiveM, Backend de serveur de jeu, Gestion de serveurs.
-- Intégration de systèmes · Directeur adjoint — Entreprise d’intégration technologique. A mené des projets d’intégration associant vidéosurveillance, domotique, systèmes voix et données et développement web, et a encadré des services et des assistants. Compétences : Vidéosurveillance, Domotique, Systèmes voix et données, Développement web, Encadrement d’équipe.
-- Infrastructure réseau · Responsable des opérations informatiques — Société de services informatiques, bâtiments commerciaux neufs. A installé du câblage Cat5, Cat6 et fibre optique ; monté des réseaux filaires (LAN) et sans fil (WLAN) ; posé le câblage voix, données, vidéo, coaxial et audio ; raccordé et entretenu les panneaux de brassage ; installé caméras de vidéosurveillance et IP, contrôle d’accès, lecteurs de badges et interphones ; et testé chaque liaison. Compétences : Cat5 / Cat6, Fibre optique, LAN / WLAN, Panneaux de brassage, Caméras IP, Contrôle d’accès.
-- Supervision de sécurité · Spécialiste de la supervision — Société de sécurité. A surveillé les réseaux et les systèmes de sécurité avec des outils de supervision réseau, et a installé et entretenu les écrans de contrôle. Compétences : Outils de supervision réseau, Ingénierie des écrans de contrôle, Opérations de sécurité.
-- Administration système · Administrateur systèmes informatiques — Service informatique d’entreprise. A planifié et piloté les systèmes d’information : serveurs et IIS, traitement des données, politiques et procédures informatiques, besoins et budgets des systèmes, ainsi que le personnel et les prestataires qui construisaient et exploitaient réseaux et logiciels. Compétences : Administration de serveurs, IIS, Réseaux, Politique informatique, Budget informatique.
-- Design · Graphiste indépendant — Établissement d’accueil, en indépendant. A conçu graphismes et mises en page détaillées pour l’imprimé et le numérique, de l’esquisse à la création finale. Compétences : Photoshop, Illustrator, InDesign, Imprimé et numérique.
+### Jeux & interactif
 
-Formation : formation universitaire technique en informatique.
+- jeux navigateur: on joue tout de suite, sans téléchargement
+- défis: défi du jour, objectifs et classements
+- placements: votre produit dans le jeu
+- cartes de score: des scores partagés sur les réseaux
+- Prix de départ: Sur devis (Chiffré après un court appel.)
+- Délai: 4 à 8 semaines
+- Idéal pour: Marques, événements et créateurs qui veulent capter l’attention.
 
-## Services : treize domaines d’intervention
+## Méthode
 
-Chaque domaine indique le travail qui le prouve ; quand il n’y a encore rien à montrer, il le dit.
+1. Appel & brief (Semaine 0): Un appel gratuit de 30 minutes. Objectifs, pages, budget et date, puis un devis fixe.
+2. Design (Semaines 1–2): Vous voyez d’abord l’allure et les textes, avec deux séries de retouches incluses.
+3. Développement (Semaines 2–4): Nous le construisons pour de vrai, le traduisons et le testons sur téléphone, tablette et ordinateur.
+4. Lancement & suivi (Jour J): En ligne sur votre domaine, configuré sur Google, une courte prise en main, puis du support quand il le faut.
 
-1. **Systèmes intelligents et ingénierie IA** — Des modèles et des agents IA intégrés à de vrais workflows : encadrés, relus par un humain et mesurés. Preuve : la marque Midnight Ghost, construite par des agents IA via des outils MCP.
-2. **Plateformes numériques et ingénierie produit** — Des plateformes modernes conçues pour la vitesse, l’accessibilité et un entretien simple. Preuve : une plateforme de restaurant avec réservations, tableau du gérant et factures.
-3. **Développement web** — Des sites rapides, accessibles et bien référencés, en plusieurs langues, livrés avec leur documentation. Preuve : ce site bilingue, avec hreflang, JSON-LD et llms.txt.
-4. **Développement d’applications** — Des applications web, des outils internes aux produits destinés aux clients. Preuve : un système de réservation avec espace client et factures PDF.
-5. **Développement de jeux** — Frameworks de serveurs multijoueurs, systèmes de gameplay et exploitation en direct. Preuve : des serveurs de jeu de rôle FiveM et un crédit sur Grand Theft Auto VI.
-6. **Musique, voix et audio par IA** — Des chaînes de génération de musique et de voix pour les produits et la vidéo. Statut : en exploration, rien de publié pour l’instant.
-7. **Cybersécurité et gestion des risques** — Supervision de la sécurité, durcissement et workflows IA attentifs aux risques. Preuve : supervision des réseaux et de la sécurité ; en-têtes de sécurité sur chaque site.
-8. **Infrastructure cloud et services gérés** — Déploiements cloud, bases de données et serveurs maintenus en ligne et observables. Preuve : sites en production sur Vercel avec Postgres ; administration de serveurs et d’IIS.
-9. **Infogérance et support informatique** — Gérer l’informatique d’une entreprise : support, systèmes, politique, fournisseurs et budgets. Preuve : certification CompTIA A+ ; administration système, politique informatique et gestion des prestataires.
-10. **Intégration de vidéosurveillance** — Systèmes de caméras IP, contrôle d’accès et visionnage à distance reliés au réseau. Preuve : vidéosurveillance, caméras IP, lecteurs de badges et interphones installés sur le terrain.
-11. **Câblage structuré et installation réseau** — Cat5/Cat6 et fibre, LAN et Wi-Fi, panneaux de brassage, chaque liaison testée. Preuve : câblage de bâtiments commerciaux neufs.
-12. **Recherche et développement** — Agents, outils et prototypes testés en public avant d’arriver chez un client. Preuve : des expériences publiques sur GitHub.
-13. **Conseil en stratégie et technologie** — Des conseils indépendants des fournisseurs sur les feuilles de route, les besoins et les budgets. Preuve : besoins, coûts et délais des systèmes définis avec les responsables.
+## Tarifs
 
-## Questions fréquentes
+### Landing page: à partir de 1 500 € (1 à 2 semaines)
 
-**Qui est Midnight Ghost ?**
-Midnight Ghost est AI Workflow Designer et le créateur des chaînes bilingues de balades nocturnes Midnight Ghost (anglais) et Fantôme de Minuit (français).
+Une page forte pour un lancement, un événement ou une nouvelle activité.
 
-**Le parcours de compétences Midnight Ghost est-il une certification officielle ?**
-Non. C’est un parcours auto-évalué, inspiré des échelles de certification informatique par niveaux comme celles de CompTIA. Il n’est délivré ni par CompTIA ni par aucun organisme d’examen. Par ailleurs, Midnight Ghost détient la vraie certification CompTIA A+, indiquée dans la section Expérience.
+- Design & textes d’une page
+- Mobile d’abord, rapide
+- Bouton contact ou réservation
+- Prête pour Google
+- Une langue, d’autres sur demande
 
-**Quels métiers de l’IA vont au-delà de l’écriture de prompts ?**
-AI Engineer, Agent Engineer, Retrieval (RAG) Engineer, LLMOps Engineer, AI Evaluation Engineer, AI Red Teamer, AI Solutions Architect, Forward Deployed Engineer, AI Product Manager, AI Workflow Designer et AI Governance Lead, entre autres.
+### Site d’entreprise: à partir de 4 000 € (3 à 5 semaines)
+
+Un site complet pour un restaurant, une boutique ou une activité de services.
+
+- Jusqu’à 8 pages
+- Jusqu’à 3 langues
+- Formulaires de réservation ou contact
+- Pages carte, catalogue ou services
+- Google, Maps & recherche IA
+- Prise en main pour tout modifier
+
+### Projet IA & appli: à partir de 8 000 € (4 à 10 semaines)
+
+Systèmes de réservation, tableaux de bord, assistants IA et automatisations.
+
+- Tout le site d’entreprise
+- Application web ou assistant IA sur mesure
+- Comptes, tableaux de bord et PDF
+- Installable, fonctionne hors ligne
+- Testé avant le lancement, mesuré après
+
+Forfait mensuel pour l’hébergement, les mises à jour et les petites modifications, chiffré avec votre projet. Les prix sont des points de départ : votre devis est fixé avant le début du travail.
+
+## FAQ
+
+### Combien coûte un site web ?
+
+Les landing pages commencent à 1 500 €, les sites d’entreprise complets à 4 000 €, et les applications web ou projets IA à 8 000 €. Après un appel gratuit de 30 minutes, vous recevez un devis fixe : le prix ne bouge plus une fois le travail lancé.
+
+### Combien de temps faut-il ?
+
+Une landing page prend une à deux semaines, un site d’entreprise trois à cinq, et une application ou un projet IA quatre à dix selon sa taille. La date de lancement figure dans votre devis.
+
+### Le site m’appartient-il ?
+
+Oui. Le design, les contenus et le code sont à vous une fois le projet payé. Le nom de domaine et l’hébergement sont créés à votre nom.
+
+### Puis-je le modifier moi-même ?
+
+Oui. Vous recevez un moyen simple de changer textes, photos, prix ou carte, et une courte séance pour vous montrer comment. Ou nous le faisons pour vous avec un forfait de suivi.
+
+### Que peut vraiment faire l’IA pour mon entreprise ?
+
+Répondre aux questions fréquentes de vos clients à toute heure et dans leur langue, prendre en charge la première étape d’une réservation ou d’un devis, rédiger e-mails et publications, et aider ChatGPT et les autres assistants à vous recommander. Un humain garde la main et vérifie l’essentiel.
+
+### Faites-vous des sites dans d’autres langues ?
+
+Oui. Les sites sont multilingues dès le départ. Nos propres projets existent en anglais et en français, et un site client tourne en sept langues.
+
+### Avec qui vais-je travailler ?
+
+Midnight Ghost Studio est un petit studio indépendant. Vous parlez directement à la personne qui conçoit et développe votre projet, sans intermédiaire.
+
+### Travaillez-vous avec des clients à l’étranger ?
+
+Oui. Tout se fait à distance : appels, aperçus et prise en main, où que vous soyez.
 
 ## Contact
 
-Pour contacter Midnight Ghost au sujet d’un projet de workflow IA, d’une offre d’emploi, d’un travail de marque, d’une collaboration ou des chaînes, utilisez le formulaire : https://midnight-ghost.vercel.app/fr/#contact. La réponse arrive par e-mail, en général sous quelques jours. Langues : français et anglais.
-
-## Liens
-
-- YouTube (français) : https://www.youtube.com/@fantomedeminuitvelo
-- YouTube (anglais) : https://www.youtube.com/@midnightghostrides
+Répondez à quelques questions. Votre brief s’écrit pendant que vous tapez et arrive directement dans notre boîte mail. https://midnight-ghost.vercel.app/fr/#start

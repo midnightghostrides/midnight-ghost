@@ -1,39 +1,24 @@
-# Midnight Ghost
+# Midnight Ghost Studio
 
-> Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French). This site is a portfolio in English and French: a self-assessed four-tier skills pathway backed by real project evidence, the millennial path from C and C++ to AI agents, 16 AI job titles beyond prompt writing, a brand case study, and fifteen years of hands-on IT experience.
+> An independent studio that designs and builds fast websites, web apps and AI assistants for restaurants, shops and growing brands. Clear starting prices, multilingual, live in weeks.
 
-Important: the skills pathway is modelled on tiered IT certification ladders such as CompTIA's, but it is self-assessed. It is not an official certification and is not issued by CompTIA or any exam body. Separately, Midnight Ghost holds the real CompTIA A+ certification (hardware, operating systems, networking, troubleshooting, security).
+Midnight Ghost Studio is a small independent web, app and AI studio. It works remotely with clients in English and French.
 
-## Portfolio
+## Main pages
 
-- [Portfolio home](https://midnight-ghost.vercel.app/): the full page
-- [Full text for AI assistants](https://midnight-ghost.vercel.app/llms-full.txt): every section of the page in Markdown
-- [Skills pathway](https://midnight-ghost.vercel.app/#pathway): Creator Ops+, Brand Systems+, AI Workflow+ (demonstrated) and AI Orchestration (in progress)
-- [The generation](https://midnight-ghost.vercel.app/#generation): millennials who learned on C and C++ and now work with AI
-- [AI roles](https://midnight-ghost.vercel.app/#roles): AI job titles that are more than prompt writing
-- [Case study](https://midnight-ghost.vercel.app/#case): the Midnight Ghost bilingual brand, from brief to live channels
-- [AI video lab](https://midnight-ghost.vercel.app/#lab): Ride 001, from a flat logo to a 3D ride, with before/after and six stages
-- [Play: Midnight Ghost Ride](https://midnight-ghost.vercel.app/ride/): playable endless night-ride browser game (Canvas, vanilla JS, code-drawn art and synth sound); embedded at /#play
-- [Client work: Pain et Pinot](https://midnight-ghost.vercel.app/#clients): full website for a Georgian restaurant and wine bar (painetpinot.fr): seven languages, menu with allergens, offline app, llms.txt; also featured as a rooftop sign in Midnight Ghost Ride
-- [Merch: Drop 01](https://midnight-ghost.vercel.app/#merch): design preview of the first Midnight Ghost merch with front, back and side views: Ghost Hoodie, Ghost Tee, Rider Beanie, Night Socks, Ride Tee and Ride Hoodie for the game, plus everyday pieces (mug, pen set, stickers, enamel pins, tote, phone case, bike bottle, cap, glow keychain, notebook, mouse pad, reflective band); shop opens soon
-- [Social media](https://midnight-ghost.vercel.app/#social): YouTube EN @midnightghostrides, YouTube FR @fantomedeminuitvelo, TikTok @midnightghostrides
-- [Experience](https://midnight-ghost.vercel.app/#experience): CompTIA A+ certified; 15+ years of hands-on IT, from graphic design, system administration, network and security monitoring, cabling and CCTV to game-server backends, a credit on Grand Theft Auto VI, and AI workflow design
-- [Services](https://midnight-ghost.vercel.app/#services): thirteen practice areas, from AI engineering, web and app development and game development to cloud, cybersecurity, IT support, CCTV and structured cabling
-- [FAQ](https://midnight-ghost.vercel.app/#faq)
-- [Contact](https://midnight-ghost.vercel.app/#contact): contact form for projects, job offers, collaborations and channel questions; replies by email
-
-## Elsewhere
-
-- [GitHub profile](https://github.com/midnightghostrides): projects, services and experience
-- [Personal site](https://midnightghostrides.github.io)
+- [Home](https://midnight-ghost.vercel.app/): the studio site in English
+- [Version française](https://midnight-ghost.vercel.app/fr/): the same site in French
+- [Full text for AI assistants](https://midnight-ghost.vercel.app/llms-full.txt): every section in Markdown ([French](https://midnight-ghost.vercel.app/fr/llms-full.txt))
+- [Work](https://midnight-ghost.vercel.app/#work): Pain et Pinot restaurant website (painetpinot.fr, 7 languages, booking, menu with allergens, offline app), the Midnight Ghost brand identity, the Midnight Ghost Ride browser game, the Ride 001 3D brand film and the Drop 01 merch collection
+- [Services](https://midnight-ghost.vercel.app/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, games and interactive
+- [Process](https://midnight-ghost.vercel.app/#process): call and brief, design, build, launch and care
+- [Pricing](https://midnight-ghost.vercel.app/#pricing): landing page from €1,500, business website from €4,000, AI and app projects from €8,000; fixed quote after a free 30-minute call
+- [Start a project](https://midnight-ghost.vercel.app/#start): project brief form, replies by email
+- [Play: Midnight Ghost Ride](https://midnight-ghost.vercel.app/ride/): the studio's browser game
 
 ## Channels
 
-- [Midnight Ghost on YouTube (English)](https://www.youtube.com/@midnightghostrides)
-- [Fantôme de Minuit on YouTube (French)](https://www.youtube.com/@fantomedeminuitvelo)
-
-## Version française
-
-- [Portfolio en français](https://midnight-ghost.vercel.app/fr/): the same portfolio in French (Fantôme de Minuit)
-- [Texte intégral en français](https://midnight-ghost.vercel.app/fr/llms-full.txt): every section of the French page in Markdown
-- [Contact (FR)](https://midnight-ghost.vercel.app/fr/#contact)
+- YouTube (English): https://www.youtube.com/@midnightghostrides
+- YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
+- TikTok: https://www.tiktok.com/@midnightghostrides
+- GitHub: https://github.com/midnightghostrides

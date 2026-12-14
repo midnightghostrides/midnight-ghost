@@ -1,188 +1,210 @@
-# Midnight Ghost · AI Workflow Designer & Brand Systems Portfolio
+# Midnight Ghost Studio
 
-Source: https://midnight-ghost.vercel.app/
-French version: https://midnight-ghost.vercel.app/fr/ (full text: https://midnight-ghost.vercel.app/fr/llms-full.txt)
-Updated: 2026-12-09
+> An independent studio that designs and builds fast websites, web apps and AI assistants for restaurants, shops and growing brands. Clear starting prices, multilingual, live in weeks.
 
-Midnight Ghost works on AI workflow design and brand systems. It is a millennial path that started with C and C++ and now runs through AI agents. Roles: AI Workflow Designer · Brand Systems · Creator Ops.
+Site: https://midnight-ghost.vercel.app/
 
-## Skills pathway (self-assessed)
+## Work
 
-A pathway modelled on tiered IT certification ladders. It is not issued by CompTIA or any exam body; every tier is backed by the project evidence listed.
+### Pain et Pinot (Restaurant website · Nice, France)
 
-### Tier 1 · Core — Creator Ops+ (Demonstrated)
-Domains: channel setup and metadata; bilingual publishing, English and French; search and discoverability; upload workflow defaults.
-Evidence:
-- Two YouTube channels configured end to end
-- 16 English and 15 French channel keywords
-- Default tags, category, languages and moderation on both channels
-- Cross-links between the channels, watermark on every video
+A Georgian restaurant and wine bar needed tourists and locals to find it, read the menu in their own language and book a table.
 
-### Tier 2 · Design — Brand Systems+ (Demonstrated)
-Domains: identity and logo mark; colour and type system; template systems; localisation.
-Evidence:
-- Ghost-on-a-bicycle rider mark and brand book
-- Banners 2560×1440 and end screens 1920×1080, English and French
-- Direction overlays per language plus blank place cards
-- Five Canva templates: thumbnails, vertical covers, avatar
+- 7 languages
+- Online booking
+- Menu with allergens
+- Works offline
 
-### Tier 3 · Specialist — AI Workflow+ (Demonstrated)
-Domains: directing an AI agent; code-generated graphics; API-driven design tools; human-in-the-loop review.
-Evidence:
-- Python to SVG to PNG pipeline rendered in headless Chrome
-- Canva designs created and edited through its connector
-- YouTube Studio settings applied by browser automation, checked after save
-- Fixes caught in review: a handle typo, overlapping text
+The brief: A new restaurant, no website, guests from all over Europe, and every booking taken by phone.
+What we built: A seven-language site with the full menu and the 14 EU allergens, a table booking form, and an app guests can save to their phone.
+The result: Guests read the menu and book in their own language, and AI assistants can find and recommend it too.
 
-### Tier 4 · Expert — AI Orchestration (In progress)
-Domains: evaluating AI output at scale; multi-platform rollout; analytics feedback loop; per-video asset automation.
-Planned evidence: TikTok channels in both languages; automated thumbnails and overlays per ride.
+### Midnight Ghost (Brand identity · YouTube)
 
-## The generation that learned on C++ and now works with AI
+A complete identity for a bilingual night-ride channel: logo, colours, type, banners, templates, and two channels set up end to end.
 
-Millennials, born between 1981 and 1996, were the last generation to learn computing from the metal up. A first lesson meant a C or C++ compiler, pointers that crashed the program, and memory you had to free yourself. Then came C# and .NET, with garbage collection and Visual Studio, and the job changed for the first time.
+- Logo & brand book
+- English + French
+- 5 design templates
+- 2 channels live
 
-It kept changing. The web, smartphones and the cloud each rewrote what a developer did, and this generation rebuilt its skills every few years. Each wave moved the work one layer higher, from managing memory to designing systems.
+The brief: A new channel about night bike rides, in English and French, with no name, no look and no audience yet.
+What we built: A ghost-on-a-bike mark, a night palette, banners, end screens and thumbnail templates in both languages.
+The result: Two channels that look like one brand, ready for every upload.
 
-AI is the next layer. Models now write much of the code, so the valuable skill is no longer typing syntax. It is knowing how a system should behave, testing whether it does, and directing tools to get there. The habits drilled in by strict compilers turn out to be the habits AI work needs.
+### Midnight Ghost Ride (Browser game · Interactive)
 
-Timeline:
-- 1985 — C++: first commercial release
-- 1995 — Java and JavaScript: the web gets code
-- 2000 — C# and .NET: managed code arrives
-- 2005 — YouTube: video for everyone
-- 2006 — AWS: the cloud era
-- 2007 — iPhone: mobile apps
-- 2012 — AlexNet: deep learning breaks out
-- 2017 — Transformer: "Attention Is All You Need"
-- 2020 — GPT-3: language models scale
-- 2022 — ChatGPT: AI goes mainstream
-- 2024 — MCP and agents: models use real tools
-- 2026 — This portfolio: agents ship a brand
-(Millennials were about 15 years old between 1996 and 2011: the years of their first programming lessons.)
+An endless night-ride game that runs in any browser and installs like an app. Brands can ride along: Pain et Pinot has its own rooftop sign and delivery mission.
 
-What carries over from C and C++:
-- Pointers, types and memory limits → context windows, tokens and cost
-- Debugging and stack traces → evaluating and tracing model output
-- Class and system architecture → designing agents, tools and data flow
-- Unit tests and regression suites → AI evals and red-team test sets
-- Reading compiler errors closely → reading model failure modes closely
+- Plays on any phone
+- Live leaderboards
+- Installs as an app
+- Brand placement
 
-## AI titles that are more than "prompter"
+The brief: Give fans something to do between videos, and give partner brands a fun place to appear.
+What we built: A fast arcade game with a daily challenge, goals, unlockable colours and a score card people share.
+The result: Free to play in one tap, no download, with a partner restaurant delivering khachapuri inside the game.
 
-Writing prompts is one small skill inside these jobs.
+### Ride 001 (3D animated brand film)
 
-| Title | The job | What a C#/C++ start brings |
-|---|---|---|
-| **Build** | | |
-| AI Engineer | Builds products on top of models: APIs, tool calls, retrieval and deployment. | Typed interfaces, error handling, systems thinking. |
-| Agent Engineer | Designs agents that plan and act through tools such as MCP servers, browsers and APIs. | Event loops, state machines, interface contracts. |
-| Retrieval (RAG) Engineer | Connects models to an organisation's knowledge: chunking, embeddings, search and ranking. | Data structures and search algorithms. |
-| LLMOps / MLOps Engineer | Runs models in production and watches cost, latency, quality and versions. | Profiling, performance budgets, release discipline. |
-| Machine Learning Engineer | Trains and fine-tunes models and builds the data pipelines behind them. | Numerical code; PyTorch and CUDA sit on C++. |
-| AI Infrastructure Engineer | Runs GPU clusters and inference servers, and optimises kernels. | C++ and low-level optimisation, used directly. |
-| **Quality and safety** | | |
-| AI Evaluation Engineer | Writes test suites that measure how well models and agents perform. | Unit testing and regression suites. |
-| AI Red Teamer | Attacks AI systems to find failures, jailbreaks and prompt-injection paths. | Security mindset, input validation. |
-| AI Safety Researcher | Studies and shapes how models behave, and how to keep them reliable. | Rigorous debugging and formal reasoning. |
-| **Product and design** | | |
-| AI Solutions Architect | Designs how AI fits into an organisation's existing systems. | Architecture and integration experience. |
-| Forward Deployed Engineer | Works inside a customer's team to ship AI solutions under real constraints. | Shipping software against deadlines and legacy code. |
-| AI Product Manager | Decides which AI features to build and how to measure them. | Knows what is technically cheap and what is hard. |
-| AI Interaction Designer | Designs how people work with AI: flows, review steps and handoffs. | UI and event handling from WinForms and WPF. |
-| **Creative and governance** | | |
-| AI Workflow Designer (portfolio match) | Chains AI agents and tools into repeatable production pipelines. | Automation and scripting habits. |
-| AI Creative Technologist (portfolio match) | Uses code and generative tools to produce brand and media assets. | Generating graphics from code. |
-| AI Governance Lead | Owns AI policy, risk and compliance, such as the EU AI Act. | Process discipline and documentation. |
+A flat logo turned into a cinematic 3D short: the ghost rides through old-town streets, over a bridge and up to the moon.
 
-## Case study: a bilingual night-ride brand, from brief to live channels
+- 18-second film
+- Cuts for Shorts & Reels
+- Music & night sounds
+- 28 key frames
 
-One brief, two languages, two YouTube channels. Directed by Midnight Ghost and produced with an AI agent working through code, Canva and YouTube Studio, with every account step that needed a human done by hand.
+The brief: The mascot existed only as a flat logo. The channel needed an intro that felt like a film.
+What we built: Every shot designed, picked frame by frame and animated, then scored with music and night sounds.
+The result: A reusable 3D character and a reel cut for YouTube, Shorts and TikTok.
 
-Route:
-- A · Brief — night rides from place to place, English and French, no talking
-- 1 · Identity — rider mark, palette, Fraunces and Inter, brand book
-- 2 · Kit — banners, end screens, watermark and overlays generated from code
-- 3 · Templates — thumbnails, vertical covers and avatar built in Canva, English and French
-- B · Live — both channels branded, linked, searchable and set for uploads
+### Drop 01 (Merch & product design)
 
-Figures: 2 channels (one per language) · 5 Canva templates · 31 channel keywords · 4 brand colours.
-Brand palette: Night #12102A · Ghost #ECEBF7 · Lilac #9D8CFF · Moon #F2DFA4.
+Eighteen print-ready products built around one brand: hoodies, tees, caps, mugs, stickers, a glow-in-the-dark keychain and more.
 
-### AI video lab: from a flat logo to a 3D ride
+- 18 products
+- Front, back & side views
+- Print-on-demand ready
 
-Ride 001 was made end to end by the AI agent, then rebuilt. The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.
+The brief: Turn a channel’s character into things fans actually want to wear and use.
+What we built: A full collection with mock-ups from every side, plus print files ready for production.
+The result: A shop-ready line that keeps the brand in people’s hands between videos.
 
-- 1 · Mascot: flat vector logo, the character reference
-- 2 · v1 key frame (Higgsfield): logo dropped into a scene, still flat
-- 3 · v1 motion (Kling): it moves, but the bike has no real parts
-- 4 · First 3D pass (Nano Banana 3): a real bike, but the ghost floats
-- 5 · Refined key frame: seated on the saddle, contact shadows, volumetric light
-- 6 · v2 motion (Kling 4.0): pedalling, spinning spokes, moving shadows
+## Services
 
-Result: an 18-second 3D reel, a vertical Short and b-roll, with ElevenLabs music and night sounds. 28 key frames and 5 clips for one reel.
+### Websites that bring in customers
 
-### Play: Midnight Ghost Ride
+- design + copy: a look and words that sound like you
+- mobile first: fast on every phone
+- languages: as many as your customers speak
+- found: Google, maps and AI assistants
+- convert: booking, call and contact buttons
+- handover: you edit text and photos yourself
+- Starting price: €1,500 (Landing page. Full website from €4,000.)
+- Timeline: 1–5 weeks
+- Best for: Restaurants, shops, local services and new brands.
 
-A playable endless night-ride game: https://midnight-ghost.vercel.app/ride/ (embedded at https://midnight-ghost.vercel.app/#play). One HTML file, Canvas and vanilla JavaScript, with 16-bit neon pixel art and Web Audio synthwave drawn in code. Space or Up to jump, Down to duck; on a phone, tap to jump and swipe down to duck. Every 500 points: ghost mode.
+### Web apps & booking systems
 
-### Social media
+- bookings: tables, rooms, appointments, classes
+- dashboards: orders and bookings in one place
+- documents: quotes and invoices as PDF
+- client area: logins for customers or your team
+- installable: works like a phone app, even offline
+- secure: hosting, backups and security built in
+- Starting price: €8,000 (Starting price for a custom app.)
+- Timeline: 4–10 weeks
+- Best for: Growing businesses replacing spreadsheets and phone calls.
 
-- YouTube (English): https://www.youtube.com/@midnightghostrides
-- YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
-- TikTok: https://www.tiktok.com/@midnightghostrides
+### AI assistants & automation
 
-## Experience: hands-on IT before the AI layer
+- assistant: answers customers 24/7 in their language
+- your facts: built on your menu, prices and FAQ
+- handoff: passes tricky questions to you
+- automations: emails, quotes, posts and reports
+- AI search: so ChatGPT & co can recommend you
+- reviewed: tested before launch, measured after
+- Starting price: €8,000 (Starting price for an assistant or automation.)
+- Timeline: 3–8 weeks
+- Best for: Busy teams answering the same questions every day.
 
-**CompTIA A+ certified.** The foundation under everything else: PC and mobile hardware, operating systems, networking, virtualisation and cloud basics, troubleshooting, security and operational procedures.
+### Brand, design & 3D film
 
-More than fifteen years of practical IT came before Midnight Ghost. Roles are described by the work done; employers are not named.
+- identity: logo, colours, fonts, brand book
+- social kit: banners, covers, post templates
+- 3D film: animated intros and short reels
+- merch: product designs and print files
+- languages: every asset in each language you need
+- Starting price: On quote (Priced after a short call. Often added to a website.)
+- Timeline: 2–6 weeks
+- Best for: New businesses and brands getting ready to launch.
 
-- AI & automation · AI Workflow Designer — Midnight Ghost · Fantôme de Minuit, bilingual channels. Directs AI agents to design, build and publish a two-language brand, from graphics generated in code to fully configured channels, with a human review at every account step. Skills: AI agents, MCP tools, Python → SVG → PNG, Brand systems, Automation.
-- AAA game credit · Contributor, Grand Theft Auto VI — Listed in the game’s official credits. Credited for a contribution to the GTA VI project. It follows years of game-server and multiplayer backend work in the GTA ecosystem. Skills: GTA VI, AAA game development, Multiplayer.
-- Game backend · Project Development Manager, game servers — Multiplayer roleplay servers on FiveM (GTA V). Created, scripted and ran game servers end to end: backend features for immersive multiplayer roleplay, server configuration, updates and day-to-day operations. Skills: JavaScript, FiveM, Game server backend, Server management.
-- Systems integration · Assistant Manager — Technology integration company. Delivered integration projects that combined CCTV, home automation, data and voice systems and web development, and supervised departments and assistants. Skills: CCTV, Home automation, Data & voice systems, Web development, Team supervision.
-- Network infrastructure · IT Operations Manager — Computer services company, new commercial buildings. Installed Cat5, Cat6 and fibre-optic cabling; built wired (LAN) and wireless (WLAN) networks; ran voice, data, video, coaxial and audio wiring; terminated and maintained patch panels; fitted CCTV and IP cameras, access control, card readers and intercoms; and tested every run. Skills: Cat5 / Cat6, Fibre optics, LAN / WLAN, Patch panels, IP cameras, Access control.
-- Security monitoring · Monitoring Specialist — Security company. Monitored networks and security systems with network monitoring tools, and set up and maintained the monitoring screens. Skills: Network monitoring tools, Monitor engineering, Security operations.
-- System administration · IT System Administrator — Company IT department. Planned and ran the information systems: servers and IIS, data processing operations, IT policies and procedures, system requirements and budgets, and the staff and contractors who built and operated the networks and software. Skills: Server administration, IIS, Networks, IT policy, IT budgeting.
-- Design · Freelance Graphic Designer — Hospitality venue, freelance. Designed graphics and intricate layouts for print and digital media, taking concepts from sketch to finished artwork. Skills: Photoshop, Illustrator, InDesign, Print & digital.
+### Games & interactive
 
-Education: technical university education in IT.
+- browser games: play instantly, no download
+- challenges: daily runs, goals and leaderboards
+- brand spots: put your product inside the game
+- share cards: scores people post on social
+- Starting price: On quote (Priced after a short call.)
+- Timeline: 4–8 weeks
+- Best for: Brands, events and creators who want attention.
 
-## Services: thirteen practice areas
+## Process
 
-Each area names the work behind it; where there is nothing to show yet, it says so.
+1. Call & brief (Week 0): A free 30-minute call. We agree goals, pages, budget and date, then you get a fixed quote.
+2. Design (Weeks 1–2): You see the look and the words first, with two rounds of changes included.
+3. Build (Weeks 2–4): We build it for real, translate it and test it on phones, tablets and laptops.
+4. Launch & care (Launch day): Live on your domain, set up on Google, a short handover, then support when you need it.
 
-1. **Intelligent Systems & AI Engineering** — AI models and agents built into real workflows: governed, reviewed by a human and measured. Evidence: the Midnight Ghost brand, built by AI agents through MCP tools.
-2. **Digital Platforms & Product Engineering** — Modern platforms designed for speed, accessibility and easy upkeep. Evidence: a restaurant platform with bookings, an owner board and invoices.
-3. **Web Development** — Fast, accessible, search-ready sites in several languages, handed over with documentation. Evidence: this bilingual site, with hreflang, JSON-LD and llms.txt.
-4. **Application Development** — Web applications, from internal tools to customer-facing products. Evidence: a booking system with guest self-service and PDF invoices.
-5. **Game Development** — Multiplayer server frameworks, gameplay systems and live operations. Evidence: FiveM roleplay servers and a Grand Theft Auto VI credit.
-6. **AI Music, Voice & Audio** — Generative music and voice pipelines for products and video. Status: exploring, nothing published yet.
-7. **Cybersecurity & Risk Management** — Security monitoring, hardening and risk-aware AI workflows. Evidence: network and security monitoring work; security headers on every site.
-8. **Cloud Infrastructure & Managed Services** — Cloud deployments, databases and servers kept online and observable. Evidence: production sites on Vercel with Postgres; server and IIS administration.
-9. **IT Outsourcing & Managed Support** — Running a company’s IT: support, systems, policy, vendors and budgets. Evidence: CompTIA A+ certified; system administration, IT policy and contractor management.
-10. **CCTV & Surveillance Integration** — IP camera systems, access control and remote viewing tied into the network. Evidence: CCTV, IP cameras, card readers and intercoms installed in the field.
-11. **Structured Cabling & Network Installation** — Cat5/Cat6 and fibre, LAN and Wi-Fi, patch panels, every run tested. Evidence: cabling for new commercial buildings.
-12. **Research & Development** — Agents, tools and prototypes tried in the open before they reach a client. Evidence: public experiments on GitHub.
-13. **Business & Technology Advisory** — Vendor-neutral advice on roadmaps, requirements and budgets. Evidence: system requirements, costs and timelines agreed with managers.
+## Pricing
+
+### Landing page: from €1,500 (1–2 weeks)
+
+One strong page for a launch, an event or a new business.
+
+- One-page design & copy
+- Mobile-first and fast
+- Contact or booking button
+- Google-ready set-up
+- One language, more on request
+
+### Business website: from €4,000 (3–5 weeks)
+
+A complete site for a restaurant, shop or service business.
+
+- Up to 8 pages
+- Up to 3 languages
+- Booking or contact forms
+- Menu, catalogue or service pages
+- Google, maps & AI-search set-up
+- Edit-it-yourself handover
+
+### AI & app project: from €8,000 (4–10 weeks)
+
+Booking systems, dashboards, AI assistants and automations.
+
+- Everything in Business website
+- Custom web app or AI assistant
+- Logins, dashboards and PDFs
+- Installable, works offline
+- Tested before launch, measured after
+
+Monthly care plan for hosting, updates and small changes, quoted with your project. Prices are starting points: your quote is fixed before work begins.
 
 ## FAQ
 
-**Who is Midnight Ghost?**
-Midnight Ghost is an AI Workflow Designer and the creator of the bilingual night-ride channels Midnight Ghost (English) and Fantôme de Minuit (French).
+### How much does a website cost?
 
-**Is the Midnight Ghost credential pathway an official certification?**
-No. It is a self-assessed pathway modelled on tiered IT certification ladders such as CompTIA's. It is not issued by CompTIA or any exam body. Separately, Midnight Ghost holds the real CompTIA A+ certification, listed under Experience.
+Landing pages start at €1,500, full business websites at €4,000, and web apps or AI projects at €8,000. After a free 30-minute call you get a fixed quote, so the price doesn’t move once we start.
 
-**Which AI jobs are more than prompt writing?**
-AI Engineer, Agent Engineer, Retrieval (RAG) Engineer, LLMOps Engineer, AI Evaluation Engineer, AI Red Teamer, AI Solutions Architect, Forward Deployed Engineer, AI Product Manager, AI Workflow Designer and AI Governance Lead, among others.
+### How long does it take?
+
+A landing page takes one to two weeks, a business website three to five, and apps or AI projects four to ten, depending on size. You get a launch date in your quote.
+
+### Do I own the website?
+
+Yes. The design, the content and the code are yours once the project is paid. Domain and hosting accounts are set up in your name.
+
+### Can I update it myself?
+
+Yes. You get a simple way to change text, photos, prices or menus, and a short session that shows you how. Or we do it for you on a care plan.
+
+### What can AI actually do for my business?
+
+Answer common customer questions at any hour and in their language, take the first step of a booking or quote, draft emails and posts, and make your business easier for ChatGPT and other assistants to recommend. A person stays in control and checks what matters.
+
+### Do you build sites in other languages?
+
+Yes. Sites are built multilingual from day one. Our own work runs in English and French, and one client site runs in seven languages.
+
+### Who will I work with?
+
+Midnight Ghost Studio is a small independent studio. You talk directly to the person who designs and builds your project, with no account managers in between.
+
+### Do you work with clients abroad?
+
+Yes. Everything runs remotely: calls, previews and handover, wherever you are.
 
 ## Contact
 
-To contact Midnight Ghost about AI workflow projects, job offers, brand work, collaborations or the channels, use the contact form at https://midnight-ghost.vercel.app/#contact. Replies come by email, usually within a few days. Languages: English and French.
-
-## Links
-
-- YouTube (English): https://www.youtube.com/@midnightghostrides
-- YouTube (French): https://www.youtube.com/@fantomedeminuitvelo
+Answer a few questions. Your brief writes itself as you type and lands straight in our inbox. https://midnight-ghost.vercel.app/#start

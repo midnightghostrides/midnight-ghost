@@ -1,13 +1,11 @@
 node_modules
-# build sources: the built index.html files are what people and bots need
-src.html
-src-fr.html
+# build sources: only the built pages, assets and API are served
+site.py
 og.html
 og-fr.html
 icons.html
-make-fr.py
-svc_data.py
 build.sh
 page.raw.html
 README.md
 ride/README.md
+v1-archive
