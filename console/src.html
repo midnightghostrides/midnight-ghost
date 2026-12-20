@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ghostdesk · რესტორნის მართვა</title>
+<title>Ghostdesk · Restaurant OS</title>
 <meta name="description" content="Ghostdesk: POS, recipe costing, inventory, purchases, expenses, P&L and analytics for fast-food restaurants. Built by Midnight Ghost Studio.">
 <meta name="theme-color" content="#0a0914">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -201,6 +201,59 @@ body.busy{cursor:progress}body.busy .btn{pointer-events:none;opacity:.7}
  .costbox{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){.g4{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px}.rl{grid-template-columns:1fr 70px 30px 62px 26px}.tiles{grid-template-columns:repeat(2,1fr)}.top .r{margin-left:0;width:100%}}
+/* --- v4: refined surfaces --- */
+body{font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.006em}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 60% at 50% 0%,#000 30%,transparent 80%)}
+.card{background:linear-gradient(180deg,rgba(30,27,54,.72),rgba(18,16,34,.66));border-color:rgba(255,255,255,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.35),0 18px 40px -24px rgba(0,0,0,.7)}
+.card h3{letter-spacing:-.01em}
+.top h1{letter-spacing:-.025em;font-weight:750}
+.kpi{position:relative;overflow:hidden;padding-bottom:40px}
+.kpi .v{font-size:clamp(23px,2.3vw,30px);letter-spacing:-.035em}
+.spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:34px;opacity:.9}
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 22px -12px rgba(139,124,255,.9);background:linear-gradient(180deg,#9a8cff,#7d6cf7)}
+.btn.g{box-shadow:none;background:rgba(255,255,255,.055)}.btn.red{box-shadow:none;background:rgba(255,107,122,.14)}
+:focus-visible{outline:2px solid var(--vio2);outline-offset:2px;border-radius:8px}
+nav a{position:relative}nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--vio2),var(--teal))}
+.tbl thead th{position:sticky;top:0;background:rgba(20,18,38,.96);z-index:1}
+#view>*{animation:vin .35s cubic-bezier(.2,.8,.2,1) both}@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+.tile{background:linear-gradient(180deg,rgba(44,40,78,.8),rgba(30,27,56,.8))}.tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(139,124,255,.8)}
+.ckbtn{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;color:var(--mute);font-size:12.5px;background:rgba(255,255,255,.025);text-align:left}
+.ckbtn span{flex:1}.ckbtn:hover{border-color:var(--line2);color:#fff}
+kbd{font:600 10.5px/1 Inter,system-ui;padding:3px 6px;border-radius:6px;border:1px solid var(--line2);color:var(--mute);background:rgba(0,0,0,.25)}
+#cmdk{margin:12vh auto auto;padding:0;width:min(620px,94vw);border-radius:18px;border:1px solid var(--line2);background:#141228;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+#cmdk::backdrop{background:rgba(5,4,12,.55);backdrop-filter:blur(4px)}
+.ck .ckq{margin:12px;border-radius:12px;padding:10px 12px}.ck .ckq input{font-size:15px}
+.ck ul{list-style:none;max-height:min(56vh,440px);overflow:auto;padding:0 8px 10px}
+.ck li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;cursor:pointer}.ck li.on,.ck li:hover{background:rgba(139,124,255,.16)}
+.ck li b{display:block;font-size:13.5px}.ck li small{color:var(--mute);font-size:11.5px}
+.ckk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}.ckk svg{width:16px;height:16px}
+.otype{margin:2px 0 8px}.otype button{flex:1}
+.ometa{display:grid;grid-template-columns:90px 1fr;gap:6px;margin-bottom:4px}.ometa input[hidden]{display:none}.ometa:has(input[hidden]){grid-template-columns:1fr}
+.kds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.kcol{border:1px solid var(--line);border-radius:18px;background:rgba(14,12,28,.55);padding:12px;min-height:60vh}
+.kcol header{display:flex;align-items:center;gap:8px;padding:2px 4px 12px;font-size:14px}.kcol header span{margin-left:auto;color:var(--mute);font-weight:700}
+.kcol header i{width:9px;height:9px;border-radius:50%}.k-new header i{background:var(--blue);box-shadow:0 0 0 4px rgba(90,169,255,.15)}.k-prep header i{background:var(--amber);box-shadow:0 0 0 4px rgba(245,196,81,.15)}.k-ready header i{background:var(--green);box-shadow:0 0 0 4px rgba(70,214,140,.15)}
+.klist{display:flex;flex-direction:column;gap:10px}
+.kcard{border:1px solid var(--line2);border-radius:14px;padding:12px;background:linear-gradient(180deg,rgba(40,36,72,.85),rgba(26,24,48,.85));display:flex;flex-direction:column;gap:9px;animation:rise .35s ease both}
+.kcard.warm{border-color:rgba(245,196,81,.55)}.kcard.late{border-color:rgba(255,107,122,.7);box-shadow:0 0 0 3px rgba(255,107,122,.12)}
+.kh{display:flex;align-items:center;gap:8px}.kh b{font-size:17px}.kh .age{margin-left:auto;font-weight:700;color:var(--mute)}.kcard.late .age{color:var(--red)}.kcard.warm .age{color:var(--amber)}
+.kcard ul{list-style:none;display:flex;flex-direction:column;gap:6px}.kcard li{display:flex;gap:8px;font-size:14.5px;line-height:1.3}.kcard li b{color:var(--vio2);min-width:24px}.kcard li small{display:block;color:var(--mute);font-size:11.5px}
+.knote{font-size:12.5px;padding:7px 9px;border-radius:9px;background:rgba(245,196,81,.12);color:var(--amber)}
+.kcard .btn{width:100%;padding:10px}
+.ksnd{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.voidrow td{opacity:.55}.voidrow td:first-child b{text-decoration:line-through}
+.rvoid{text-align:center;font-weight:700;color:#b00020;border:2px solid #b00020;border-radius:6px;padding:4px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.awrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center;width:min(1120px,100%)}
+.ahero h1{font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:14px 0 26px}.ahero h1 em{font-style:normal;background:linear-gradient(90deg,#c9c1ff,#4fd1c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.akick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--vio2);font-weight:700}
+.amock{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(36,32,66,.75),rgba(18,16,34,.75));box-shadow:0 30px 80px -30px rgba(139,124,255,.55)}
+.amk{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.amk small{display:block;color:var(--mute);font-size:11px}.amk b{display:block;font-size:20px;letter-spacing:-.03em;margin-top:2px}.amk i{font-style:normal;font-size:11px;font-weight:700}.amk i.up{color:var(--green)}
+.amock svg{grid-column:1/-1;width:100%;height:70px}
+.afeat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:24px}.afeat li{padding-left:14px;border-left:2px solid rgba(139,124,255,.5)}.afeat b{display:block;font-size:14px}.afeat span{color:var(--mute);font-size:12.5px}
+.atrust{margin-top:22px;color:var(--dim);font-size:12px}
+@media (max-width:960px){.awrap{grid-template-columns:minmax(0,440px);justify-content:center}.ahero{display:none}}
+@media (max-width:1100px){.kds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.kds{grid-template-columns:minmax(0,1fr)}.kcol{min-height:0}}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;padding:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -211,6 +264,7 @@ body.busy{cursor:progress}body.busy .btn{pointer-events:none;opacity:.7}
 <aside>
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a8ff"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs><path d="M16 3c-6 0-10 4.6-10 10.4V27l3.3-2.4L12.6 27l3.4-2.4 3.4 2.4 3.3-2.4L26 27V13.4C26 7.6 22 3 16 3z" fill="url(#bg1)"/><circle cx="12.4" cy="13.5" r="1.9" fill="#0a0914"/><circle cx="19.6" cy="13.5" r="1.9" fill="#0a0914"/></svg>
     <div><span id="bizName">Ghostdesk</span><small id="bizSub"></small></div></div>
+  <button class="ckbtn" id="ckbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="search"></span><kbd>Ctrl K</kbd></button>
   <nav id="nav"></nav>
   <div class="sync" id="sync" hidden><i></i><span></span></div>
   <div class="roles" id="roles"></div>
@@ -275,10 +329,35 @@ const T = {
     myorders: "Today's orders", time: "Time", items: "Items", nosales: "No sales yet today", deducted: "Stock deducted", stockupd: "Stock updated", avgcost_upd: "Average cost recalculated", sub_dash: "Everything happening at the restaurant", sub_pos: "Take orders and payments", sub_menu: "True cost and margin of every item", sub_stock: "Ingredients, prices and stock levels", sub_pur: "Supplier invoices — add stock and update prices", sub_waste: "Track losses", sub_exp: "Rent, salaries and other fixed costs", sub_rep: "Revenue, costs, VAT and profit for a period", sub_set: "Business, VAT, currency and data", sub_shift: "Today's sales and cash drawer", reorder: "Reorder", onlylow: "Low only", noresults: "Nothing found", total_pur: "Purchases", wastes_total: "Waste", exp_total: "Monthly fixed costs", inuse: "Used in recipes — remove it from them first", sure: "Are you sure?", price_gt0: "Amount must be above 0", required: "Fill in the fields", target_hit: "on target", target_miss: "above target", team: "Team", sub_team: "Staff, roles and access", signin: "Sign in", signup: "Create a restaurant account", email: "Email", password: "Password", yourname: "Your name", restname: "Restaurant name", startdemo: "Start with demo data (you can erase it later)", nouser: "No account yet?", haveuser: "Already have an account?", trydemo: "or try the demo (this browser only)", signout: "Sign out", synced: "Synced", offline: "Offline", e_bad_login: "Wrong email or password", e_email_taken: "This email is already registered", e_weak_password: "Password must be at least 8 characters", e_too_many: "Too many attempts — try again later", e_locked: "Account locked for 15 minutes", e_fields: "Fill in every field correctly", e_forbidden: "This role can't do that", e_net: "Can't reach the server", e_server: "Server error", adduser: "+ Add staff member", temppass: "Temporary password", resetpass: "Reset password", deactivate: "Disable", activate: "Enable", you: "you", changepass: "Change password", oldpass: "Current password", newpass: "New password", account: "Account", cloudnote: "Data is stored on a secure server (Cloudflare, Europe) and syncs across every device.", localmode: "Demo mode · this browser only", gocloud: "Create a real account", loading: "Loading…", importing: "Uploading data…", inactive: "disabled", role: "Role", demo_short: "demo", demo_btn: "Demo — see it without signing up", demo_sub: "All three roles in one button: owner (admin), manager and cashier. Sample data, this browser only.", or_acc: "or sign in with an account", demo_acc: "Sign up", demo_bar: "DEMO", demo_view: "View as:", demo_reset: "Reset", demo_exit: "Exit", r_owner_d: "Everything: finance, reports, team", r_manager_d: "Menu, inventory, purchases", r_cashier_d: "Till and shift only", off_saved: "No internet — sale saved, it will be sent automatically", queued: "waiting to send", sent_n: "Offline sales sent", off_boot: "Offline mode — last saved data. The till works; sales are sent when the connection returns.", needs_net: "This needs an internet connection. The till works offline.", pend_out: "Some offline sales have not been sent yet. They stay on this device and are sent when the same person signs in again. Sign out?", off_tag: "offline", q_err: "server rejected", sendnow: "Send now", left: "left", drawer: "should be in the drawer", incl: "incl.", use: "Use", days: "days", current: "current" },
 };
 T.fr = {"madeby": "Conçu par", "dash": "Tableau de bord", "pos": "Caisse", "menu": "Menu et recettes", "stock": "Stock", "purchases": "Achats", "waste": "Pertes", "expenses": "Charges", "reports": "Résultat", "settings": "Paramètres", "shift": "Mon service", "g_ops": "Opérations", "g_money": "Finances", "g_sys": "Système", "owner": "Gérant", "manager": "Manager", "cashier": "Caissier", "today": "Aujourd'hui", "d7": "7 jours", "d30": "30 jours", "month": "Ce mois", "lastmonth": "Mois dernier", "revenue": "Chiffre d'affaires", "orders": "Commandes", "avgcheck": "Ticket moyen", "foodcost": "Food cost", "grossm": "Marge brute", "netprofit": "Résultat net", "salescost": "Ventes et coût des ventes", "byday": "par jour", "cost": "Coût", "sales": "Ventes", "topitems": "Meilleures ventes", "qty": "Qté", "margin": "Marge", "lowstock": "Stock bas", "allgood": "Tous les stocks sont suffisants", "order": "Commande", "hours": "Affluence", "hours_s": "Commandes · jour × heure", "eng": "Menu engineering", "eng_s": "Popularité × marge · 30 derniers jours", "stars": "Stars", "stars_s": "Populaires et rentables — à garder", "plow": "Chevaux de labour", "plow_s": "Populaires, marge faible — augmentez le prix ou baissez le coût", "puzz": "Énigmes", "puzz_s": "Rentables mais peu vendus — mettez-les en avant", "dogs": "Poids morts", "dogs_s": "Ni populaires ni rentables — à retirer ou retravailler", "paysplit": "Moyens de paiement", "cash": "Espèces", "card": "Carte", "cats": "Catégories", "all": "Tout", "cart": "Commande", "empty_cart": "Choisissez des produits", "subtotal": "Sous-total", "discount": "Remise", "vat": "TVA", "total": "Total", "pay_cash": "Espèces", "pay_card": "Carte", "clear": "Vider", "paid": "Payé", "receipt": "Ticket", "print": "Imprimer", "close": "Fermer", "thanks": "Merci !", "item": "Produit", "category": "Catégorie", "price": "Prix", "fcp": "Food cost %", "sold30": "Vendus 30 j", "newitem": "+ Nouveau produit", "search": "Rechercher", "recipe": "Recette", "ingredient": "Ingrédient", "addline": "+ Ingrédient", "addsub": "+ Produit du menu (formule)", "pack": "Emballage", "portioncost": "Coût de la portion", "netprice": "Prix HT", "suggested": "Prix conseillé", "target": "Objectif", "save": "Enregistrer", "del": "Supprimer", "cancel": "Annuler", "name": "Nom", "emoji": "Icône", "active": "Actif au menu", "breakdown": "Décomposition du coût", "unit": "Unité", "unitcost": "Prix/unité", "wastepct": "Perte %", "effcost": "Coût réel", "instock": "En stock", "value": "Valeur", "minst": "Min", "supplier": "Fournisseur", "status": "Statut", "ok": "OK", "low": "Bas", "out": "Épuisé", "newing": "+ Nouvel ingrédient", "receive": "Réception", "writeoff": "Perte", "stockvalue": "Valeur du stock", "stocktake": "Inventaire", "counted": "Compté", "variance": "Écart", "apply": "Valider", "newpurchase": "+ Nouvel achat", "date": "Date", "lines": "Lignes", "amount": "Montant", "invoice": "Facture", "linetotal": "Total", "reason": "Motif", "r_spoil": "Abîmé", "r_drop": "Renversé / tombé", "r_staff": "Repas du personnel", "r_expired": "Périmé", "r_other": "Autre", "newexpense": "+ Nouvelle charge", "e_rent": "Loyer", "e_salary": "Salaires", "e_util": "Énergie et eau", "e_mkt": "Marketing", "e_soft": "Logiciels", "e_other": "Autre", "monthly": "Mensuelle", "once": "Ponctuelle", "period": "Fréquence", "pl": "Compte de résultat", "grossrev": "Chiffre d'affaires TTC", "vatout": "TVA collectée", "netrev": "Chiffre d'affaires HT", "cogs": "Coût des ventes (recettes)", "wastec": "Pertes", "grossp": "Marge brute", "opex": "Charges d'exploitation", "breakeven": "Seuil de rentabilité", "perday": "par jour", "bycat": "Par catégorie", "export": "Export CSV", "vatin": "TVA déductible", "vatpay": "TVA à payer", "bizname": "Nom de l'établissement", "currency": "Devise", "vatrate": "TVA %", "targetfc": "Food cost cible %", "language": "Langue", "data": "Données", "exportjson": "Sauvegarde (JSON)", "importjson": "Restaurer un fichier", "resetdemo": "Données de démo", "startempty": "Repartir de zéro", "confirm_empty": "Les données actuelles seront effacées. Continuer ?", "saved": "Enregistré", "storage_note": "Les données sont stockées dans ce navigateur. Faites des sauvegardes régulières.", "myorders": "Commandes du jour", "time": "Heure", "items": "Articles", "nosales": "Aucune vente aujourd'hui", "deducted": "Stock déduit", "stockupd": "Stock mis à jour", "avgcost_upd": "Coût moyen recalculé", "sub_dash": "Tout ce qui se passe au restaurant", "sub_pos": "Prise de commande et encaissement", "sub_menu": "Coût réel et marge de chaque produit", "sub_stock": "Ingrédients, prix et niveaux de stock", "sub_pur": "Factures fournisseurs — ajoutent du stock et mettent les prix à jour", "sub_waste": "Suivi des pertes", "sub_exp": "Loyer, salaires et autres charges fixes", "sub_rep": "Chiffre d'affaires, coûts, TVA et résultat sur une période", "sub_set": "Établissement, TVA, devise et données", "sub_shift": "Ventes du jour et caisse", "reorder": "Commander", "onlylow": "Stock bas uniquement", "noresults": "Aucun résultat", "total_pur": "Achats", "wastes_total": "Pertes", "exp_total": "Charges fixes mensuelles", "inuse": "Utilisé dans des recettes — retirez-le d'abord", "sure": "Vous êtes sûr ?", "price_gt0": "Le montant doit être supérieur à 0", "required": "Remplissez les champs", "target_hit": "dans l'objectif", "target_miss": "au-dessus de l'objectif", "team": "Équipe", "sub_team": "Employés, rôles et accès", "signin": "Se connecter", "signup": "Créer un compte restaurant", "email": "E-mail", "password": "Mot de passe", "yourname": "Votre nom", "restname": "Nom du restaurant", "startdemo": "Commencer avec des données de démo (effaçables ensuite)", "nouser": "Pas encore de compte ?", "haveuser": "Vous avez déjà un compte ?", "trydemo": "ou essayez la démo (ce navigateur uniquement)", "signout": "Déconnexion", "synced": "Synchronisé", "offline": "Hors ligne", "e_too_many": "Trop de tentatives — réessayez plus tard", "e_fields": "Remplissez correctement tous les champs", "e_forbidden": "Ce rôle ne peut pas faire cela", "e_net": "Serveur injoignable", "e_server": "Erreur du serveur", "e_email_taken": "Cet e-mail est déjà enregistré", "adduser": "+ Ajouter un employé", "deactivate": "Désactiver", "activate": "Activer", "you": "vous", "account": "Compte", "cloudnote": "Les données sont stockées sur un serveur sécurisé (Cloudflare, Europe) et synchronisées sur tous les appareils.", "localmode": "Mode démo · ce navigateur uniquement", "gocloud": "Créer un vrai compte", "loading": "Chargement…", "importing": "Envoi des données…", "inactive": "désactivé", "role": "Rôle", "demo_short": "démo", "demo_btn": "Démo — sans inscription", "demo_sub": "Les trois rôles en un bouton : gérant (admin), manager et caissier. Données d'exemple, dans ce navigateur uniquement.", "or_acc": "ou connectez-vous avec un compte", "demo_acc": "Créer un compte", "demo_bar": "DÉMO", "demo_view": "Voir en tant que :", "demo_reset": "Réinitialiser", "demo_exit": "Quitter", "r_owner_d": "Tout : finances, rapports, équipe", "r_manager_d": "Menu, stock, achats", "r_cashier_d": "Caisse et service uniquement", "off_saved": "Pas d'internet — vente enregistrée, elle sera envoyée automatiquement", "queued": "en attente d'envoi", "sent_n": "Ventes hors ligne envoyées", "off_boot": "Mode hors ligne — dernières données enregistrées. La caisse fonctionne ; les ventes partiront au retour de la connexion.", "needs_net": "Cette action nécessite internet. La caisse fonctionne hors ligne.", "pend_out": "Des ventes hors ligne n'ont pas encore été envoyées. Elles restent sur cet appareil et partiront quand la même personne se reconnectera. Se déconnecter ?", "off_tag": "hors ligne", "q_err": "refusée par le serveur", "sendnow": "Envoyer maintenant", "left": "restants", "drawer": "doit être en caisse", "incl": "incl.", "use": "Utiliser", "days": "jours", "current": "actuel", "send_code": "Recevoir le code", "code_title": "Saisissez le code", "code_sent": "Nous avons envoyé un code à 6 chiffres à :", "code_note": "Le code est valable 10 minutes. Si vous ne le voyez pas, vérifiez vos spams.", "resend": "Renvoyer", "resend_in": "Renvoyer dans {s} s", "change_email": "Changer d'e-mail", "code_how": "Aucun mot de passe — un code à usage unique vous est envoyé par e-mail.", "e_bad_code": "Code incorrect ou expiré", "e_no_account": "Aucun compte avec cet e-mail", "e_email_failed": "Impossible d'envoyer un e-mail à cette adresse. Réessayez plus tard ou contactez-nous.", "e_wait": "Demandez un nouveau code dans 1 minute", "teamnote": "Ajoutez le nom et l'e-mail de l'employé. Il se connecte avec un code envoyé à cet e-mail — sans mot de passe. Les caissiers voient uniquement la caisse, les managers les opérations, les finances sont réservées au gérant.", "acc_note": "La connexion se fait avec un code à usage unique envoyé à cet e-mail."};
-let LANG = localStorage.getItem("ghostdesk-food-v1-lang") || ((navigator.language || "").startsWith("fr") ? "fr" : (navigator.language || "").startsWith("en") ? "en" : "ka");
-if (!["ka", "en", "fr"].includes(LANG)) LANG = "ka";
+let LANG = localStorage.getItem("ghostdesk-food-v1-lang") || ((navigator.language || "").startsWith("fr") ? "fr" : (navigator.language || "").startsWith("ka") ? "ka" : "en");
+if (!["en", "fr", "ka"].includes(LANG)) LANG = "en";
 const L = (ka, en, fr) => LANG === "ka" ? ka : LANG === "fr" ? (fr ?? en) : en;
 const t = k => (T[LANG] && T[LANG][k]) ?? T.en[k] ?? k;
+
+Object.assign(T.en, { kds: "Kitchen", sub_kds: "Live tickets from the till, oldest first", sub_orders: "Every sale, refunds and kitchen status", g_stock: "Menu & stock",
+  st_new: "New", st_prep: "Preparing", st_ready: "Ready", st_done: "Served", k_start: "Start", k_ready: "Ready", k_serve: "Served", t_here: "Dine in", t_away: "Takeaway", t_deliv: "Delivery",
+  table: "Table", note: "Note", void: "Refund", voided: "Refunded", void_reason: "Reason", void_confirm: "The sale stays in history marked as refunded, leaves the reports, and its ingredients go back to stock.",
+  v_mistake: "Entered by mistake", v_return: "Customer return", v_quality: "Quality issue", v_other: "Other", zreport: "Z-report", z_title: "End-of-day report", z_refunds: "Refunds", z_disc: "Discounts",
+  activity: "Activity log", activity_s: "Refunds, price changes, team and settings", act_void: "Refund", act_price: "Price change", act_item_new: "New item", act_delete: "Deleted", act_settings: "Settings",
+  act_user_add: "Staff added", act_user_edit: "Staff changed", act_user_del: "Staff removed", act_import: "Data import", logout_all: "Sign out on all devices", logout_all_d: "Ends every session of this account, on every device.",
+  jump: "Search pages, items, ingredients…", kopen: "open tickets", knone: "No open tickets. New sales from the till appear here.", reorder_d: "Reorder draft", all_orders: "All", refunds: "Refunds", e_already: "Already refunded",
+  kitchen_note: "Kitchen sees", sound: "Sound" });
+Object.assign(T.fr, { kds: "Cuisine", sub_kds: "Tickets en direct depuis la caisse, du plus ancien au plus récent", sub_orders: "Toutes les ventes, remboursements et statut cuisine", g_stock: "Menu et stock",
+  st_new: "Nouveau", st_prep: "En préparation", st_ready: "Prêt", st_done: "Servi", k_start: "Lancer", k_ready: "Prêt", k_serve: "Servi", t_here: "Sur place", t_away: "À emporter", t_deliv: "Livraison",
+  table: "Table", note: "Note", void: "Rembourser", voided: "Remboursé", void_reason: "Motif", void_confirm: "La vente reste dans l'historique comme remboursée, sort des rapports et ses ingrédients reviennent en stock.",
+  v_mistake: "Saisie par erreur", v_return: "Retour client", v_quality: "Problème de qualité", v_other: "Autre", zreport: "Rapport Z", z_title: "Rapport de fin de journée", z_refunds: "Remboursements", z_disc: "Remises",
+  activity: "Journal d'activité", activity_s: "Remboursements, changements de prix, équipe et paramètres", act_void: "Remboursement", act_price: "Changement de prix", act_item_new: "Nouveau produit", act_delete: "Supprimé", act_settings: "Paramètres",
+  act_user_add: "Employé ajouté", act_user_edit: "Employé modifié", act_user_del: "Employé retiré", act_import: "Import de données", logout_all: "Se déconnecter partout", logout_all_d: "Ferme toutes les sessions de ce compte, sur tous les appareils.",
+  jump: "Rechercher pages, produits, ingrédients…", kopen: "tickets ouverts", knone: "Aucun ticket ouvert. Les nouvelles ventes de la caisse apparaissent ici.", reorder_d: "Brouillon de commande", all_orders: "Tout", refunds: "Remboursements", e_already: "Déjà remboursé",
+  kitchen_note: "Pour la cuisine", sound: "Son" });
+Object.assign(T.ka, { kds: "სამზარეულო", sub_kds: "შეკვეთები სალაროდან პირდაპირ, ჯერ ძველი", sub_orders: "ყველა გაყიდვა, დაბრუნება და სამზარეულოს სტატუსი", g_stock: "მენიუ და საწყობი",
+  st_new: "ახალი", st_prep: "მზადდება", st_ready: "მზადაა", st_done: "გაცემული", k_start: "დაწყება", k_ready: "მზადაა", k_serve: "გაცემა", t_here: "ადგილზე", t_away: "წასაღები", t_deliv: "მიტანა",
+  table: "მაგიდა", note: "შენიშვნა", void: "დაბრუნება", voided: "დაბრუნებული", void_reason: "მიზეზი", void_confirm: "გაყიდვა ისტორიაში დარჩება როგორც დაბრუნებული, ანგარიშებიდან ამოვა და ინგრედიენტები საწყობში დაბრუნდება.",
+  v_mistake: "შეცდომით გატარდა", v_return: "კლიენტმა დააბრუნა", v_quality: "ხარისხის პრობლემა", v_other: "სხვა", zreport: "Z-ანგარიში", z_title: "დღის დახურვის ანგარიში", z_refunds: "დაბრუნებები", z_disc: "ფასდაკლებები",
+  activity: "ქმედებების ჟურნალი", activity_s: "დაბრუნებები, ფასის ცვლილება, გუნდი და პარამეტრები", act_void: "დაბრუნება", act_price: "ფასის ცვლილება", act_item_new: "ახალი პროდუქტი", act_delete: "წაიშალა", act_settings: "პარამეტრები",
+  act_user_add: "თანამშრომელი დაემატა", act_user_edit: "თანამშრომელი შეიცვალა", act_user_del: "თანამშრომელი წაიშალა", act_import: "მონაცემების იმპორტი", logout_all: "ყველა მოწყობილობიდან გასვლა", logout_all_d: "დახურავს ამ ანგარიშის ყველა სესიას ყველა მოწყობილობაზე.",
+  jump: "მოძებნე გვერდი, პროდუქტი, ინგრედიენტი…", kopen: "ღია შეკვეთა", knone: "ღია შეკვეთა არ არის. სალაროს ახალი გაყიდვები აქ გამოჩნდება.", reorder_d: "შეკვეთის მონახაზი", all_orders: "ყველა", refunds: "დაბრუნებები", e_already: "უკვე დაბრუნებულია",
+  kitchen_note: "სამზარეულოსთვის", sound: "ხმა" });
 
 /* ============ state ============ */
 const KEY = "ghostdesk-food-v1";
@@ -291,7 +370,7 @@ const pct = (n, d = 1) => (isFinite(n) ? fmt(n * 100, d) : "–") + "%";
 let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Storage full — export a backup", "var(--red)"); } }, 120); };
 
 /* ============ cloud ============ */
-const API = "https://ghostdesk-api.midnightghost.workers.dev", TOKK = KEY + "-token", MODEK = KEY + "-mode";
+const API = (location.hostname === "localhost" && localStorage.getItem("ghostdesk-api")) || "https://ghostdesk-api.midnightghost.workers.dev", TOKK = KEY + "-token", MODEK = KEY + "-mode";
 let CLOUD = false, ME = null, lastSync = 0, syncTimer = null;
 const errMsg = e => T[LANG]["e_" + e.code] || T.en["e_" + e.code] || t("e_server");
 async function api(path, method = "GET", body) {
@@ -305,19 +384,53 @@ async function api(path, method = "GET", body) {
   if (!r.ok) throw Object.assign(new Error(j.error || "server"), { code: j.error || "server", status: r.status });
   setOnline(true); return j;
 }
-const COLL = { ing: "ings", item: "items", cat: "cats", purchase: "purchases", waste: "wastes", expense: "expenses" };
+const COLL = { ing: "ings", item: "items", cat: "cats", purchase: "purchases", waste: "wastes", expense: "expenses", log: "logs" };
+const IDR = /^[\w-]{1,40}$/, idv = v => typeof v === "string" && IDR.test(v), DR = /^\d{4}-\d{2}-\d{2}$/, OT = ["here", "away", "deliv"], OS = ["new", "prep", "ready", "done"];
+const N = (v, a = -1e9, b = 1e9) => { const n = +v; return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : 0; };
+const S2 = (v, m = 200) => typeof v === "string" ? v.slice(0, m) : "";
+const NM = n => ({ ka: S2(n?.ka, 80), en: S2(n?.en, 80), fr: S2(n?.fr, 80) });
+const ECATS = ["e_rent", "e_salary", "e_util", "e_mkt", "e_soft", "e_other"], RSN = ["r_spoil", "r_drop", "r_expired", "r_staff", "r_other", "variance"];
+function cleanEnt(type, j) {
+  if (!j || typeof j !== "object") return null; const id = IDR.test(String(j.id)) ? String(j.id) : null; if (!id) return null;
+  const dt = v => DR.test(v) ? v : ds(new Date());
+  switch (type) {
+    case "ing": return { id, name: NM(j.name), unit: ["kg", "l", "pcs"].includes(j.unit) ? j.unit : "kg", cost: N(j.cost, 0), waste: N(j.waste, 0, 90), stock: N(j.stock), min: N(j.min, 0), sup: S2(j.sup, 80) };
+    case "item": return { id, cat: idv(j.cat) ? j.cat : "", em: "", name: NM(j.name), price: N(j.price, 0), pack: N(j.pack, 0), active: j.active !== false,
+      recipe: (Array.isArray(j.recipe) ? j.recipe : []).map(l => l && idv(l.item) ? { item: l.item, qty: N(l.qty, 0) } : l && idv(l.ing) ? { ing: l.ing, qty: N(l.qty, 0) } : null).filter(Boolean) };
+    case "cat": return { id, em: "", name: NM(j.name) };
+    case "expense": return { id, name: S2(j.name, 80), cat: ECATS.includes(j.cat) ? j.cat : "e_other", amount: N(j.amount, 0), period: j.period === "once" ? "once" : "monthly", date: dt(j.date) };
+    case "purchase": return { id, date: dt(j.date), sup: S2(j.sup, 80), inv: S2(j.inv, 60), lines: (Array.isArray(j.lines) ? j.lines : []).filter(l => l && idv(l.ing)).map(l => ({ ing: l.ing, qty: N(l.qty, 0), total: N(l.total, 0) })) };
+    case "waste": return { id, date: dt(j.date), ing: idv(j.ing) ? j.ing : "", qty: N(j.qty, 0), reason: RSN.includes(j.reason) ? j.reason : "r_other", cost: N(j.cost, 0) };
+    case "log": return { id, t: N(j.t, 0, 1e14), by: S2(j.by, 80), role: ["owner", "manager", "cashier"].includes(j.role) ? j.role : "", act: S2(j.act, 40).replace(/\W/g, ""), d: S2(j.d, 200) };
+  }
+  return null;
+}
+function cleanOrd(o) {
+  if (!o || typeof o !== "object") return null; const id = Number.isInteger(o.id) ? o.id : /^L\d{1,9}$/.test(o.id) ? o.id : null; if (id === null) return null;
+  const x = { id, t: N(o.t, 0, 1e14), pay: o.pay === "cash" ? "cash" : "card", disc: N(o.disc, 0, 50), by: S2(o.by, 80), type: OT.includes(o.type) ? o.type : "here", st: OS.includes(o.st) ? o.st : "done",
+    lines: (Array.isArray(o.lines) ? o.lines : []).filter(l => Array.isArray(l) && idv(l[0])).map(([i, q, p, c]) => [i, N(q, 0, 999), N(p, 0), N(c, 0)]) };
+  if (o.table) x.table = S2(o.table, 12); if (o.note) x.note = S2(o.note, 160); if (typeof o.cid === "string" && /^[\w-]{6,40}$/.test(o.cid)) x.cid = o.cid;
+  if (o.pending) x.pending = true; if (o.offline) x.offline = 1; if (o.void && typeof o.void === "object") x.void = { by: S2(o.void.by, 80), t: N(o.void.t, 0, 1e14), reason: S2(o.void.reason, 120) };
+  return x;
+}
+function cleanState(st) {
+  for (const [type, k] of Object.entries(COLL)) st[k] = (Array.isArray(st[k]) ? st[k] : []).map(j => cleanEnt(type, j)).filter(Boolean);
+  st.orders = (Array.isArray(st.orders) ? st.orders : []).map(cleanOrd).filter(Boolean);
+  const c = st.cfg || {}; st.cfg = { name: S2(c.name, 80) || "Ghostdesk", cur: ["EUR", "USD", "GEL"].includes(c.cur) ? c.cur : "EUR", vat: N(c.vat, 0, 40), target: N(c.target, 5, 80) || 33, lang: c.lang };
+  st.counter = N(st.counter, 1, 1e9) || 1001; st.v = 1; return st;
+}
 function merge(ch) {
   if (!ch) return;
   let PN = null;
-  for (const e of ch.ents || []) { const arr = S[COLL[e.type]]; if (!arr) continue;
+  for (const e of ch.ents || []) { const arr = S[COLL[e.type]]; if (!arr) continue; if (!e.deleted) { e.json = cleanEnt(e.type, e.json); if (!e.json) continue; }
     if (CLOUD && e.type === "ing" && !e.deleted && e.json) { PN ||= pendingNeeds(); if (PN[e.id]) e.json.stock = r3(e.json.stock - PN[e.id]); }
     const i = arr.findIndex(x => x.id === e.id); if (e.deleted) { if (i >= 0) arr.splice(i, 1); } else if (i >= 0) arr[i] = e.json; else arr.push(e.json); }
-  let added = false; for (const o of ch.orders || []) { if (o.cid) { const k = S.orders.findIndex(x => x.pending && x.cid === o.cid); if (k >= 0) S.orders.splice(k, 1); }
-    if (!S.orders.some(x => x.id === o.id)) { S.orders.push(o); added = true; } }
+  let added = false; for (const o0 of ch.orders || []) { const o = cleanOrd(o0); if (!o) continue; if (o.cid) { const k = S.orders.findIndex(x => x.pending && x.cid === o.cid); if (k >= 0) S.orders.splice(k, 1); }
+    const i = S.orders.findIndex(x => x.id === o.id); if (i >= 0) S.orders[i] = o; else { S.orders.push(o); added = true; } }
   if (added) S.orders.sort((a, b) => a.t - b.t);
-  if (ch.cfg) S.cfg = { ...ch.cfg }; if (ch.counter) S.counter = ch.counter;
+  if (ch.cfg) S.cfg = cleanState({ cfg: ch.cfg }).cfg; if (ch.counter) S.counter = N(ch.counter, 1, 1e9);
 }
-function fromState(st) { S = { v: 1, cfg: { ...st.cfg }, cats: [], ings: [], items: [], purchases: [], wastes: [], expenses: [], orders: st.orders || [], counter: st.counter }; merge({ ents: st.ents }); }
+function fromState(st) { S = cleanState({ cfg: st.cfg, orders: st.orders, counter: st.counter }); merge({ ents: st.ents }); }
 let ONLINE = true;
 function setOnline(on) { ONLINE = on; badge(); }
 function badge() { const el = $("#sync"); if (!el || !CLOUD) return; const q = queue().length; el.hidden = false; el.classList.toggle("off", !ONLINE || q > 0);
@@ -334,7 +447,7 @@ async function flush() {
   if (!CLOUD || flushing) return; const q = queue(); if (!q.length) return; flushing = true; let sent = 0;
   try {
     for (const item of q) {
-      try { const r = await api("/orders", "POST", { lines: item.lines, pay: item.pay, disc: item.disc, cid: item.cid, t: item.t });
+      try { const r = await api("/orders", "POST", { lines: item.lines, pay: item.pay, disc: item.disc, cid: item.cid, t: item.t, type: item.type, table: item.table, note: item.note });
         setQueue(queue().filter(x => x.cid !== item.cid)); merge({ ents: r.changes?.ents || [], orders: [r.order] }); if (r.counter) S.counter = Math.max(S.counter, r.counter); sent++; }
       catch (e) { if (e.code === "net" || e.status === 401 || e.status >= 500) break; setQueue(queue().map(x => x.cid === item.cid ? { ...x, err: e.code } : x)); }
     }
@@ -354,9 +467,10 @@ async function sync() {
   if (queue().length) await flush();
   try { const ch = await api("/changes?since=" + lastSync); if (!CLOUD) return; lastSync = ch.now; cacheState();
     const busyUI = $("#drawer").classList.contains("open") || $("#dlg").open || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName);
-    const changed = ch.ents.length || ch.orders.some(o => !S.orders.some(x => x.id === o.id)) || ch.cfg; merge(ch); if (changed && !busyUI && page !== "team") rerender(); } catch (_) {}
+    const changed = ch.ents.length || ch.orders.some(o => { const x = S.orders.find(y => y.id === o.id), c = cleanOrd(o); return !x || JSON.stringify(x) !== JSON.stringify(c); }) || ch.cfg; merge(ch); if (changed && !busyUI && page !== "team") rerender(); } catch (_) {}
 }
-function startSync() { clearInterval(syncTimer); syncTimer = setInterval(sync, 8000); }
+let syncTick = 0;
+function startSync() { clearInterval(syncTimer); syncTimer = setInterval(() => { if (page === "kds" || ++syncTick % 2 === 0) sync(); }, 4000); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
 async function signOut(expired) {
   if (!expired && queue().length && !confirm(t("pend_out"))) return;
@@ -369,7 +483,7 @@ async function enterCloud() {
   $("#authv").hidden = true; startSync(); go(location.hash.slice(1) || (role === "cashier" ? "pos" : "dash")); setOnline(true); cacheState(true); flush();
 }
 function enterDemo(r = "owner", fresh = false) {
-  localStorage.setItem(MODEK, "demo"); CLOUD = false; ME = null; clearInterval(syncTimer);
+  cart = {}; localStorage.setItem(MODEK, "demo"); CLOUD = false; ME = null; clearInterval(syncTimer);
   if (fresh) { demo(); save(); } else load();
   role = ROLE[r] ? r : "owner"; localStorage.setItem(KEY + "-role", role);
   $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + (role === "cashier" ? "pos" : "dash"));
@@ -379,7 +493,7 @@ function enterOffline() {
   let c = null; const tok = localStorage.getItem(TOKK); if (!tok) return false;
   for (const k of Object.keys(localStorage)) if (k.startsWith(KEY + "-cache-")) { try { const x = JSON.parse(localStorage.getItem(k)); if (!c || x.at > c.at) c = x; } catch (_) {} }
   if (!c || !c.S || !c.ME) return false;
-  ME = c.ME; role = ME.role; S = c.S; lastSync = c.lastSync || 0; CLOUD = true;
+  ME = c.ME; role = ME.role; S = cleanState(c.S); lastSync = c.lastSync || 0; CLOUD = true;
   const local = queue().map(q => q.cid); S.orders = S.orders.filter(o => !o.pending || local.includes(o.cid));
   $("#authv").hidden = true; startSync(); go(location.hash.slice(1) || (role === "cashier" ? "pos" : "dash")); setOnline(false); toast(t("off_boot"), "var(--amber)");
   return true;
@@ -395,14 +509,14 @@ let AC = {};
 function showAuth(mode = "login", step = "email") {
   const v = $("#authv"); v.hidden = false; document.documentElement.lang = LANG; clearInterval(AC.timer);
   const logo = $(".brand svg").outerHTML.replace("<svg", '<svg width="30" height="30"');
-  const head = `<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:10px;align-items:center;font-weight:700">${logo} Ghostdesk</div><div class="seg" id="alang">${[["ka", "ქარ"], ["en", "EN"], ["fr", "FR"]].map(([l, n]) => `<button data-l="${l}" class="${LANG === l ? "on" : ""}">${n}</button>`).join("")}</div></div>
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:10px;align-items:center;font-weight:700">${logo} Ghostdesk</div><div class="seg" id="alang">${[["en", "EN"], ["fr", "FR"], ["ka", "ქარ"]].map(([l, n]) => `<button data-l="${l}" class="${LANG === l ? "on" : ""}">${n}</button>`).join("")}</div></div>
     <p class="sub" style="margin-top:12px">${L("სალარო, თვითღირებულება, საწყობი და ანალიტიკა სწრაფი კვებისთვის", "POS, recipe costing, inventory and analytics for fast food", "Caisse, coût de revient, stock et analyses pour la restauration rapide")}</p>`;
   const demoBlock = step === "email" ? `<button class="demobtn" data-demo="owner"><b>${t("demo_btn")}</b><small>${t("demo_sub")}</small></button>
     <div class="demoroles">${["owner", "manager", "cashier"].map(r => `<button data-demo="${r}">${t(r)}<small>${t("r_" + r + "_d")}</small></button>`).join("")}</div><div class="orline">${t("or_acc")}</div>` : "";
   const body = step === "email"
     ? `<h2>${mode === "login" ? t("signin") : t("signup")}</h2><form id="af" novalidate>${mode === "signup" ? `<label class="f">${t("restname")}<input class="in" name="org" required maxlength="80" autocomplete="organization" value="${esc(AC.org || "")}"></label><label class="f">${t("yourname")}<input class="in" name="name" required maxlength="80" autocomplete="name" value="${esc(AC.name || "")}"></label>` : ""}
       <label class="f">${t("email")}<input class="in" name="email" type="email" required autocomplete="email" inputmode="email" value="${esc(AC.email || "")}"></label>
-      ${mode === "signup" ? `<div class="fr"><label class="f">${t("currency")}<select class="in" name="cur">${["GEL", "EUR", "USD"].map(c => `<option ${c === (AC.cur || (LANG === "fr" ? "EUR" : "GEL")) ? "selected" : ""}>${c}</option>`).join("")}</select></label><label class="f">${t("vatrate")}<input class="in num" name="vat" type="number" value="${AC.vat ?? (LANG === "fr" ? 10 : 18)}" min="0" max="40" step="0.5"></label></div>
+      ${mode === "signup" ? `<div class="fr"><label class="f">${t("currency")}<select class="in" name="cur">${["EUR", "USD", "GEL"].map(c => `<option ${c === (AC.cur || (LANG === "ka" ? "GEL" : "EUR")) ? "selected" : ""}>${c}</option>`).join("")}</select></label><label class="f">${t("vatrate")}<input class="in num" name="vat" type="number" value="${AC.vat ?? (LANG === "ka" ? 18 : 10)}" min="0" max="40" step="0.5"></label></div>
       <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#cfcce4"><input type="checkbox" name="demo" ${AC.demo ? "checked" : ""}> ${t("startdemo")}</label>` : ""}
       <p class="err" id="aerr"></p><button class="btn lg" id="ago">${t("send_code")}</button><p class="note">${t("code_how")}</p></form>
       <div class="alt">${mode === "login" ? `${t("nouser")} <button data-m="signup">${t("signup")}</button>` : `${t("haveuser")} <button data-m="login">${t("signin")}</button>`}</div>`
@@ -410,7 +524,15 @@ function showAuth(mode = "login", step = "email") {
       <input class="in codein" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="${t("code_title")}">
       <p class="err" id="aerr"></p><button class="btn lg" id="ago">${mode === "login" ? t("signin") : t("signup")}</button></form><p class="note" style="margin-top:10px">${t("code_note")}</p>
       <div class="alt"><button id="resend" disabled></button> · <button id="chg">${t("change_email")}</button></div>`;
-  v.innerHTML = `<div class="authbox">${head}${demoBlock}${body}<p class="demo" style="margin-top:12px">${t("madeby")} <a href="https://midnightghost.shop" target="_blank" rel="noopener">Midnight Ghost Studio</a></p></div>`;
+  const feats = [[L("რეალური თვითღირებულება", "Real food cost", "Vrai coût matière"), L("რეცეპტი გრამამდე, დანაკარგით", "Recipes costed to the gram, waste included", "Recettes au gramme, pertes comprises")],
+    [L("საწყობი თავისით ითვლის", "Stock that counts itself", "Stock automatique"), L("ყოველი გაყიდვა ჩამოწერს ინგრედიენტებს", "Every sale deducts its ingredients", "Chaque vente déduit ses ingrédients")],
+    [L("სამზარეულოს ეკრანი", "Kitchen display", "Écran cuisine"), L("შეკვეთები სალაროდან წამებში", "Tickets from the till in seconds", "Tickets de la caisse en quelques secondes")],
+    [L("ინტერნეტის გარეშეც", "Works offline", "Fonctionne hors ligne"), L("გაყიდვა არ ჩერდება", "The till never stops", "La caisse ne s'arrête jamais")]];
+  const hero = `<section class="ahero" aria-hidden="true"><p class="akick">Ghostdesk · ${L("რესტორნის სისტემა", "Restaurant OS", "Logiciel de restaurant")}</p><h1>${L("ყველა ციფრი, <em>ერთ ეკრანზე.</em>", "Every number, <em>one screen.</em>", "Tous vos chiffres, <em>un seul écran.</em>")}</h1>
+    <div class="amock"><div class="amk"><small>${t("revenue")}</small><b>€38,779</b><i class="up">▲ 4.2%</i></div><div class="amk"><small>${t("foodcost")}</small><b>29.8%</b><i class="up">${t("target_hit")}</i></div><div class="amk"><small>${t("netprofit")}</small><b>€9,412</b><i class="up">▲ 6.1%</i></div>
+      <svg viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7cff" stop-opacity=".45"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></linearGradient></defs><path d="M0,52 L25,44 L50,48 L75,34 L100,38 L125,26 L150,31 L175,20 L200,25 L225,14 L250,18 L275,8 L300,11 L300,70 L0,70Z" fill="url(#ag)"/><path d="M0,52 L25,44 L50,48 L75,34 L100,38 L125,26 L150,31 L175,20 L200,25 L225,14 L250,18 L275,8 L300,11" fill="none" stroke="#b3a8ff" stroke-width="2"/></svg></div>
+    <ul class="afeat">${feats.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join("")}</ul><p class="atrust">${L("Cloudflare-ის სერვერები · მონაცემები ევროპაში · შესვლა ერთჯერადი კოდით", "Cloudflare edge servers · data stored in Europe · one-time code sign-in", "Serveurs Cloudflare · données en Europe · connexion par code à usage unique")}</p></section>`;
+  v.innerHTML = `<div class="awrap">${hero}<div class="authbox">${head}${demoBlock}${body}<p class="demo" style="margin-top:12px">${t("madeby")} <a href="https://midnightghost.shop" target="_blank" rel="noopener">Midnight Ghost Studio</a></p></div></div>`;
   $("#alang", v).onclick = e => { const b = e.target.closest("button"); if (!b) return; LANG = b.dataset.l; localStorage.setItem(KEY + "-lang", LANG); showAuth(mode, step); };
   $$("[data-demo]", v).forEach(b => b.onclick = () => enterDemo(b.dataset.demo, true));
   const err = $("#aerr", v), btn = $("#ago", v);
@@ -506,7 +628,7 @@ function demo() {
   ];
   const FRN = {"ing": {"bun": "Pain burger", "beef": "Bœuf haché", "ched": "Tranche de cheddar", "lett": "Salade", "tom": "Tomate", "oni": "Oignon", "pick": "Cornichons", "bsauce": "Sauce burger", "fries": "Frites surgelées", "oil": "Huile de friture", "chick": "Haut de cuisse de poulet", "lav": "Lavash", "gsauce": "Sauce à l'ail", "cab": "Chou", "cuc": "Concombre", "saus": "Saucisse", "hbun": "Pain hot-dog", "ketch": "Ketchup", "must": "Moutarde", "cola": "Cola 33 cl", "lem": "Limonade 50 cl", "imer": "Fromage imeruli", "flour": "Farine", "egg": "Œuf", "butter": "Beurre", "ice": "Glace", "coffee": "Café en grains", "milk": "Lait", "cup": "Gobelet / boîte carton", "box": "Boîte burger", "bag": "Sac papier", "salt": "Sel"}, "cat": {"burg": "Burgers", "wrap": "Wraps & hot-dogs", "side": "Accompagnements", "bake": "Boulangerie", "drink": "Boissons", "dess": "Desserts", "combo": "Menus"}, "item": {"classic": "Burger classique", "double": "Double cheeseburger", "chickb": "Burger au poulet", "shaw": "Shawarma poulet", "shawxl": "Shawarma XL", "hotdog": "Hot-dog", "friesm": "Frites M", "friesl": "Frites L", "imeruli": "Khatchapouri imeruli", "colaI": "Cola 33 cl", "lemI": "Limonade 50 cl", "coffee": "Latte", "iceI": "Glace", "combo1": "Menu : burger + frites + cola", "combo2": "Menu : shawarma + limonade"}};
   ings.forEach(g => g.name.fr = FRN.ing[g.id]); cats.forEach(c => c.name.fr = FRN.cat[c.id]); items.forEach(i => i.name.fr = FRN.item[i.id]);
-  S = { v: 1, cfg: { name: L("Ghost Burger · ვაკე", "Ghost Burger · Vake", "Ghost Burger · Nice"), cur: LANG === "fr" ? "EUR" : "GEL", vat: LANG === "fr" ? 10 : 18, target: 33, lang: LANG }, cats, ings, items, orders: [], purchases: [], wastes: [], expenses: [], counter: 1001 };
+  S = { v: 1, logs: [], cfg: { name: L("Ghost Burger · ვაკე", "Ghost Burger · Nice", "Ghost Burger · Nice"), cur: LANG === "ka" ? "GEL" : "EUR", vat: LANG === "ka" ? 18 : 10, target: 33, lang: LANG }, cats, ings, items, orders: [], purchases: [], wastes: [], expenses: [], counter: 1001 };
   const pop = { classic: 18, double: 9, chickb: 7, shaw: 20, shawxl: 6, hotdog: 8, friesm: 16, friesl: 9, imeruli: 7, colaI: 17, lemI: 9, coffee: 6, iceI: 5, combo1: 12, combo2: 7 };
   const keys = Object.keys(pop), totalW = keys.reduce((a, k) => a + pop[k], 0);
   const pick = () => { let r = rnd() * totalW; for (const k of keys) { r -= pop[k]; if (r <= 0) return k; } return keys[0]; };
@@ -526,19 +648,26 @@ function demo() {
       S.orders.push({ id: 0, t: tm.getTime(), pay: rnd() < .68 ? "card" : "cash", disc: rnd() < .06 ? 10 : 0, lines: Object.entries(lines).map(([id, q]) => [id, q, items.find(x => x.id === id).price, costs[id]]), by: "demo" });
     }
   }
+  [[13, "ready", "here", "4", ["classic", "friesm", "colaI"], ""], [9, "prep", "away", "", ["shaw", "lemI"], L("ხახვის გარეშე", "No onions", "Sans oignon")], [5, "new", "here", "7", ["double", "friesl", "coffee"], ""], [2, "new", "deliv", "", ["combo1", "iceI"], L("კარზე დარეკეთ", "Ring the bell", "Sonnez à la porte")]]
+    .forEach(([m, st, type, table, ids, note]) => S.orders.push({ id: 0, t: now.getTime() - m * 60e3, pay: "card", disc: 0, lines: ids.map(id => [id, 1, items.find(x => x.id === id).price, costs[id]]), by: "demo", st, type, ...(table ? { table } : {}), ...(note ? { note } : {}) }));
   S.orders.sort((a, b) => a.t - b.t).forEach(o => o.id = S.counter++);
+  S.logs = [{ id: uid("l"), t: now.getTime() - 3 * 3600e3, by: WHO.manager[LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1], role: "manager", act: "price", d: `${L("ქათმის შაურმა", "Chicken shawarma", "Shawarma poulet")} · 11.5 → 12` },
+    { id: uid("l"), t: now.getTime() - 26 * 3600e3, by: WHO.owner[LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1], role: "owner", act: "void", d: `#${S.counter - 140} · 16 · ${L("შეცდომით გატარდა", "Entered by mistake", "Saisie par erreur")}` },
+    { id: uid("l"), t: now.getTime() - 50 * 3600e3, by: WHO.owner[LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1], role: "owner", act: "user_add", d: `${WHO.cashier[LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1]} · cashier` }];
+  const vo = S.orders[S.orders.length - 140]; if (vo) { vo.void = { by: S.logs[1].by, t: S.logs[1].t, reason: L("შეცდომით გატარდა", "Entered by mistake", "Saisie par erreur") }; }
+  S = cleanState(S);
   const P = (d, sup, inv, lines) => ({ id: uid("p"), date: ds(addDays(now, -d)), sup, inv, lines: lines.map(([ing, qty, total]) => ({ ing, qty, total })) });
   S.purchases = [P(1, "Meat House", "MH-2291", [["beef", 20, 440], ["chick", 25, 325], ["saus", 100, 90]]), P(2, "Green Market", "GM-0812", [["tom", 15, 75], ["oni", 10, 25], ["lett", 5, 40], ["cab", 10, 20], ["cuc", 8, 32]]),
     P(4, "Lomi Bakery", "LB-551", [["bun", 300, 180], ["lav", 200, 160], ["hbun", 150, 67.5]]), P(6, "Frost Foods", "FF-7731", [["fries", 80, 480], ["oil", 40, 280]]), P(9, "Drinks GE", "DG-118", [["cola", 240, 288], ["lem", 144, 216]]),
     P(16, "Meat House", "MH-2240", [["beef", 22, 484], ["chick", 28, 364]]), P(23, "Dairy Pro", "DP-091", [["ched", 400, 200], ["imer", 15, 240], ["egg", 180, 63], ["milk", 30, 105]])];
   const W = (d, ing, qty, reason) => ({ id: uid("w"), date: ds(addDays(now, -d)), ing, qty, reason, cost: r2(effCost(ings.find(g => g.id === ing)) * qty) });
   S.wastes = [W(0, "tom", .8, "r_spoil"), W(1, "lett", .5, "r_spoil"), W(2, "fries", 1.2, "r_drop"), W(3, "bun", 12, "r_expired"), W(5, "beef", .6, "r_staff"), W(8, "milk", 2, "r_expired"), W(14, "chick", 1.1, "r_spoil"), W(19, "lav", 8, "r_expired")];
-  const FRE = { e_rent: "Loyer · Vaké", e_salary: "Salaires (6 employés)", e_util: "Électricité, gaz, eau", e_mkt: "Publicité Instagram", e_soft: "Caisse et comptabilité", e_other: "Réparation de la friteuse" };
+  const FRE = { e_rent: "Loyer · Vieux-Nice", e_salary: "Salaires (6 employés)", e_util: "Électricité, gaz, eau", e_mkt: "Publicité Instagram", e_soft: "Caisse et comptabilité", e_other: "Réparation de la friteuse" };
   const E = (cat, ka, en, amount, period, d = 40) => ({ id: uid("e"), cat, name: L(ka, en, FRE[cat]), amount, period, date: ds(addDays(now, -d)) });
-  S.expenses = [E("e_rent", "იჯარა · ვაკე", "Rent · Vake", 4200, "monthly"), E("e_salary", "ხელფასები (6 თანამშრომელი)", "Salaries (6 staff)", 11400, "monthly"), E("e_util", "დენი, გაზი, წყალი", "Power, gas, water", 1350, "monthly"),
+  S.expenses = [E("e_rent", "იჯარა · ვაკე", "Rent · Old Town", 4200, "monthly"), E("e_salary", "ხელფასები (6 თანამშრომელი)", "Salaries (6 staff)", 11400, "monthly"), E("e_util", "დენი, გაზი, წყალი", "Power, gas, water", 1350, "monthly"),
     E("e_mkt", "Instagram რეკლამა", "Instagram ads", 700, "monthly"), E("e_soft", "POS და ბუღალტერია", "POS and accounting", 120, "monthly"), E("e_other", "ფრიტიურის შეკეთება", "Fryer repair", 380, "once", 12)];
 }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && s.items) { S = s; return; } } catch (e) {} demo(); save(); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && s.items) { S = cleanState(s); return; } } catch (e) {} demo(); save(); }
 
 /* ============ analytics ============ */
 const DAYMS = 864e5;
@@ -553,7 +682,7 @@ function range(key) {
 }
 const orderTotal = o => o.lines.reduce((a, [, q, p]) => a + q * p, 0) * (1 - o.disc / 100);
 function stats(a, b) {
-  const o = S.orders.filter(x => x.t >= +a && x.t <= +b);
+  const o = S.orders.filter(x => !x.void && x.t >= +a && x.t <= +b);
   let gross = 0, cogs = 0, cash = 0, card = 0; const per = {}, byDay = {}, byCat = {}, heat = Array.from({ length: 7 }, () => Array(24).fill(0));
   for (const x of o) {
     const f = 1 - x.disc / 100; let g = 0, c = 0;
@@ -590,17 +719,19 @@ const IC = {
   dash: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>', pos: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h4"/>', menu: '<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/>',
   stock: '<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>', purchases: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>', waste: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   expenses: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', reports: '<path d="M3 21h18M5 17V10M10 17V6M15 17v-5M20 17V8"/>', settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
-  shift: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>',
+  shift: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', kds: '<path d="M7 14a4 4 0 1 1 1.6-7.7A4.5 4.5 0 0 1 15.4 6 4 4 0 1 1 17 14v6H7z"/><path d="M7 17h10"/>',
+  orders: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"/>', team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>',
 };
 const XI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', SI = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--mute);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const catColor = id => PAL[Math.max(0, S.cats.findIndex(c => c.id === id)) % PAL.length];
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-const ROLE = { owner: ["dash", "pos", "menu", "stock", "purchases", "waste", "expenses", "reports", "team", "settings"], manager: ["dash", "pos", "menu", "stock", "purchases", "waste"], cashier: ["pos", "shift"] };
-const NAVG = [["g_ops", ["dash", "pos", "shift", "menu", "stock", "purchases", "waste"]], ["g_money", ["expenses", "reports"]], ["g_sys", ["team", "settings"]]];
-const WHO = { owner: ["ნიკა ბერიძე", "Nika Beridze"], manager: ["ანა გელაშვილი", "Ana Gelashvili"], cashier: ["ლუკა მამულაშვილი", "Luka Mamulashvili"] };
+const ROLE = { owner: ["dash", "pos", "kds", "orders", "menu", "stock", "purchases", "waste", "expenses", "reports", "team", "settings"], manager: ["dash", "pos", "kds", "orders", "menu", "stock", "purchases", "waste"], cashier: ["pos", "kds", "shift"] };
+const NAVG = [["g_ops", ["dash", "pos", "kds", "orders", "shift"]], ["g_stock", ["menu", "stock", "purchases", "waste"]], ["g_money", ["expenses", "reports"]], ["g_sys", ["team", "settings"]]];
+const WHO = { owner: ["ნიკა ბერიძე", "Alex Morgan", "Camille Laurent"], manager: ["ანა გელაშვილი", "Sam Rivera", "Julie Martin"], cashier: ["ლუკა მამულაშვილი", "Leo Bennett", "Hugo Bernard"] };
+const who = () => CLOUD ? ME.name : WHO[role][LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1];
 let role = localStorage.getItem(KEY + "-role") || "owner", page = "dash", per = "d30";
 if (!ROLE[role]) role = "owner";
-function toast(m, c = "var(--green)") { const x = document.createElement("div"); x.className = "toast"; x.innerHTML = `<i style="background:${c}"></i><span>${m}</span>`; $("#toasts").append(x); setTimeout(() => { x.style.transition = "opacity .4s"; x.style.opacity = 0; setTimeout(() => x.remove(), 400); }, 2600); }
+function toast(m, c = "var(--green)") { const x = document.createElement("div"); x.className = "toast"; x.innerHTML = `<i style="background:${c}"></i><span></span>`; x.lastChild.textContent = m; $("#toasts").append(x); setTimeout(() => { x.style.transition = "opacity .4s"; x.style.opacity = 0; setTimeout(() => x.remove(), 400); }, 2600); }
 const nm = o => o ? (o.name?.[LANG] || (LANG === "ka" ? o.name?.ka || o.name?.en : o.name?.en || o.name?.ka) || o.name?.fr || "?") : "?";
 const catOf = id => S.cats.find(c => c.id === id);
 
@@ -618,12 +749,12 @@ function shell() {
     $("#dexit").onclick = () => { localStorage.removeItem(MODEK); showAuth("login"); }; }
   $("#roles").hidden = true;
   $("#roles").innerHTML = CLOUD ? "" : ["owner", "manager", "cashier"].map(r => `<button data-r="${r}" class="${r === role ? "on" : ""}">${t(r)}</button>`).join("");
-  const w = CLOUD ? ME.name : WHO[role][LANG === "ka" ? 0 : 1];
+  const w = who();
   $("#me").innerHTML = `<span class="av">${esc(w.split(" ").map(s => s[0]).join("").slice(0, 2))}</span><div style="min-width:0;flex:1"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(w)}</b><small>${t(role)}${CLOUD ? "" : " · " + t("demo_short")}</small></div>${CLOUD ? `<button class="btn sm g" id="so">${t("signout")}</button>` : ""}`;
   if (CLOUD) $("#so").onclick = () => signOut();
   $$("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
 }
-const SUB = { dash: "sub_dash", pos: "sub_pos", menu: "sub_menu", stock: "sub_stock", purchases: "sub_pur", waste: "sub_waste", expenses: "sub_exp", reports: "sub_rep", settings: "sub_set", shift: "sub_shift", team: "sub_team" };
+const SUB = { kds: "sub_kds", orders: "sub_orders", dash: "sub_dash", pos: "sub_pos", menu: "sub_menu", stock: "sub_stock", purchases: "sub_pur", waste: "sub_waste", expenses: "sub_exp", reports: "sub_rep", settings: "sub_set", shift: "sub_shift", team: "sub_team" };
 function go(p) {
   if (!ROLE[role].includes(p)) p = ROLE[role][0];
   page = p; closeDrawer(); document.body.classList.remove("nav");
@@ -637,6 +768,7 @@ const rerender = () => { const y = scrollY; go(page); scrollTo(0, y); };
 addEventListener("hashchange", () => { go(location.hash.slice(1) || "dash"); scrollTo({ top: 0 }); });
 $("#roles").onclick = e => { const b = e.target.closest("button[data-r]"); if (!b) return; role = b.dataset.r; localStorage.setItem(KEY + "-role", role); go(ROLE[role].includes(page) ? page : ROLE[role][0]); };
 $("#burger").onclick = () => document.body.classList.add("nav");
+$("#ckbtn").onclick = () => { document.body.classList.remove("nav"); palette(); };
 $("#scrim").onclick = () => { document.body.classList.remove("nav"); closeDrawer(); };
 function periodSeg(cb) {
   $("#topR").innerHTML = `<div class="seg" id="perSeg">${["today", "d7", "d30", "month"].map(k => `<button data-k="${k}" class="${k === per ? "on" : ""}">${t(k)}</button>`).join("")}</div>`;
@@ -696,7 +828,7 @@ VIEWS.dash = function () {
   <div class="grid g21 mt">
     <div class="card"><div class="ch"><div><h3>${t("salescost")}</h3><p class="sub">${t("byday")} · ${days[0]} → ${days[days.length - 1]}</p></div><div class="r legend"><span><i style="background:#8b7cff"></i>${t("sales")}</span><span><i style="background:#f06ba8"></i>${t("cost")}</span></div></div>
       <div id="lc" style="position:relative"></div></div>
-    <div class="card"><div class="ch"><div><h3>${t("lowstock")}</h3><p class="sub">${low.length || ""}</p></div>${ROLE[role].includes("purchases") && low.length ? `<a class="r btn sm g" href="#purchases">${t("reorder")}</a>` : ""}</div>
+    <div class="card"><div class="ch"><div><h3>${t("lowstock")}</h3><p class="sub">${low.length || ""}</p></div>${ROLE[role].includes("purchases") && low.length ? `<button class="r btn sm g" id="reord">${t("reorder")}</button>` : ""}</div>
       ${low.length ? `<div class="scroll"><table class="tbl"><tbody>${low.slice(0, 7).map(g => `<tr><td>${esc(nm(g))}</td><td class="n num">${fmt(g.stock, g.unit === "pcs" ? 0 : 2)} ${g.unit}</td><td class="n"><span class="tag ${stockState(g) === "out" ? "bad" : "warn"}">${t(stockState(g))}</span></td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">${t("allgood")}</p>`}</div>
   </div>
   <div class="grid g2 mt">
@@ -715,14 +847,24 @@ VIEWS.dash = function () {
       <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">${catRows.map(([c, v], i) => `<div><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${esc(nm(catOf(c)))}</span><b class="num">${money(v.rev, 0)}</b></div><div class="bar" style="margin-top:4px"><i style="width:${v.rev / (catRows[0][1].rev || 1) * 100}%;background:${PAL[i % 7]}"></i></div></div>`).join("")}</div></div>
   </div>`;
   lineChart($("#lc"), days, rows, [{ k: "rev", c: "#8b7cff", l: t("sales") }, { k: "cost", c: "#f06ba8", l: t("cost") }]);
+  if ($("#reord")) $("#reord").onclick = reorder;
+  if (days.length > 1) { const sp = [days.map(d => s.byDay[d]?.rev || 0), days.map(d => s.byDay[d]?.n || 0), days.map(d => { const x = s.byDay[d]; return x && x.rev ? x.cost / net(x.rev) * 100 : 0; }), days.map(d => { const x = s.byDay[d]; return x ? net(x.rev) - x.cost : 0; })];
+    $$("#view .g4 .kpi").forEach((el, i) => el.insertAdjacentHTML("beforeend", spark(sp[i], ["#8b7cff", "#4fd1c5", "#f5c451", "#46d68c"][i]))); }
 };
+function spark(v, c) { const W = 120, H = 30, mx = Math.max(...v), mn = Math.min(...v), k = mx - mn || 1, x = i => i * W / Math.max(1, v.length - 1), y = n => H - 3 - (n - mn) / k * (H - 6);
+  const d = v.map((n, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(""), id = "sg" + Math.random().toString(36).slice(2, 7);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`; }
+function reorder() { const low = S.ings.filter(g => stockState(g) !== "ok"); if (!low.length) return; go("purchases");
+  newPurchase(low.map(g => { const q = r3(Math.max(g.min * 2 - Math.max(0, g.stock), g.min || 1)); return { ing: g.id, qty: q, total: r2(q * g.cost) }; })); }
 
 /* ---- POS ---- */
-let cart = {}, posCat = "all", posDisc = 0;
+let cart = {}, posCat = "all", posDisc = 0, posType = "here", posTable = "", posNote = "";
 VIEWS.pos = function () {
   const cats = [{ id: "all", name: { ka: t("all"), en: t("all"), fr: t("all") } }, ...S.cats];
   $("#view").innerHTML = `<div class="pos"><div><div class="cats" id="pcats">${cats.map(c => `<button data-c="${c.id}" class="${c.id === posCat ? "on" : ""}">${c.id === "all" ? "" : `<span class="cdot" style="width:8px;height:8px;border-radius:50%;background:${catColor(c.id)}"></span>`}${esc(nm(c))}</button>`).join("")}</div><div class="tiles" id="tiles"></div></div>
     <div class="card cart"><div class="ch"><div><h3>${t("cart")} <span class="num" id="ono" style="color:var(--mute)">#${S.counter}</span></h3></div><button class="r btn sm g" id="clr">${t("clear")}</button></div>
+    <div class="seg otype" id="otype">${OT.map(k => `<button data-k="${k}" class="${k === posType ? "on" : ""}">${t("t_" + k)}</button>`).join("")}</div>
+    <div class="ometa"><input class="in" id="otable" placeholder="${t("table")}" maxlength="12" inputmode="numeric" value="${esc(posTable)}" ${posType === "here" ? "" : "hidden"}><input class="in" id="onote" placeholder="${t("kitchen_note")}…" maxlength="160" value="${esc(posNote)}"></div>
     <ul class="cl" id="cl"></ul><div id="tots"></div>
     <div class="grid g2" style="margin-top:10px"><button class="btn lg" id="payCard">${t("pay_card")}</button><button class="btn lg g" id="payCash">${t("pay_cash")}</button></div></div></div>
     <div class="mbar hide" id="mbar"><div><small id="mbn"></small><b class="num" id="mbt"></b></div><button class="btn" id="mbgo">${t("cart")} ↓</button></div>`;
@@ -744,27 +886,30 @@ VIEWS.pos = function () {
   $("#tiles").onclick = e => { const b = e.target.closest(".tile"); if (!b) return; cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1; drawTiles(); drawCart(); };
   $("#cl").onclick = e => { const b = e.target.closest("button[data-d]"); if (!b) return; const id = b.dataset.id; cart[id] = Math.max(0, (cart[id] || 0) + +b.dataset.d); if (!cart[id]) delete cart[id]; drawTiles(); drawCart(); };
   $("#tots").onclick = e => { const b = e.target.closest("#disc button"); if (!b) return; posDisc = +b.dataset.d; drawCart(); };
-  $("#clr").onclick = () => { cart = {}; posDisc = 0; drawTiles(); drawCart(); };
+  $("#clr").onclick = () => { cart = {}; posDisc = 0; posTable = posNote = ""; $("#otable").value = $("#onote").value = ""; drawTiles(); drawCart(); };
+  $("#otype").onclick = e => { const b = e.target.closest("button"); if (!b) return; posType = b.dataset.k; $$("#otype button").forEach(x => x.classList.toggle("on", x === b)); $("#otable").hidden = posType !== "here"; };
+  $("#otable").oninput = e => posTable = e.target.value; $("#onote").oninput = e => posNote = e.target.value;
   const pay = async method => {
     const ids = Object.keys(cart).filter(k => cart[k] > 0 && ITEM(k)); if (!ids.length) return;
     let o, offline = false;
-    const mk = id => ({ id, t: Date.now(), pay: method, disc: posDisc, lines: ids.map(i => [i, cart[i], ITEM(i).price, r2(itemCost(ITEM(i)))]), by: CLOUD ? ME.name : role });
+    const meta = { type: posType, ...(posType === "here" && posTable.trim() ? { table: posTable.trim().slice(0, 12) } : {}), ...(posNote.trim() ? { note: posNote.trim().slice(0, 160) } : {}) };
+    const mk = id => ({ id, t: Date.now(), pay: method, disc: posDisc, lines: ids.map(i => [i, cart[i], ITEM(i).price, r2(itemCost(ITEM(i)))]), by: who(), st: "new", ...meta });
     if (!CLOUD) { o = mk(S.counter++); ids.forEach(id => deduct(ITEM(id), cart[id])); S.orders.push(o); save(); }
     else {
       const cid = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), lines = ids.map(id => [id, cart[id]]), at = Date.now();
       document.body.classList.add("busy");
       try { if (queue().some(x => !x.err) || !navigator.onLine) throw Object.assign(new Error("net"), { code: "net" });
-        const r = await api("/orders", "POST", { lines, pay: method, disc: posDisc, cid, t: at }); merge(r.changes); if (r.counter) S.counter = r.counter; o = r.order; }
+        const r = await api("/orders", "POST", { lines, pay: method, disc: posDisc, cid, t: at, ...meta }); merge(r.changes); if (r.counter) S.counter = r.counter; o = r.order; }
       catch (e) {
         if (e.code !== "net") { toast(errMsg(e), "var(--red)"); document.body.classList.remove("busy"); return; }
         const n = (+localStorage.getItem(KEY + "-lc") || 0) + 1; localStorage.setItem(KEY + "-lc", n);
         o = { ...mk("L" + n), t: at, cid, pending: true }; offline = true;
-        setQueue([...queue(), { cid, lines, pay: method, disc: posDisc, t: at }]); ids.forEach(id => deduct(ITEM(id), cart[id])); S.orders.push(o);
+        setQueue([...queue(), { cid, lines, pay: method, disc: posDisc, t: at, ...meta }]); ids.forEach(id => deduct(ITEM(id), cart[id])); S.orders.push(o);
       }
       document.body.classList.remove("busy"); cacheState(true);
     }
-    cart = {}; posDisc = 0;
-    receipt(o); drawTiles(); drawCart(); shell(); $("#ono").textContent = "#" + S.counter;
+    cart = {}; posDisc = 0; posTable = posNote = "";
+    receipt(o); $("#otable").value = $("#onote").value = ""; drawTiles(); drawCart(); shell(); $("#ono").textContent = "#" + S.counter;
     offline ? toast(`#${o.id} · ${t("off_saved")}`, "var(--amber)") : toast(`#${o.id} · ${t("paid")} ${money(orderTotal(o))} · ${t("deducted")}`);
     const lowNow = S.ings.filter(g => stockState(g) !== "ok").length; if (lowNow && role !== "cashier") setTimeout(() => toast(`${t("lowstock")}: ${lowNow}`, "var(--amber)"), 400);
   };
@@ -774,23 +919,111 @@ VIEWS.pos = function () {
 };
 function receipt(o) {
   const g = o.lines.reduce((a, [, q, p]) => a + q * p, 0), tot = g * (1 - o.disc / 100);
-  const html = `<div class="receipt"><div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>${new Date(o.t).toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}<br>${t("order")} #${o.id}${o.pending ? ` · ${t("off_tag")}` : ""}</div><hr>
+  const html = `<div class="receipt">${o.void ? `<div class="rvoid">${t("voided")} · ${esc(o.void.reason)}</div>` : ""}<div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>${new Date(o.t).toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}<br>${t("order")} #${esc(o.id)}${o.pending ? ` · ${t("off_tag")}` : ""}<br>${t("t_" + o.type)}${o.table ? ` · ${t("table")} ${esc(o.table)}` : ""}</div><hr>
     ${o.lines.map(([id, q, p]) => `<div class="l"><span>${q} × ${esc(nm(ITEM(id)))}</span><span>${money(q * p)}</span></div>`).join("")}<hr>
     ${o.disc ? `<div class="l"><span>${t("discount")} ${o.disc}%</span><span>−${money(g - tot)}</span></div>` : ""}<div class="l"><span>${t("vat")} ${S.cfg.vat}% (${t("incl")})</span><span>${money(tot - net(tot))}</span></div>
-    <div class="l" style="font-weight:700;font-size:15px"><span>${t("total")}</span><span>${money(tot)}</span></div><div class="l"><span>${t(o.pay)}</span><span>${t("paid")}</span></div><hr><div style="text-align:center">${t("thanks")}</div></div>`;
-  dlg(`<h3>${t("receipt")}</h3>${html}<div class="row"><button class="btn g" id="rp">${t("print")}</button><button class="btn" id="rx">${t("close")}</button></div>`, d => {
-    $("#rx", d).onclick = () => d.close(); $("#rp", d).onclick = () => { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; };
+    <div class="l" style="font-weight:700;font-size:15px"><span>${t("total")}</span><span>${money(tot)}</span></div><div class="l"><span>${t(o.pay)}</span><span>${t("paid")}</span></div>${o.note ? `<hr><div>${t("note")}: ${esc(o.note)}</div>` : ""}<hr><div style="text-align:center">${t("thanks")}</div></div>`;
+  const canVoid = role !== "cashier" && !o.void && !o.pending;
+  dlg(`<h3>${t("receipt")}</h3>${html}<div class="row">${canVoid ? `<button class="btn red" id="rv" style="margin-right:auto">${t("void")}</button>` : ""}<button class="btn g" id="rp">${t("print")}</button><button class="btn" id="rx">${t("close")}</button></div>`, d => {
+    $("#rx", d).onclick = () => d.close(); if (canVoid) $("#rv", d).onclick = () => { d.close(); voidOrder(o); }; $("#rp", d).onclick = () => { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; };
   });
 }
 
+/* ---- Kitchen display ---- */
+let kSeen = null, kSound = localStorage.getItem(KEY + "-ksound") !== "0", kTimer = 0;
+const KNEXT = { new: ["prep", "k_start"], prep: ["ready", "k_ready"], ready: ["done", "k_serve"] };
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = 880; g.gain.setValueAtTime(.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(.2, a.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .45); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .5); } catch (_) {} }
+VIEWS.kds = function () {
+  const from = Date.now() - 12 * 3600e3, open = S.orders.filter(o => o.t >= from && !o.void && KNEXT[o.st]);
+  const ids = new Set(open.filter(o => o.st === "new").map(o => String(o.id)));
+  if (kSeen && kSound && [...ids].some(i => !kSeen.has(i))) beep(); kSeen = ids;
+  $("#topR").innerHTML = `<span class="tag vio">${open.length} ${t("kopen")}</span><label class="ksnd"><input type="checkbox" id="ksnd" ${kSound ? "checked" : ""}> ${t("sound")}</label>`;
+  const card = o => { const age = Math.max(0, Math.floor((Date.now() - o.t) / 60000)), nx = KNEXT[o.st];
+    return `<article class="kcard ${age >= 15 ? "late" : age >= 8 ? "warm" : ""}" data-id="${esc(o.id)}"><div class="kh"><b class="num">#${esc(o.id)}</b><span class="tag ${o.type === "here" ? "vio" : o.type === "away" ? "info" : "warn"}">${t("t_" + o.type)}${o.table ? ` · ${esc(o.table)}` : ""}</span><span class="age num">${age}′</span></div>
+      <ul>${o.lines.map(([id, q]) => { const it = ITEM(id), subs = it ? it.recipe.filter(l => l.item).map(l => nm(ITEM(l.item))) : []; return `<li><b class="num">${q}×</b><span>${esc(nm(it))}${subs.length ? `<small>${subs.map(esc).join(" + ")}</small>` : ""}</span></li>`; }).join("")}</ul>
+      ${o.note ? `<p class="knote">${esc(o.note)}</p>` : ""}${o.pending ? `<span class="tag warn">${t("off_tag")}</span>` : `<button class="btn ${o.st === "ready" ? "g" : ""}" data-next="${nx[0]}">${t(nx[1])} →</button>`}</article>`; };
+  $("#view").innerHTML = `<div class="kds">${["new", "prep", "ready"].map(c => { const list = open.filter(o => o.st === c).sort((x, y) => x.t - y.t);
+    return `<section class="kcol k-${c}"><header><i></i><b>${t("st_" + c)}</b><span class="num">${list.length}</span></header><div class="klist">${list.map(card).join("") || `<p class="empty">—</p>`}</div></section>`; }).join("")}</div>${open.length ? "" : `<p class="note" style="text-align:center;margin-top:14px">${t("knone")}</p>`}`;
+  $("#ksnd").onchange = e => { kSound = e.target.checked; localStorage.setItem(KEY + "-ksound", kSound ? "1" : "0"); if (kSound) beep(); };
+  $(".kds").onclick = e => { const b = e.target.closest("[data-next]"); if (!b) return; const o = S.orders.find(x => String(x.id) === b.closest(".kcard").dataset.id); if (o) setStatus(o, b.dataset.next); };
+  clearInterval(kTimer); kTimer = setInterval(() => { if (page !== "kds") return clearInterval(kTimer); if (!$("#dlg").open && !$("#drawer").classList.contains("open")) rerender(); }, 30000);
+};
+function setStatus(o, st) { run(() => { o.st = st; }, "POST", "/orders/status/" + o.id, { st }).then(() => { if (page === "kds") rerender(); }, () => {}); }
+function addLog(act, d) { if (!CLOUD) (S.logs ||= []).push({ id: uid("l"), t: Date.now(), by: who(), role, act, d }); }
+function voidOrder(o) {
+  if (!o || o.void || o.pending || role === "cashier") return;
+  dlg(`<h3>${t("void")} #${esc(o.id)} · ${money(orderTotal(o))}</h3><p class="note">${t("void_confirm")}</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><label class="f">${t("void_reason")}<select class="in" id="vr">${["v_mistake", "v_return", "v_quality", "v_other"].map(r => `<option value="${r}">${t(r)}</option>`).join("")}</select></label><label class="f">${t("note")}<input class="in" id="vn" maxlength="100"></label></div>
+    <div class="row"><button class="btn g" id="vx">${t("cancel")}</button><button class="btn red" id="vok">${t("void")}</button></div>`, d => {
+    $("#vx", d).onclick = () => d.close();
+    $("#vok", d).onclick = () => { const extra = $("#vn", d).value.trim(), reason = (t($("#vr", d).value) + (extra ? " · " + extra : "")).slice(0, 120);
+      run(() => { const back = {}; for (const [id, q] of o.lines) needs(ITEM(id), q, back); for (const id in back) { const g = ING(id); if (g) g.stock = r3(g.stock + back[id]); } o.void = { by: who(), t: Date.now(), reason }; o.st = "done"; addLog("void", `#${o.id} · ${r2(orderTotal(o))} · ${reason}`); },
+        "POST", "/orders/void/" + o.id, { reason }).then(() => { d.close(); toast(`#${o.id} · ${t("voided")}`, "var(--amber)"); rerender(); }, () => {}); };
+  });
+}
+function zreport() {
+  const [a, b] = range("today"), all = S.orders.filter(o => o.t >= +a && o.t <= +b), s = stats(a, b), vo = all.filter(o => o.void);
+  const disc = s.o.reduce((x, o) => x + o.lines.reduce((y, [, q, p]) => y + q * p, 0) * o.disc / 100, 0), byType = {}; s.o.forEach(o => byType[o.type] = (byType[o.type] || 0) + orderTotal(o));
+  const l = (k, v) => `<div class="l"><span>${k}</span><span>${v}</span></div>`;
+  const html = `<div class="receipt"><div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>${t("z_title")}<br>${new Date().toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}</div><hr>
+    ${l(t("orders"), fmt(s.n))}${l(t("grossrev"), money(s.gross))}${l(t("vat") + " " + S.cfg.vat + "%", money(s.vatOut))}${l(t("netrev"), money(s.netRev))}<hr>
+    ${l(t("card"), money(s.card))}${l(t("cash"), money(s.cash))}<hr>${OT.map(k => l(t("t_" + k), money(byType[k] || 0))).join("")}<hr>
+    ${l(t("z_disc"), "−" + money(disc))}${l(t("z_refunds") + " (" + vo.length + ")", "−" + money(vo.reduce((x, o) => x + orderTotal(o), 0)))}<hr>${l(t("cash") + " · " + t("drawer"), money(s.cash))}<hr><div style="text-align:center">${esc(who())}</div></div>`;
+  dlg(`<h3>${t("zreport")}</h3>${html}<div class="row"><button class="btn g" id="zp">${t("print")}</button><button class="btn" id="zx">${t("close")}</button></div>`, d => {
+    $("#zx", d).onclick = () => d.close(); $("#zp", d).onclick = () => { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; }; });
+}
+
+/* ---- Orders (owner, manager) ---- */
+let ordPer = "today", ordQ = "", ordF = "all";
+VIEWS.orders = function () {
+  $("#topR").innerHTML = `<div class="seg" id="oper">${["today", "d7", "d30"].map(k => `<button data-k="${k}" class="${k === ordPer ? "on" : ""}">${t(k)}</button>`).join("")}</div>`;
+  const [a, b] = range(ordPer), all = S.orders.filter(o => o.t >= +a && o.t <= +b), vo = all.filter(o => o.void), live = all.filter(o => !o.void);
+  const rev = live.reduce((x, o) => x + orderTotal(o), 0);
+  $("#view").innerHTML = `<div class="grid g4"><div class="card kpi"><div class="lab">${t("orders")}</div><div class="v num">${fmt(live.length)}</div><small>${t("avgcheck")}: ${money(live.length ? rev / live.length : 0)}</small></div>
+    <div class="card kpi"><div class="lab">${t("revenue")}</div><div class="v num">${money(rev, 0)}</div></div>
+    <div class="card kpi"><div class="lab">${t("refunds")}</div><div class="v num" style="color:${vo.length ? "var(--red)" : "inherit"}">${fmt(vo.length)}</div><small>${money(vo.reduce((x, o) => x + orderTotal(o), 0))}</small></div>
+    <div class="card kpi"><div class="lab">${t("kds")}</div><div class="v num">${fmt(all.filter(o => !o.void && KNEXT[o.st]).length)}</div><small>${t("kopen")}</small></div></div>
+    <div class="card mt"><div class="ch"><label class="search">${SI}<input id="oq" placeholder="# / ${t("item")}" value="${esc(ordQ)}"></label><div class="seg" id="of">${[["all", "all_orders"], ["void", "refunds"]].map(([k, l]) => `<button data-k="${k}" class="${k === ordF ? "on" : ""}">${t(l)}</button>`).join("")}</div></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>${t("time")}</th><th>${t("status")}</th><th>${t("items")}</th><th></th><th class="n">${t("total")}</th><th></th></tr></thead><tbody id="ot"></tbody></table></div></div>`;
+  const draw = () => { const q = ordQ.trim().toLowerCase(), list = all.filter(o => (ordF === "all" || o.void) && (!q || String(o.id).includes(q) || o.lines.some(([id]) => nm(ITEM(id)).toLowerCase().includes(q)))).reverse().slice(0, 300);
+    $("#ot").innerHTML = list.map(o => `<tr class="click${o.void ? " voidrow" : ""}" data-id="${esc(o.id)}"><td class="num"><b>${esc(o.id)}</b></td><td class="num" style="color:var(--mute)">${new Date(o.t).toLocaleString(loc(), ordPer === "today" ? { timeStyle: "short" } : { dateStyle: "short", timeStyle: "short" })}</td>
+      <td>${o.void ? `<span class="tag bad">${t("voided")}</span>` : `<span class="tag ${o.st === "done" ? "mutet" : o.st === "ready" ? "ok" : o.st === "prep" ? "warn" : "info"}">${t("st_" + o.st)}</span>`} <small style="color:var(--mute)">${t("t_" + o.type)}${o.table ? " · " + esc(o.table) : ""}</small></td>
+      <td style="white-space:normal;min-width:200px">${o.lines.map(([id, q]) => q + "× " + esc(nm(ITEM(id)))).join(", ")}</td><td><span class="tag ${o.pay === "card" ? "vio" : "ok"}">${t(o.pay)}</span></td><td class="n num"><b>${money(orderTotal(o))}</b></td>
+      <td>${!o.void && !o.pending ? `<button class="btn sm g" data-v="1">${t("void")}</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="7" class="empty">${t("noresults")}</td></tr>`; };
+  draw();
+  $("#oper").onclick = e => { const bt = e.target.closest("button"); if (!bt) return; ordPer = bt.dataset.k; rerender(); };
+  $("#of").onclick = e => { const bt = e.target.closest("button"); if (!bt) return; ordF = bt.dataset.k; $$("#of button").forEach(x => x.classList.toggle("on", x === bt)); draw(); };
+  $("#oq").oninput = e => { ordQ = e.target.value; draw(); };
+  $("#ot").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (!tr) return; const o = S.orders.find(x => String(x.id) === tr.dataset.id); if (!o) return; if (e.target.closest("[data-v]")) voidOrder(o); else receipt(o); };
+};
+
+/* ---- Command palette (Ctrl/Cmd + K) ---- */
+function palette() {
+  let el = $("#cmdk"); if (!el) { el = document.createElement("dialog"); el.id = "cmdk"; document.body.append(el); }
+  const pages = ROLE[role].map(p => ({ k: "p", id: p, l: t(p), s: t(SUB[p]) }));
+  const items = ROLE[role].includes("menu") ? S.items.map(i => ({ k: "i", id: i.id, l: nm(i), s: `${t("item")} · ${money(i.price)}` })) : role === "cashier" ? S.items.filter(i => i.active).map(i => ({ k: "c", id: i.id, l: nm(i), s: `${t("pos")} · ${money(i.price)}` })) : [];
+  const ings = ROLE[role].includes("stock") ? S.ings.map(g => ({ k: "g", id: g.id, l: nm(g), s: `${t("ingredient")} · ${fmt(g.stock, g.unit === "pcs" ? 0 : 2)} ${g.unit}` })) : [];
+  const all = [...pages, ...items, ...ings]; let sel = 0, res = all.slice(0, 9);
+  el.innerHTML = `<div class="ck"><label class="search ckq">${SI}<input id="ckq" placeholder="${t("jump")}" autocomplete="off"><kbd>Esc</kbd></label><ul id="ckl" role="listbox"></ul></div>`;
+  const draw = () => { $("#ckl", el).innerHTML = res.map((r, i) => `<li role="option" class="${i === sel ? "on" : ""}" data-i="${i}"><span class="ckk ${r.k}">${r.k === "p" ? ico(r.id) : r.k === "g" ? ico("stock") : ico("menu")}</span><span><b>${esc(r.l)}</b><small>${esc(r.s)}</small></span></li>`).join("") || `<li class="empty">${t("noresults")}</li>`; };
+  const pick = r => { el.close(); if (!r) return; if (r.k === "p") go(r.id); if (r.k === "i") { go("menu"); editItem(ITEM(r.id)); } if (r.k === "g") { go("stock"); editIng(ING(r.id)); } if (r.k === "c") { cart[r.id] = (cart[r.id] || 0) + 1; go("pos"); } };
+  draw(); el.showModal(); const q = $("#ckq", el); q.focus();
+  q.oninput = () => { const v = q.value.trim().toLowerCase(); sel = 0; res = (v ? all.filter(r => r.l.toLowerCase().includes(v) || r.s.toLowerCase().includes(v)) : all).slice(0, 9); draw(); };
+  q.onkeydown = e => { if (e.key === "ArrowDown") { sel = Math.min(res.length - 1, sel + 1); draw(); e.preventDefault(); } if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); } if (e.key === "Enter") pick(res[sel]); };
+  $("#ckl", el).onclick = e => { const li = e.target.closest("li[data-i]"); if (li) pick(res[+li.dataset.i]); };
+  el.onclick = e => { if (e.target === el) el.close(); };
+}
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && S && $("#authv").hidden) { e.preventDefault(); palette(); } });
+
 /* ---- Shift (cashier) ---- */
 VIEWS.shift = function () {
-  const [a, b] = range("today"), s = stats(a, b), list = s.o.slice().reverse();
+  const [a, b] = range("today"), s = stats(a, b), list = S.orders.filter(o => o.t >= +a && o.t <= +b).reverse();
   $("#view").innerHTML = `<div class="grid g4"><div class="card kpi"><div class="lab">${t("orders")}</div><div class="v num">${s.n}</div></div><div class="card kpi"><div class="lab">${t("revenue")}</div><div class="v num">${money(s.gross, 0)}</div></div>
     <div class="card kpi"><div class="lab">${t("cash")}</div><div class="v num">${money(s.cash)}</div><small>${t("drawer")}</small></div><div class="card kpi"><div class="lab">${t("card")}</div><div class="v num">${money(s.card)}</div></div></div>
     <div class="card mt"><div class="ch"><h3>${t("myorders")}</h3></div><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>${t("time")}</th><th>${t("items")}</th><th></th><th class="n">${t("total")}</th></tr></thead><tbody>
-    ${list.slice(0, 80).map(o => `<tr class="click" data-id="${o.id}"><td class="num">${o.id}</td><td class="num">${new Date(o.t).toTimeString().slice(0, 5)}</td><td style="white-space:normal">${o.lines.map(([id, q]) => q + "× " + esc(nm(ITEM(id)))).join(", ")}</td><td><span class="tag ${o.pay === "card" ? "vio" : "ok"}">${t(o.pay)}</span>${o.pending ? ` <span class="tag warn">${t("off_tag")}${(queue().find(q => q.cid === o.cid) || {}).err ? " · " + t("q_err") : ""}</span>` : o.offline ? ` <span class="tag mutet">${t("off_tag")}</span>` : ""}</td><td class="n num">${money(orderTotal(o))}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("nosales")}</td></tr>`}</tbody></table></div></div>`;
-  if (CLOUD && queue().length) { $("#topR").innerHTML = `<span class="tag warn">${queue().length} ${t("queued")}</span><button class="btn sm" id="sendNow">${t("sendnow")}</button>`; $("#sendNow").onclick = () => flush(); }
+    ${list.slice(0, 80).map(o => `<tr class="click" data-id="${o.id}"><td class="num">${o.id}</td><td class="num">${new Date(o.t).toTimeString().slice(0, 5)}</td><td style="white-space:normal">${o.lines.map(([id, q]) => q + "× " + esc(nm(ITEM(id)))).join(", ")}</td><td>${o.void ? `<span class="tag bad">${t("voided")}</span> ` : ""}<span class="tag ${o.pay === "card" ? "vio" : "ok"}">${t(o.pay)}</span>${o.pending ? ` <span class="tag warn">${t("off_tag")}${(queue().find(q => q.cid === o.cid) || {}).err ? " · " + t("q_err") : ""}</span>` : o.offline ? ` <span class="tag mutet">${t("off_tag")}</span>` : ""}</td><td class="n num">${money(orderTotal(o))}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("nosales")}</td></tr>`}</tbody></table></div></div>`;
+  $("#topR").innerHTML = `${CLOUD && queue().length ? `<span class="tag warn">${queue().length} ${t("queued")}</span><button class="btn sm" id="sendNow">${t("sendnow")}</button>` : ""}<button class="btn g" id="zrep">${t("zreport")}</button>`;
+  if ($("#sendNow")) $("#sendNow").onclick = () => flush(); $("#zrep").onclick = zreport;
   $("#view tbody").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) receipt(S.orders.find(o => o.id == tr.dataset.id)); };
 };
 
@@ -862,7 +1095,7 @@ function editItem(orig) {
       it.cat = $("#fcat", d).value; it.active = $("#fact", d).checked; it.price = +$("#fprice", d).value || 0; it.pack = +$("#fpack", d).value || 0;
       if (it.price <= 0) return toast(t("price_gt0"), "var(--red)");
       it.recipe = it.recipe.filter(l => l.qty > 0);
-      run(() => { const i = S.items.findIndex(x => x.id === it.id); i >= 0 ? S.items[i] = it : S.items.push(it); }, "PUT", "/ent/item/" + it.id, { json: it }).then(() => { closeDrawer(); toast(`${nm(it)} · ${t("saved")}`); rerender(); }, () => {});
+      run(() => { const i = S.items.findIndex(x => x.id === it.id); if (i >= 0 && S.items[i].price !== it.price) addLog("price", `${nm(it)} · ${S.items[i].price} → ${it.price}`); if (i < 0) addLog("item_new", `${nm(it)} · ${it.price}`); i >= 0 ? S.items[i] = it : S.items.push(it); }, "PUT", "/ent/item/" + it.id, { json: it }).then(() => { closeDrawer(); toast(`${nm(it)} · ${t("saved")}`); rerender(); }, () => {});
     };
     if (orig) $("#fdel", d).onclick = () => { if (S.items.some(x => x.recipe.some(l => l.item === orig.id))) return toast(t("inuse"), "var(--red)"); if (!confirm(t("sure"))) return; run(() => { S.items = S.items.filter(x => x.id !== orig.id); }, "DELETE", "/ent/item/" + orig.id).then(() => { closeDrawer(); rerender(); }, () => {}); };
   });
@@ -948,8 +1181,9 @@ VIEWS.purchases = function () {
 };
 function newPurchase(ingId) {
   if (!S.ings.length) return toast(t("newing"), "var(--amber)");
-  const p = { id: uid("p"), date: ds(new Date()), sup: ingId ? ING(ingId).sup : "", inv: "", lines: [{ ing: ingId || S.ings[0].id, qty: 0, total: 0 }] };
-  openDrawer(`<header><h3>${t("newpurchase").replace("+ ", "")}</h3><button class="btn g sm" style="margin-left:auto" id="dx">${XI}</button></header>
+  const pre = Array.isArray(ingId) ? ingId : null; if (pre) ingId = null;
+  const p = { id: uid("p"), date: ds(new Date()), sup: ingId ? ING(ingId).sup : "", inv: "", lines: pre || [{ ing: ingId || S.ings[0].id, qty: 0, total: 0 }] };
+  openDrawer(`<header><h3>${pre ? t("reorder_d") : t("newpurchase").replace("+ ", "")}</h3><button class="btn g sm" style="margin-left:auto" id="dx">${XI}</button></header>
     <div class="body"><div class="fr"><label class="f">${t("date")}<input class="in" type="date" id="pd" value="${p.date}"></label><label class="f">${t("supplier")}<input class="in" id="ps" list="sups" value="${esc(p.sup)}"></label><label class="f">${t("invoice")}<input class="in" id="pi"></label></div>
     <datalist id="sups">${[...new Set(S.ings.map(g => g.sup).filter(Boolean))].map(s => `<option value="${esc(s)}">`).join("")}</datalist>
     <div><div class="ch" style="margin-bottom:8px"><h3>${t("lines")}</h3><button class="r btn sm g" id="pl">${t("addline")}</button></div><div id="plines" style="display:flex;flex-direction:column;gap:10px"></div></div><div id="psum"></div></div>
@@ -1079,7 +1313,7 @@ VIEWS.settings = function () {
     <label class="f">${t("bizname")}<input class="in" id="cn" value="${esc(S.cfg.name)}"></label>
     <div class="fr"><label class="f">${t("currency")}<select class="in" id="ccur">${Object.keys(CUR).map(c => `<option ${c === S.cfg.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label>
       <label class="f">${t("vatrate")}<input class="in num" id="cvat" type="number" step="0.5" min="0" max="40" value="${S.cfg.vat}"></label><label class="f">${t("targetfc")}<input class="in num" id="ctg" type="number" step="1" min="10" max="60" value="${S.cfg.target}"></label></div>
-    <label class="f">${t("language")}<select class="in" id="clang"><option value="ka" ${LANG === "ka" ? "selected" : ""}>ქართული</option><option value="en" ${LANG === "en" ? "selected" : ""}>English</option><option value="fr" ${LANG === "fr" ? "selected" : ""}>Français</option></select></label>
+    <label class="f">${t("language")}<select class="in" id="clang"><option value="en" ${LANG === "en" ? "selected" : ""}>English</option><option value="fr" ${LANG === "fr" ? "selected" : ""}>Français</option><option value="ka" ${LANG === "ka" ? "selected" : ""}>ქართული</option></select></label>
     <button class="btn" id="csave" style="align-self:flex-start">${t("save")}</button>
     <p class="note">${L("საქართველო: დღგ 18%. საფრანგეთი: რესტორანში 10%, წასაღები ცივი კერძი და უალკოჰოლო სასმელი 5.5%.", "Georgia: VAT 18%. France: 10% on site, 5.5% for cold takeaway food and soft drinks.", "Géorgie : TVA 18 %. France : 10 % sur place, 5,5 % pour les plats froids et boissons sans alcool à emporter.")}</p></div></div>
     <div class="card"><h3 style="margin-bottom:12px">${t("data")}</h3><div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -1088,11 +1322,16 @@ VIEWS.settings = function () {
       ${CLOUD ? "" : `<p class="note" style="margin-top:12px">${t("storage_note")}</p>`}
       <p class="note" style="margin-top:8px">${CLOUD ? t("cloudnote") : t("localmode")}</p>
       <p class="note" style="margin-top:8px">${fmt(S.orders.length)} · ${t("orders")} — ${S.items.length} · ${t("item")} — ${S.ings.length} · ${t("ingredient")} — ${(JSON.stringify(S).length / 1024).toFixed(0)} KB</p></div></div>`;
-  if (CLOUD) $("#view").insertAdjacentHTML("beforeend", `<div class="card mt" style="max-width:560px"><h3>${t("account")}</h3><p style="margin-top:6px"><b>${esc(ME.name)}</b> · ${esc(ME.email)} · ${t(role)}</p><p class="note" style="margin-top:6px">${t("acc_note")}</p></div>`);
+  if (CLOUD) $("#view").insertAdjacentHTML("beforeend", `<div class="card mt" style="max-width:560px"><h3>${t("account")}</h3><p style="margin-top:6px"><b>${esc(ME.name)}</b> · ${esc(ME.email)} · ${t(role)}</p><p class="note" style="margin-top:6px">${t("acc_note")}</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn g" id="lall">${t("logout_all")}</button><span class="note">${t("logout_all_d")}</span></div></div>`);
+  if ($("#lall")) $("#lall").onclick = async () => { if (!confirm(t("sure"))) return; try { await api("/auth/logout-all", "POST"); } catch (_) {} signOut(true); };
+  const logs = (S.logs || []).slice().sort((x, y) => y.t - x.t).slice(0, 60);
+  $("#view").insertAdjacentHTML("beforeend", `<div class="card mt"><div class="ch"><div><h3>${t("activity")}</h3><p class="sub">${t("activity_s")}</p></div></div><div class="scroll"><table class="tbl"><thead><tr><th>${t("time")}</th><th>${t("name")}</th><th>${t("status")}</th><th></th></tr></thead><tbody>
+    ${logs.map(l => `<tr><td class="num" style="color:var(--mute)">${new Date(l.t).toLocaleString(loc(), { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(l.by)} <small style="color:var(--mute)">${l.role ? t(l.role) : ""}</small></td><td><span class="tag ${l.act === "void" || l.act === "delete" || l.act === "user_del" ? "bad" : l.act === "price" ? "warn" : "vio"}">${esc(T[LANG]["act_" + l.act] || T.en["act_" + l.act] || l.act)}</span></td><td style="white-space:normal">${esc(l.d)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">—</td></tr>`}</tbody></table></div></div>`);
   $("#csave").onclick = () => { const cfg = { name: $("#cn").value.trim() || "Ghostdesk", cur: $("#ccur").value, vat: Math.max(0, +$("#cvat").value || 0), target: +$("#ctg").value || 30 }; LANG = $("#clang").value; localStorage.setItem(KEY + "-lang", LANG);
-    run(() => { Object.assign(S.cfg, cfg); }, "PUT", "/cfg", { cfg }).then(() => { toast(t("saved")); go("settings"); }, () => {}); };
+    run(() => { Object.assign(S.cfg, cfg); addLog("settings", `${cfg.name} · ${cfg.cur} · ${cfg.vat}% · ${cfg.target}%`); }, "PUT", "/cfg", { cfg }).then(() => { toast(t("saved")); go("settings"); }, () => {}); };
   $("#dexp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `ghostdesk-backup-${ds(new Date())}.json`; a.click(); };
-  $("#dimp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(txt => { try { const d = JSON.parse(txt); if (d.v !== 1 || !Array.isArray(d.items) || !Array.isArray(d.ings)) throw 0; if (CLOUD) { toast(t("importing"), "var(--vio)"); uploadState(d).then(enterCloud).then(() => toast(t("saved")), x => toast(errMsg(x), "var(--red)")); } else { S = d; save(); toast(t("saved")); go("dash"); } } catch (_) { toast("JSON", "var(--red)"); } }); };
+  $("#dimp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(txt => { try { const d = cleanState(JSON.parse(txt)); if (!d.items.length && !d.ings.length) throw 0; if (CLOUD) { toast(t("importing"), "var(--vio)"); uploadState(d).then(enterCloud).then(() => toast(t("saved")), x => toast(errMsg(x), "var(--red)")); } else { S = d; save(); toast(t("saved")); go("dash"); } } catch (_) { toast("JSON", "var(--red)"); } }); };
   $("#ddemo").onclick = async () => { if (!confirm(t("confirm_empty"))) return; const cfg = { ...S.cfg }; demo(); S.cfg = { ...S.cfg, name: cfg.name, cur: cfg.cur, vat: cfg.vat };
     if (CLOUD) { toast(t("importing"), "var(--vio)"); try { S = trimDemo(S); await uploadState(S); await enterCloud(); } catch (x) { toast(errMsg(x), "var(--red)"); } } else { save(); go(ROLE[role][0]); } };
   $("#dempty").onclick = async () => { if (!confirm(t("confirm_empty"))) return; const empty = { v: 1, cfg: { ...S.cfg }, cats: S.cats, ings: [], items: [], orders: [], purchases: [], wastes: [], expenses: [], counter: 1001 };
@@ -1108,7 +1347,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(
     try { await enterCloud(); return; }
     catch (e) { if (e.status === 401 || !localStorage.getItem(TOKK)) { localStorage.removeItem(TOKK); return showAuth("login"); }
       if (enterOffline()) return;
-      const v = $("#authv"); v.hidden = false; v.innerHTML = `<div class="authbox"><h2>${t("offline")}</h2><p class="sub">${errMsg(e)}</p><button class="btn" style="margin-top:14px" onclick="location.reload()">↻</button></div>`; return; }
+      const v = $("#authv"); v.hidden = false; v.innerHTML = `<div class="authbox"><h2>${t("offline")}</h2><p class="sub">${errMsg(e)}</p><button class="btn" style="margin-top:14px" id="reload">↻</button></div>`; $("#reload").onclick = () => location.reload(); return; }
   }
   const qs = new URLSearchParams(location.search);
   if (qs.has("demo")) { const r = qs.get("demo"); return enterDemo(ROLE[r] ? r : "owner", true); }
