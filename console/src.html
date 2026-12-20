@@ -1800,7 +1800,7 @@ addEventListener("error", e => { if (location.hostname !== "midnightghost.shop" 
 addEventListener("unhandledrejection", e => { if (location.hostname !== "midnightghost.shop" || errN++ >= 5) return; const m = String(e.reason && (e.reason.stack || e.reason.message) || e.reason || ""); if (/net|auth|forbidden/.test(m)) return; try { fetch(API + "/client-error", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msg: m.slice(0, 300), page }) }); } catch (_) {} });
 
 /* ============ boot ============ */
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/console/sw.js", { scope: "/console/" }).catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register(location.pathname.startsWith("/console") ? "/console/sw.js" : "/sw.js", { scope: location.pathname.startsWith("/console") ? "/console/" : "/" }).catch(() => {});
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 (async function boot() {
   const q0 = new URLSearchParams(location.search).get("demo"); if (q0 !== null) return enterDemo(ROLE[q0] ? q0 : "owner", true);

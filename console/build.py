@@ -15,3 +15,11 @@ sw = os.path.join(H, "sw.js"); s = open(sw, encoding="utf-8").read()
 s = re.sub(r'const CACHE = "ghostdesk-shell-[^"]*";', f'const CACHE = "ghostdesk-shell-{v}";', s)
 open(sw, "w", encoding="utf-8", newline="\n").write(s)
 print("index.html", round(len(html) / 1024), "KB · app.js", round(len(js) / 1024), "KB · v", v)
+
+# Copy the app into ../../ghostdesk-panel, the Vercel project served at https://panel.midnightghost.shop
+import shutil
+D = os.path.join(H, "..", "..", "ghostdesk-panel")
+os.makedirs(os.path.join(D, "console"), exist_ok=True)
+for f in ("index.html", "app.js", "sw.js"): shutil.copy(os.path.join(H, f), os.path.join(D, "console", f))
+shutil.copy(os.path.join(H, "..", "favicon.svg"), os.path.join(D, "favicon.svg"))
+print("copied to ghostdesk-panel")

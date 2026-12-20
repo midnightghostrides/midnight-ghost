@@ -155,6 +155,72 @@
       ],
       "destination": "https://midnightghost.shop/:path",
       "permanent": true
+    },
+    {
+      "source": "/console",
+      "has": [
+        {
+          "type": "host",
+          "value": "midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/console",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/console/",
+      "has": [
+        {
+          "type": "host",
+          "value": "midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/console/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/console/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/console/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.midnightghost.shop"
+        }
+      ],
+      "destination": "https://panel.midnightghost.shop/",
+      "permanent": false
     }
   ]
 }
