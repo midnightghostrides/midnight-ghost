@@ -44,6 +44,8 @@ DROP = [  # (cat, [views: (img, en_view, fr_view)], en_name, fr_name)
 ]
 LOOK = ["look-hoodie-black-m","look-hoodie-white-w","look-ride-hoodie-w","look-hoodie-black-w","look-ride-tee-w","look-hoodie-white-m"]
 
+GD = {'en': {'kick': 'Our product · Ghostdesk', 'h': 'A restaurant system that runs on our servers', 'lede': "Till, recipe costing, stock and profit in one place. Built and hosted by Midnight Ghost Studio on Cloudflare's global network: nothing to install, nothing to maintain.", 'cards': [('Know your real food cost', 'Every recipe is costed to the gram, waste included. You see the margin of each dish and a suggested price for your target.'), ('Stock that counts itself', 'Each sale deducts its ingredients. Purchases update the average cost, and low items are flagged before you run out.'), ('Keeps selling offline', 'If the internet drops, the till keeps working. Sales wait on the device and sync the moment you are back, never twice.'), ('Live on every screen', 'Owner, manager and cashier see the same numbers within seconds, on phone, tablet or laptop.'), ('No passwords to leak', 'Everyone signs in with a one-time code sent by email. Each role sees only what it needs: cashiers never see your profit.'), ('Profit and loss without spreadsheets', 'Revenue, VAT, cost of goods, expenses and net profit by day, week or month, plus menu engineering to know which dishes to push.')], 'srv_h': 'The server side', 'srv': ['Cloudflare edge network, 300+ cities', 'Database hosted in Western Europe', 'HTTPS everywhere, 7-day point-in-time restore', 'English · French · Georgian', 'Security and updates monitored by us'], 'demo': 'Open the live demo', 'setup': 'Set it up for my restaurant', 'nav': 'Ghostdesk'}, 'fr': {'kick': 'Notre produit · Ghostdesk', 'h': 'Un logiciel de restaurant qui tourne sur nos serveurs', 'lede': 'Caisse, coût des recettes, stock et rentabilité au même endroit. Conçu et hébergé par Midnight Ghost Studio sur le réseau mondial de Cloudflare : rien à installer, rien à maintenir.', 'cards': [('Votre vrai coût matière', 'Chaque recette est calculée au gramme, pertes comprises. Vous voyez la marge de chaque plat et un prix conseillé selon votre objectif.'), ('Un stock qui se compte seul', 'Chaque vente déduit ses ingrédients. Les achats mettent à jour le coût moyen et les produits bas sont signalés avant la rupture.'), ('La caisse marche hors ligne', "Si internet coupe, la caisse continue. Les ventes attendent sur l'appareil et se synchronisent dès le retour, jamais en double."), ('En direct sur tous les écrans', 'Gérant, manager et caissier voient les mêmes chiffres en quelques secondes, sur téléphone, tablette ou ordinateur.'), ('Aucun mot de passe à voler', "Chacun se connecte avec un code à usage unique reçu par e-mail. Chaque rôle ne voit que ce qu'il faut : le caissier ne voit jamais vos marges."), ('Un compte de résultat sans tableur', "Chiffre d'affaires, TVA, coût matière, charges et bénéfice net par jour, semaine ou mois, plus l'ingénierie de menu pour savoir quels plats pousser.")], 'srv_h': 'Côté serveur', 'srv': ['Réseau Cloudflare, plus de 300 villes', "Base de données hébergée en Europe de l'Ouest", 'HTTPS partout, restauration à la minute sur 7 jours', 'Français · anglais · géorgien', 'Sécurité et mises à jour surveillées par nous'], 'demo': 'Ouvrir la démo', 'setup': "L'installer dans mon restaurant", 'nav': 'Ghostdesk'}}
+
 T = {}
 T["en"] = dict(
  join_label="Join the game: Midnight Ghost Ride",
@@ -58,7 +60,7 @@ T["en"] = dict(
  desc="An independent studio that designs and builds fast websites, web apps and AI assistants for restaurants, shops and growing brands. Clear starting prices, multilingual, live in weeks.",
  og_alt="Midnight Ghost Studio: a ghost riding a bicycle through a city at night",
  skip="Skip to content",
- nav=[("01","Work","#work"),("02","Services","#services"),("03","Process","#process"),("04","Pricing","#pricing"),("05","Start","#start")],
+ nav=[("01","Work","#work"),("02","Services","#services"),("03","Ghostdesk","#ghostdesk"),("04","Process","#process"),("05","Pricing","#pricing"),("06","Start","#start")],
  shift="NIGHT SHIFT", cta="Start a project", exits="Exits", close="Close",
  kick="Night shift · <b>Web, app &amp; AI studio</b>",
  h1='Midnight<br>Ghost <span class="s">Studio</span>',
@@ -149,6 +151,7 @@ T["en"] = dict(
   dict(h="AI & app project", f="Booking systems, dashboards, AI assistants and automations.", p="€8,000", t="4–10 weeks",
        i=["Everything in Business website","Custom web app or AI assistant","Logins, dashboards and PDFs","Installable, works offline","Tested before launch, measured after"], c="Talk about my project"),
  ],
+ pay_h="Pay the way you like", pay_p="Secure checkout by Stripe: card, Apple Pay or Google Pay, pay later in instalments with Klarna, PayPal, or SEPA bank transfer.",
  care="Monthly care plan for hosting, updates and small changes, quoted with your project. Prices are starting points: your quote is fixed before work begins.",
  est_h="Where does your project start?", est_hint="Move the slider and pick what you need. We’ll point you to the right lane.",
  pages="Pages", addons_l="Add-ons",
@@ -203,7 +206,7 @@ T["fr"] = dict(
  desc="Un studio indépendant qui conçoit et développe des sites rapides, des applications web et des assistants IA pour restaurants, boutiques et marques en croissance. Prix de départ clairs, multilingue, en ligne en quelques semaines.",
  og_alt="Midnight Ghost Studio : un fantôme à vélo dans une ville la nuit",
  skip="Aller au contenu",
- nav=[("01","Projets","#work"),("02","Services","#services"),("03","Méthode","#process"),("04","Tarifs","#pricing"),("05","Démarrer","#start")],
+ nav=[("01","Projets","#work"),("02","Services","#services"),("03","Ghostdesk","#ghostdesk"),("04","Méthode","#process"),("05","Tarifs","#pricing"),("06","Démarrer","#start")],
  shift="SERVICE DE NUIT", cta="Démarrer un projet", exits="Sorties", close="Fermer",
  kick="Service de nuit · <b>Studio web, app &amp; IA</b>",
  h1='Midnight<br>Ghost <span class="s">Studio</span>',
@@ -294,6 +297,7 @@ T["fr"] = dict(
   dict(h="Projet IA & appli", f="Systèmes de réservation, tableaux de bord, assistants IA et automatisations.", p="8 000 €", t="4 à 10 semaines",
        i=["Tout le site d’entreprise","Application web ou assistant IA sur mesure","Comptes, tableaux de bord et PDF","Installable, fonctionne hors ligne","Testé avant le lancement, mesuré après"], c="Parler de mon projet"),
  ],
+ pay_h="Payez comme vous voulez", pay_p="Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay, paiement en plusieurs fois avec Klarna, PayPal ou virement SEPA.",
  care="Forfait mensuel pour l’hébergement, les mises à jour et les petites modifications, chiffré avec votre projet. Les prix sont des points de départ : votre devis est fixé avant le début du travail.",
  est_h="Où commence votre projet ?", est_hint="Déplacez le curseur et choisissez ce qu’il vous faut. Nous vous indiquons la bonne voie.",
  pages="Pages", addons_l="Options",
@@ -343,6 +347,24 @@ def code_lines(s):
     return "".join(out)
 
 
+F_ = "font-family='Inter,Arial,sans-serif' font-weight='800'"
+PAY = [  # (label, svg inner on a 64x40 card)
+ ("Stripe", f"<rect width='64' height='40' rx='7' fill='#635bff'/><text x='32' y='26' text-anchor='middle' {F_} font-size='15' fill='#fff' letter-spacing='-.3'>stripe</text>"),
+ ("Visa", f"<rect width='64' height='40' rx='7' fill='#fff'/><text x='32' y='27' text-anchor='middle' {F_} font-style='italic' font-size='17' fill='#1a1f71'>VISA</text>"),
+ ("Mastercard", "<rect width='64' height='40' rx='7' fill='#fff'/><circle cx='26' cy='20' r='11' fill='#eb001b'/><circle cx='38' cy='20' r='11' fill='#f79e1b'/><path d='M32 10.8a11 11 0 0 1 0 18.4 11 11 0 0 1 0-18.4z' fill='#ff5f00'/>"),
+ ("American Express", f"<rect width='64' height='40' rx='7' fill='#1f72cd'/><text x='32' y='25' text-anchor='middle' {F_} font-size='12.5' fill='#fff' letter-spacing='.6'>AMEX</text>"),
+ ("CB · Cartes Bancaires", f"<rect width='64' height='40' rx='7' fill='#fff'/><rect x='12' y='8' width='40' height='24' rx='4' fill='#1c4f8c'/><rect x='32' y='8' width='20' height='24' rx='4' fill='#1d9a8a'/><rect x='32' y='8' width='6' height='24' fill='#1d9a8a'/><text x='32' y='25' text-anchor='middle' {F_} font-size='13' fill='#fff'>CB</text>"),
+ ("Apple Pay", f"<rect width='64' height='40' rx='7' fill='#000' stroke='#3a3a44'/><path d='M17.6 14.3c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3zm.9 1.4c-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.8-.7c-1.5 0-2.8.8-3.6 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.3-3.5 0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.1-1.6z' fill='#fff'/><text x='42' y='26' text-anchor='middle' {F_} font-size='14' fill='#fff'>Pay</text>"),
+ ("Google Pay", f"<rect width='64' height='40' rx='7' fill='#fff'/><text x='19' y='26' text-anchor='middle' {F_} font-size='16'><tspan fill='#4285f4'>G</tspan></text><text x='41' y='26' text-anchor='middle' {F_} font-size='14' fill='#3c4043'>Pay</text>"),
+ ("Klarna", f"<rect width='64' height='40' rx='7' fill='#ffb3c7'/><text x='32' y='25.5' text-anchor='middle' {F_} font-size='13.5' fill='#17120f'>Klarna.</text>"),
+ ("PayPal", f"<rect width='64' height='40' rx='7' fill='#fff'/><text x='32' y='25.5' text-anchor='middle' {F_} font-style='italic' font-size='13.5'><tspan fill='#003087'>Pay</tspan><tspan fill='#009cde'>Pal</tspan></text>"),
+ ("SEPA", f"<rect width='64' height='40' rx='7' fill='#fff'/><text x='32' y='26' text-anchor='middle' {F_} font-style='italic' font-size='15' fill='#10298e'>SEPA</text><circle cx='50' cy='12' r='1.6' fill='#ffbe00'/><circle cx='54' cy='15' r='1.6' fill='#ffbe00'/><circle cx='46' cy='15' r='1.6' fill='#ffbe00'/>"),
+]
+
+def pay_html(t):
+    li = "".join(f'<li title="{n}"><svg viewBox="0 0 64 40" role="img" aria-label="{n}">{g}</svg></li>' for n, g in PAY)
+    return f'<div class="pay reveal"><div><h3>{E(t["pay_h"])}</h3><p>{E(t["pay_p"])}</p></div><ul aria-label="{E(t["pay_h"])}">{li}</ul></div>'
+
 def drop_html(t, fr):
     E_ = E; nv = sum(len(v) for _, v, _, _ in DROP) + len(LOOK)
     o = [f'''<section class="sec drop" id="drop" aria-labelledby="drop-h">
@@ -374,7 +396,7 @@ def drop_html(t, fr):
     return "\n".join(o)
 
 def page(t):
-    L = t["lang"]; url = BASE + t["path"]
+    L = t["lang"]; url = BASE + t["path"]; g = GD[L]
     ld = [{
         "@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#studio",
         "name": "Midnight Ghost Studio", "url": url, "description": t["desc"], "image": BASE + "/og.png", "logo": BASE + "/favicon.svg",
@@ -382,6 +404,10 @@ def page(t):
         "sameAs": ["https://www.youtube.com/@midnightghostrides", "https://www.youtube.com/@fantomedeminuitvelo", "https://www.tiktok.com/@midnightghostrides", "https://github.com/midnightghostrides"],
         "makesOffer": [{"@type": "Offer", "name": l["h"], "description": l["f"], "priceSpecification": {"@type": "PriceSpecification", "minPrice": p, "priceCurrency": "EUR"}}
                        for l, p in zip(t["lanes"], [1500, 4000, 8000])],
+    }, {
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ghostdesk", "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web", "url": BASE + "/console/", "description": g["lede"], "inLanguage": ["en", "fr", "ka"],
+        "author": {"@id": BASE + "/#studio"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Live demo"},
     }, {
         "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": L,
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]],
@@ -519,6 +545,15 @@ def page(t):
  </div>
 </section>
 
+<section class="sec ghostdesk" id="ghostdesk" aria-labelledby="gd-h">
+ <div class="wrap">
+  <div class="sechead reveal"><div><p class="kick">{E(g["kick"])}</p><h2 class="h2" id="gd-h">{E(g["h"])}</h2></div><p class="lede">{E(g["lede"])}</p></div>
+  <ul class="gdgrid reveal" role="list">{"".join(f'<li><b>0{i + 1}</b><h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(g["cards"]))}</ul>
+  <div class="gdsrv reveal"><p class="kick">{E(g["srv_h"])}</p><ul role="list">{"".join(f"<li>{E(x)}</li>" for x in g["srv"])}</ul>
+   <div class="gdcta"><a class="btn p" href="/console/?demo" target="_blank" rel="noopener">{E(g["demo"])} <i>→</i></a><a class="btn g" href="#start">{E(g["setup"])}</a></div></div>
+ </div>
+</section>
+
 <section class="sec process" id="process" aria-labelledby="pro-h">
  <div class="wrap">
   <div class="sechead reveal"><div><p class="kick">{t["pro_kick"]}</p><h2 class="h2" id="pro-h">{t["pro_h"]}</h2></div><p class="lede">{E(t["pro_lede"])}</p></div>
@@ -541,7 +576,8 @@ def page(t):
    <h3>{E(l["h"])}</h3><p class="for">{E(l["f"])}</p><p class="price">{E(t["from_"])}<b>{E(l["p"])}</b></p><span class="time">{E(l["t"])}</span>
    <ul>{"".join(f"<li>{E(x)}</li>" for x in l["i"])}</ul><a class="btn {"p" if i == 1 else "g"}" href="#start" data-lane="{i}">{E(l["c"])} <i>→</i></a></article>''')
     a(f'''</div>
-  <p class="lede reveal" style="max-width:none;font-size:15px;margin-top:22px">{E(t["care"])}</p>
+  {pay_html(t)}
+  <p class="lede reveal" style="max-width:none;font-size:15px;margin-top:22px">{E(t["care"])} <a href="{t["path"]}care/" style="color:var(--accent,#bdb3ff)">{"Politique de suivi et de crédits" if t["lang"]=="fr" else "Site care &amp; credits policy"} →</a></p>
   <div class="est reveal" id="est">
    <div><h3>{E(t["est_h"])}</h3><p class="hint">{E(t["est_hint"])}</p>
     <div class="rng"><label for="pages"><span>{E(t["pages"])}</span><output id="pagesv" for="pages">5</output></label><input type="range" id="pages" min="1" max="30" value="5"></div>

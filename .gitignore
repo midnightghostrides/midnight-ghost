@@ -4,3 +4,7 @@ src-fr.html
 og-fr.html
 __pycache__/
 node_modules/
+
+# mock-ups of real restaurants stay off GitHub (served from Vercel only)
+maquette/
+maquette-gen.py

@@ -458,3 +458,26 @@ html.dawn{--acc:#ff9db4}
 @keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}45%{opacity:.35;filter:brightness(.6);box-shadow:0 0 2px 0 var(--c)}}
 .rm .garland i{animation:none}
 @media (max-width:420px){.join{padding:8px 11px 7px 12px;letter-spacing:.1em}.join b{display:none}}
+/* payment methods */
+.pay{display:flex;align-items:center;justify-content:space-between;gap:22px 32px;flex-wrap:wrap;margin-top:28px;padding:20px 24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(10,10,18,.62);backdrop-filter:blur(8px)}
+.pay h3{font-size:17px;margin:0 0 4px}
+.pay p{margin:0;font-size:14px;opacity:.72;max-width:46ch}
+.pay ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pay li{line-height:0;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .2s}
+.pay li:hover{transform:translateY(-3px)}
+.pay svg{width:58px;height:36px;display:block}
+@media (max-width:560px){.pay{padding:18px}.pay ul{gap:7px}.pay svg{width:52px;height:33px}}
+
+/* Ghostdesk product */
+.ghostdesk .sechead{padding-top:20px}
+.gdgrid{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gdgrid li{border:1px solid var(--line);border-radius:18px;padding:24px 24px 26px;background:rgba(14,13,24,.7)}
+.gdgrid b{font:500 12px/1 var(--f-mono);color:var(--acc);letter-spacing:.14em}
+.gdgrid h3{font:800 21px/1.2 var(--f-disp);letter-spacing:-.02em;margin:14px 0 8px}
+.gdgrid p{margin:0;color:var(--mute);font-size:15.5px}
+.gdsrv{margin-top:22px;border:1px solid rgba(165,147,255,.35);border-radius:18px;padding:22px 24px;background:linear-gradient(120deg,rgba(165,147,255,.10),rgba(14,13,24,.6))}
+.gdsrv ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.gdsrv li{font:500 13px/1 var(--f-mono);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.gdcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+@media (max-width:1080px){.gdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.gdgrid{grid-template-columns:minmax(0,1fr)}.gdcta .btn{width:100%;justify-content:center}}

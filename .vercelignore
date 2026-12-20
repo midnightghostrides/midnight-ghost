@@ -11,3 +11,10 @@ ride/README.md
 v1-archive
 mail-art.py
 drop-web.py
+maquette-gen.py
+care-gen.py
+console/src.html
+console/build.py
+console/land.b64
+console/v1/src.html
+console/v1/land.b64
