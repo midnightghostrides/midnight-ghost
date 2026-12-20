@@ -274,6 +274,14 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 .evs{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}.evs label{display:flex;gap:6px;align-items:center}
 .lnk{color:var(--vio2)}.bad-t{color:var(--red);font-weight:700}
 @media (max-width:640px){.taskadd{grid-template-columns:1fr}}
+/* --- v6: delivery --- */
+.dlbox{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(245,196,81,.3);background:rgba(245,196,81,.06)}.dlbox[hidden],.dlbox [hidden]{display:none}
+.dlbox>div{display:flex;flex-direction:column;gap:6px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.chk{display:flex;gap:7px;align-items:center;font-size:12.5px;color:#cfcce4}
+.dcard .dwho p{font-size:13px;color:#cfcce4;margin-top:3px}.dcard .dwho b{font-size:14px}.ditems{font-size:13px;color:var(--mute)}
+.dfoot{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dfoot b{font-size:16px;margin-right:auto}
+.dact{display:grid;grid-template-columns:1fr auto;gap:6px}.dact .btn{width:auto}
+.top .r{min-width:0;max-width:100%}#dlt,#asf,#oper{max-width:100%;overflow-x:auto;scrollbar-width:none}#dlt::-webkit-scrollbar{display:none}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;padding:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -308,6 +316,6 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 <div id="printArea" hidden></div>
 <div id="authv" hidden></div>
 
-<script src="/console/app.js?v=e55feb233f"></script>
+<script src="/console/app.js?v=d04e6cb137"></script>
 </body>
 </html>
