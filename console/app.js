@@ -207,8 +207,9 @@ function enterDemo(r = "owner", fresh = false) {
   cart = {}; localStorage.setItem(MODEK, "demo"); Object.assign(ROLE, JSON.parse(JSON.stringify(ROLE0))); AD = null; ANNS = demoAnns(); CLOUD = false; ME = null; clearInterval(syncTimer);
   if (fresh) { demo(); save(); } else load();
   role = ROLE[r] ? r : "owner"; localStorage.setItem(KEY + "-role", role);
-  $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + (role === "cashier" ? "pos" : "dash"));
-  go(role === "cashier" ? "pos" : "dash"); scrollTo({ top: 0 });
+  const want = location.hash.slice(1), start = ROLE[role].includes(want) ? want : role === "cashier" ? "pos" : role === "super" ? "a_over" : "dash";
+  $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + start);
+  go(start); scrollTo({ top: 0 });
 }
 function enterOffline() {
   let c = null; const tok = localStorage.getItem(TOKK); if (!tok) return false;
@@ -530,21 +531,24 @@ function dlg(html, onMount) { const d = $("#dlg"); d.innerHTML = html; d.showMod
 
 /* ============ charts ============ */
 function lineChart(host, days, rows, series) {
-  const W = 760, H = 230, L = 46, B = 24, Tp = 10;
+  const W = 760, H = 230, L = 46, B = 24, Tp = 10, gid = Math.random().toString(36).slice(2, 7);
   const max = Math.max(1, ...rows.flatMap(r => series.map(s => r[s.k]))) * 1.1, big = max > 5000;
   const x = i => L + i * (W - L - 6) / Math.max(1, rows.length - 1), y = v => Tp + (1 - v / max) * (H - Tp - B);
   const p = k => rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join("");
   const step = Math.ceil(rows.length / 7);
   host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${[0, .25, .5, .75, 1].map(f => `<line class="gl" x1="${L}" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}"/><text class="ax" x="${L - 6}" y="${y(max * f) + 3}" text-anchor="end">${fmt(max * f / (big ? 1000 : 1), big ? 1 : 0)}${big ? "K" : ""}</text>`).join("")}
     ${rows.map((r, i) => i % step === 0 || i === rows.length - 1 ? `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${days[i].slice(8)}.${days[i].slice(5, 7)}</text>` : "").join("")}
-    ${series.map(s => `<path d="${p(s.k)} L${x(rows.length - 1)},${H - B} L${L},${H - B}Z" fill="${s.c}" opacity=".12"/><path d="${p(s.k)}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round"/>`).join("")}
+    <defs>${series.map((s, i) => `<linearGradient id="lg${gid}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".34"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient>`).join("")}</defs>
+    ${series.map((s, i) => `<path d="${p(s.k)} L${x(rows.length - 1)},${H - B} L${L},${H - B}Z" fill="url(#lg${gid}${i})"/><path class="ln" style="--glow:${s.c}99" d="${p(s.k)}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
+    ${series.map((s, i) => `<circle class="pt" data-i="${i}" r="5" fill="#0d0b1c" stroke="${s.c}" stroke-width="2.5" cx="0" cy="0" opacity="0"/>`).join("")}
     <line class="cl" y1="${Tp}" y2="${H - B}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4" opacity="0"/><rect class="hit" x="${L}" y="0" width="${W - L}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
   const svg = $("svg", host), tip = $(".tip", host), cl = $(".cl", host), hit = $(".hit", host);
   hit.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(rows.length - 1, Math.round(((e.clientX - r.left) / r.width * W - L) / ((W - L - 6) / Math.max(1, rows.length - 1)))));
     cl.setAttribute("x1", x(i)); cl.setAttribute("x2", x(i)); cl.setAttribute("opacity", 1);
+    $$(".pt", svg).forEach(c => { const sr = series[+c.dataset.i]; c.setAttribute("cx", x(i)); c.setAttribute("cy", y(rows[i][sr.k])); c.setAttribute("opacity", 1); });
     tip.style.left = x(i) / W * 100 + "%"; tip.style.top = y(rows[i][series[0].k]) / H * r.height + "px"; tip.style.opacity = 1;
     tip.innerHTML = `<b>${days[i]}</b><br>${series.map(s => `<span style="color:${s.c}">●</span> ${s.l}: ${money(rows[i][s.k], 0)}`).join("<br>")}`; };
-  hit.onpointerleave = () => { tip.style.opacity = 0; cl.setAttribute("opacity", 0); };
+  hit.onpointerleave = () => { tip.style.opacity = 0; cl.setAttribute("opacity", 0); $$(".pt", svg).forEach(c => c.setAttribute("opacity", 0)); };
 }
 function donut(parts, size = 120) {
   const tot = parts.reduce((a, p) => a + p.v, 0) || 1; let a0 = -Math.PI / 2; const R = 46, cx = 60, cy = 60;
@@ -790,6 +794,24 @@ function deviceDlg() {
 }
 function printHtml(html) { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; }
 const DEVI = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h2M14 14h2M8 18h2M14 18h2"/></svg>`;
+
+
+/* ============ Spatial UI: light follows the pointer, surfaces tilt gently, the room shifts with you ============ */
+(() => {
+  if (!matchMedia("(pointer:fine)").matches) return;
+  const calm = () => document.body.classList.contains("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ev = null, raf = 0, last = null;
+  const reset = el => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+  document.addEventListener("pointermove", e => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (calm()) return;
+    const de = document.documentElement; de.style.setProperty("--px", (ev.clientX / innerWidth - .5).toFixed(3)); de.style.setProperty("--py", (ev.clientY / innerHeight - .5).toFixed(3));
+    const el = ev.target && ev.target.closest ? ev.target.closest(".tile,.card") : null;
+    if (last && last !== el && last.isConnected) reset(last); last = el; if (!el) return;
+    const r = el.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", (ev.clientX - r.left).toFixed(0) + "px"); el.style.setProperty("--my", (ev.clientY - r.top).toFixed(0) + "px");
+    if (el.matches(".tile,.kpi")) { const k = el.matches(".tile") ? 7 : 3.5; el.style.setProperty("--ry", ((fx - .5) * k).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - fy) * k).toFixed(2) + "deg"); }
+  }); }, { passive: true });
+  document.addEventListener("pointerleave", () => { if (last && last.isConnected) reset(last); last = null; });
+})();
 
 /* ---- Kitchen display ---- */
 let kSeen = null, kSound = localStorage.getItem(KEY + "-ksound") !== "0", kTimer = 0;
@@ -1391,7 +1413,8 @@ function aflags() { const out = []; if (!AD) return out; for (const o of AD.orgs
 function adminBadges() { return { a_tasks: AD.tasks.filter(k => !k.done).length, a_clients: AD.orgs.filter(o => AD.now - o.created < 7 * DAYMS).length, a_support: AD.tickets.filter(k => k.status === "open").length, a_mod: aflags().length, a_fin: AD.orgs.filter(o => o.plan?.status === "overdue").length }; }
 function bars(host, labels, vals, color, f = v => fmt(v)) {
   const W = 760, H = 200, B = 22, mx = Math.max(1, ...vals) * 1.1, bw = (W - 10) / vals.length;
-  host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${[.5, 1].map(k => `<line class="gl" x1="0" x2="${W}" y1="${(H - B) * (1 - k / 1.1)}" y2="${(H - B) * (1 - k / 1.1)}"/>`).join("")}${vals.map((v, i) => { const h = v / mx * (H - B - 6); return `<rect x="${(i * bw + 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${color}" opacity="${i === vals.length - 1 ? .55 : .9}"><title>${labels[i]} · ${f(v)}</title></rect>`; }).join("")}
+  const gid = "b" + Math.random().toString(36).slice(2, 7);
+  host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".28"/></linearGradient></defs>${[.5, 1].map(k => `<line class="gl" x1="0" x2="${W}" y1="${(H - B) * (1 - k / 1.1)}" y2="${(H - B) * (1 - k / 1.1)}"/>`).join("")}${vals.map((v, i) => { const h = v / mx * (H - B - 6); return `<rect x="${(i * bw + 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="url(#${gid})" opacity="${i === vals.length - 1 ? .55 : 1}"><title>${labels[i]} · ${f(v)}</title></rect>`; }).join("")}
     ${labels.map((l, i) => i % Math.ceil(labels.length / 8) === 0 ? `<text class="ax" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l.slice(8)}.${l.slice(5, 7)}</text>` : "").join("")}</svg>`;
 }
 const aview = fn => async function () { $("#view").innerHTML = `<div class="card"><p class="empty">${t("loading")}</p></div>`; try { await loadA(); } catch (e) { $("#view").innerHTML = `<div class="card"><p class="empty">${esc(errMsg(e))}</p></div>`; return; } if (!APAGES.includes(page)) return; shell(); fn(); };

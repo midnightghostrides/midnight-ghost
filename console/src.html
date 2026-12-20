@@ -287,6 +287,94 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 .top .r{min-width:0;max-width:100%}#dlt,#asf,#oper{max-width:100%;overflow-x:auto;scrollbar-width:none}#dlt::-webkit-scrollbar{display:none}
 
 
+
+/* --- v9: Spatial UI: glass materials, depth tiers, light that follows the pointer --- */
+:root{--glass:rgba(36,32,66,.5);--edge:rgba(255,255,255,.1);--spec:rgba(255,255,255,.17);--r:22px;
+ --e1:0 1px 1px rgba(0,0,0,.22),0 12px 32px -14px rgba(0,0,0,.6);
+ --e2:0 2px 6px rgba(0,0,0,.25),0 28px 60px -18px rgba(0,0,0,.75);
+ --e3:0 50px 120px -24px rgba(0,0,0,.85);--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:#07060f}
+body::before{inset:-12%;transform:translate3d(calc(var(--px,0) * -36px),calc(var(--py,0) * -28px),0);transition:transform .9s var(--ease);
+ background:radial-gradient(38% 34% at 22% 8%,rgba(120,90,255,.34),transparent 70%),radial-gradient(32% 30% at 88% 14%,rgba(40,200,190,.2),transparent 70%),radial-gradient(42% 36% at 70% 92%,rgba(240,107,168,.13),transparent 70%),radial-gradient(30% 30% at 8% 80%,rgba(90,169,255,.12),transparent 70%)}
+body::after{opacity:.55}
+/* glass surfaces */
+.card,.cart{background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 42%,rgba(255,255,255,0) 70%),var(--glass);
+ -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid var(--edge);border-radius:var(--r);
+ box-shadow:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgba(0,0,0,.22),var(--e1)}
+.card:not(.cart){position:relative}
+.card::after,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.085),transparent 48%)}
+.card:hover::after,.tile:hover::after{opacity:1}
+.kpi{animation-fill-mode:backwards;transform:perspective(1100px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .35s var(--ease),box-shadow .35s}
+.kpi:hover{box-shadow:inset 0 1px 0 var(--spec),var(--e2)}
+.kpi .v{background:linear-gradient(180deg,#fff 30%,#cbc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* floating sidebar */
+aside{margin:12px 0 12px 12px;top:12px;height:calc(100vh - 24px);border-radius:26px;border:1px solid var(--edge);
+ background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 50%),rgba(20,18,40,.55);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);
+ box-shadow:inset 0 1px 0 var(--spec),var(--e2)}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{border-radius:14px;transition:background .2s,color .2s,transform .2s var(--ease)}
+nav a:hover{background:rgba(255,255,255,.06);transform:translateX(2px)}
+nav a.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px -10px rgba(139,124,255,.75)}
+nav a.on svg{opacity:1;color:var(--vio2)}
+.me,.ckbtn{border-radius:16px;background:rgba(255,255,255,.04)}
+@media (max-width:860px){aside{margin:10px;top:0;height:calc(100% - 20px);transform:translateX(calc(-100% - 24px))}body.nav aside{transform:none;z-index:65}}
+/* capsule controls */
+.btn{border-radius:999px;transition:transform .18s var(--ease),filter .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 12px 26px -12px rgba(139,124,255,.95)}
+.btn:active{transform:scale(.96)}
+.btn.g{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.btn.g:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -14px rgba(0,0,0,.8)}
+.btn.lg{border-radius:20px}.btn.sm{border-radius:999px}
+.seg{border-radius:999px;background:rgba(0,0,0,.22);border:1px solid var(--edge);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.seg button{border-radius:999px;transition:background .2s,color .2s,box-shadow .2s}
+.seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px -4px rgba(0,0,0,.6)}
+.cats button{border-radius:999px;background:rgba(255,255,255,.04);border-color:var(--edge);transition:background .2s,transform .2s var(--ease)}
+.cats button:hover{transform:translateY(-1px);background:rgba(255,255,255,.08)}
+.cats button.on{background:linear-gradient(180deg,#9a8cff,#7d6cf7);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -10px rgba(139,124,255,.9)}
+input.in,select.in,textarea.in,.search{border-radius:14px;background:rgba(0,0,0,.26);border-color:var(--edge);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:border-color .2s,box-shadow .2s}
+input.in:focus,select.in:focus,textarea.in:focus,.search:focus-within{border-color:rgba(139,124,255,.8);box-shadow:inset 0 1px 3px rgba(0,0,0,.4),0 0 0 4px rgba(139,124,255,.2)}
+.icon-btn{border-radius:14px;background:var(--glass);border-color:var(--edge);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+:focus-visible{outline:2px solid rgba(179,168,255,.9);outline-offset:2px;border-radius:12px}
+/* till tiles float above the glass */
+.tile{border-radius:20px;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 55%),rgba(42,38,76,.5);
+ box-shadow:inset 0 1px 0 var(--spec),var(--e1);transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(var(--ty,0)) scale(var(--s,1));
+ transition:transform .28s var(--ease),box-shadow .28s,border-color .2s}
+.tile:hover{--ty:-3px;box-shadow:inset 0 1px 0 var(--spec),var(--e2);border-color:rgba(179,168,255,.45)}
+.tile:active{--s:.96;--ty:0px;transition-duration:.08s}
+.tile .q{box-shadow:0 0 0 3px rgba(139,124,255,.25),0 6px 14px -4px rgba(139,124,255,.9)}
+.stepper{border-radius:999px}
+/* floating sheets */
+.drawer{inset:12px 12px 12px auto;width:min(600px,calc(100vw - 24px));border-radius:28px;border:1px solid var(--edge);
+ background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 40%),rgba(18,16,36,.78);-webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%);
+ box-shadow:inset 0 1px 0 var(--spec),var(--e3);transform:translateX(calc(100% + 30px));transition:transform .42s var(--ease);overflow:hidden}
+.drawer.open{transform:none}
+.drawer header,.drawer footer{border-color:rgba(255,255,255,.07)}
+.drawer .card{background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.scrim{background:rgba(5,4,14,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog{border-radius:28px;border:1px solid var(--edge);background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%),rgba(22,20,44,.82);
+ -webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%);box-shadow:inset 0 1px 0 var(--spec),var(--e3)}
+dialog[open]{animation:pop .32s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+dialog::backdrop{background:rgba(5,4,14,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.toast{border-radius:999px!important;background:rgba(28,26,54,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--edge)!important;box-shadow:inset 0 1px 0 var(--spec),var(--e2)!important}
+.mbar{border-radius:22px;background:rgba(28,26,54,.7);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border-color:var(--edge);box-shadow:inset 0 1px 0 var(--spec),var(--e3)}
+#demobar,#annbar .ann{border-radius:22px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.tag{border-radius:999px;padding:2px 9px}
+.tbl tbody tr{transition:background .15s}
+.tbl tbody tr:hover{background:rgba(255,255,255,.045)}
+/* charts: lit lines and soft volume */
+.chart .ln{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) drop-shadow(0 0 7px var(--glow,rgba(139,124,255,.55)))}
+.chart .pt{transition:opacity .15s}
+.chart rect{transition:opacity .2s,filter .2s}.chart rect:hover{filter:brightness(1.25) drop-shadow(0 0 8px rgba(139,124,255,.6))}
+.tip{border-radius:14px;background:rgba(22,20,44,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:var(--edge);box-shadow:var(--e2)}
+.spark path{filter:drop-shadow(0 0 4px rgba(139,124,255,.45))}
+/* lite devices and reduced motion keep everything flat and still */
+body.lite .card,body.lite .cart,body.lite .drawer,body.lite dialog,body.lite aside,body.lite .tile,body.lite .mbar{background:#15132b!important}
+body.lite .card::after,body.lite .tile::after{display:none}
+body.lite .tile,body.lite .kpi{transform:none!important}
+body.lite .chart .ln,body.lite .spark path{filter:none}
+@media (prefers-reduced-motion:reduce){body::before{transform:none!important}.tile,.kpi{transform:none!important}}
 /* --- v8: accounts --- */
 .aubar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.aubar .search{flex:1 1 220px}.aubar select.in{width:auto;min-width:180px;flex:0 1 240px}
 .who{display:flex;align-items:center;gap:10px;min-width:0}.who>div{min-width:0}.who b{display:block;font-size:13.5px}.who small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -600,8 +688,9 @@ function enterDemo(r = "owner", fresh = false) {
   cart = {}; localStorage.setItem(MODEK, "demo"); Object.assign(ROLE, JSON.parse(JSON.stringify(ROLE0))); AD = null; ANNS = demoAnns(); CLOUD = false; ME = null; clearInterval(syncTimer);
   if (fresh) { demo(); save(); } else load();
   role = ROLE[r] ? r : "owner"; localStorage.setItem(KEY + "-role", role);
-  $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + (role === "cashier" ? "pos" : "dash"));
-  go(role === "cashier" ? "pos" : "dash"); scrollTo({ top: 0 });
+  const want = location.hash.slice(1), start = ROLE[role].includes(want) ? want : role === "cashier" ? "pos" : role === "super" ? "a_over" : "dash";
+  $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + start);
+  go(start); scrollTo({ top: 0 });
 }
 function enterOffline() {
   let c = null; const tok = localStorage.getItem(TOKK); if (!tok) return false;
@@ -923,21 +1012,24 @@ function dlg(html, onMount) { const d = $("#dlg"); d.innerHTML = html; d.showMod
 
 /* ============ charts ============ */
 function lineChart(host, days, rows, series) {
-  const W = 760, H = 230, L = 46, B = 24, Tp = 10;
+  const W = 760, H = 230, L = 46, B = 24, Tp = 10, gid = Math.random().toString(36).slice(2, 7);
   const max = Math.max(1, ...rows.flatMap(r => series.map(s => r[s.k]))) * 1.1, big = max > 5000;
   const x = i => L + i * (W - L - 6) / Math.max(1, rows.length - 1), y = v => Tp + (1 - v / max) * (H - Tp - B);
   const p = k => rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join("");
   const step = Math.ceil(rows.length / 7);
   host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${[0, .25, .5, .75, 1].map(f => `<line class="gl" x1="${L}" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}"/><text class="ax" x="${L - 6}" y="${y(max * f) + 3}" text-anchor="end">${fmt(max * f / (big ? 1000 : 1), big ? 1 : 0)}${big ? "K" : ""}</text>`).join("")}
     ${rows.map((r, i) => i % step === 0 || i === rows.length - 1 ? `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${days[i].slice(8)}.${days[i].slice(5, 7)}</text>` : "").join("")}
-    ${series.map(s => `<path d="${p(s.k)} L${x(rows.length - 1)},${H - B} L${L},${H - B}Z" fill="${s.c}" opacity=".12"/><path d="${p(s.k)}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round"/>`).join("")}
+    <defs>${series.map((s, i) => `<linearGradient id="lg${gid}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".34"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient>`).join("")}</defs>
+    ${series.map((s, i) => `<path d="${p(s.k)} L${x(rows.length - 1)},${H - B} L${L},${H - B}Z" fill="url(#lg${gid}${i})"/><path class="ln" style="--glow:${s.c}99" d="${p(s.k)}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
+    ${series.map((s, i) => `<circle class="pt" data-i="${i}" r="5" fill="#0d0b1c" stroke="${s.c}" stroke-width="2.5" cx="0" cy="0" opacity="0"/>`).join("")}
     <line class="cl" y1="${Tp}" y2="${H - B}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4" opacity="0"/><rect class="hit" x="${L}" y="0" width="${W - L}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
   const svg = $("svg", host), tip = $(".tip", host), cl = $(".cl", host), hit = $(".hit", host);
   hit.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(rows.length - 1, Math.round(((e.clientX - r.left) / r.width * W - L) / ((W - L - 6) / Math.max(1, rows.length - 1)))));
     cl.setAttribute("x1", x(i)); cl.setAttribute("x2", x(i)); cl.setAttribute("opacity", 1);
+    $$(".pt", svg).forEach(c => { const sr = series[+c.dataset.i]; c.setAttribute("cx", x(i)); c.setAttribute("cy", y(rows[i][sr.k])); c.setAttribute("opacity", 1); });
     tip.style.left = x(i) / W * 100 + "%"; tip.style.top = y(rows[i][series[0].k]) / H * r.height + "px"; tip.style.opacity = 1;
     tip.innerHTML = `<b>${days[i]}</b><br>${series.map(s => `<span style="color:${s.c}">●</span> ${s.l}: ${money(rows[i][s.k], 0)}`).join("<br>")}`; };
-  hit.onpointerleave = () => { tip.style.opacity = 0; cl.setAttribute("opacity", 0); };
+  hit.onpointerleave = () => { tip.style.opacity = 0; cl.setAttribute("opacity", 0); $$(".pt", svg).forEach(c => c.setAttribute("opacity", 0)); };
 }
 function donut(parts, size = 120) {
   const tot = parts.reduce((a, p) => a + p.v, 0) || 1; let a0 = -Math.PI / 2; const R = 46, cx = 60, cy = 60;
@@ -1183,6 +1275,24 @@ function deviceDlg() {
 }
 function printHtml(html) { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; }
 const DEVI = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h2M14 14h2M8 18h2M14 18h2"/></svg>`;
+
+
+/* ============ Spatial UI: light follows the pointer, surfaces tilt gently, the room shifts with you ============ */
+(() => {
+  if (!matchMedia("(pointer:fine)").matches) return;
+  const calm = () => document.body.classList.contains("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ev = null, raf = 0, last = null;
+  const reset = el => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+  document.addEventListener("pointermove", e => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (calm()) return;
+    const de = document.documentElement; de.style.setProperty("--px", (ev.clientX / innerWidth - .5).toFixed(3)); de.style.setProperty("--py", (ev.clientY / innerHeight - .5).toFixed(3));
+    const el = ev.target && ev.target.closest ? ev.target.closest(".tile,.card") : null;
+    if (last && last !== el && last.isConnected) reset(last); last = el; if (!el) return;
+    const r = el.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", (ev.clientX - r.left).toFixed(0) + "px"); el.style.setProperty("--my", (ev.clientY - r.top).toFixed(0) + "px");
+    if (el.matches(".tile,.kpi")) { const k = el.matches(".tile") ? 7 : 3.5; el.style.setProperty("--ry", ((fx - .5) * k).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - fy) * k).toFixed(2) + "deg"); }
+  }); }, { passive: true });
+  document.addEventListener("pointerleave", () => { if (last && last.isConnected) reset(last); last = null; });
+})();
 
 /* ---- Kitchen display ---- */
 let kSeen = null, kSound = localStorage.getItem(KEY + "-ksound") !== "0", kTimer = 0;
@@ -1784,7 +1894,8 @@ function aflags() { const out = []; if (!AD) return out; for (const o of AD.orgs
 function adminBadges() { return { a_tasks: AD.tasks.filter(k => !k.done).length, a_clients: AD.orgs.filter(o => AD.now - o.created < 7 * DAYMS).length, a_support: AD.tickets.filter(k => k.status === "open").length, a_mod: aflags().length, a_fin: AD.orgs.filter(o => o.plan?.status === "overdue").length }; }
 function bars(host, labels, vals, color, f = v => fmt(v)) {
   const W = 760, H = 200, B = 22, mx = Math.max(1, ...vals) * 1.1, bw = (W - 10) / vals.length;
-  host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${[.5, 1].map(k => `<line class="gl" x1="0" x2="${W}" y1="${(H - B) * (1 - k / 1.1)}" y2="${(H - B) * (1 - k / 1.1)}"/>`).join("")}${vals.map((v, i) => { const h = v / mx * (H - B - 6); return `<rect x="${(i * bw + 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${color}" opacity="${i === vals.length - 1 ? .55 : .9}"><title>${labels[i]} · ${f(v)}</title></rect>`; }).join("")}
+  const gid = "b" + Math.random().toString(36).slice(2, 7);
+  host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".28"/></linearGradient></defs>${[.5, 1].map(k => `<line class="gl" x1="0" x2="${W}" y1="${(H - B) * (1 - k / 1.1)}" y2="${(H - B) * (1 - k / 1.1)}"/>`).join("")}${vals.map((v, i) => { const h = v / mx * (H - B - 6); return `<rect x="${(i * bw + 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="url(#${gid})" opacity="${i === vals.length - 1 ? .55 : 1}"><title>${labels[i]} · ${f(v)}</title></rect>`; }).join("")}
     ${labels.map((l, i) => i % Math.ceil(labels.length / 8) === 0 ? `<text class="ax" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l.slice(8)}.${l.slice(5, 7)}</text>` : "").join("")}</svg>`;
 }
 const aview = fn => async function () { $("#view").innerHTML = `<div class="card"><p class="empty">${t("loading")}</p></div>`; try { await loadA(); } catch (e) { $("#view").innerHTML = `<div class="card"><p class="empty">${esc(errMsg(e))}</p></div>`; return; } if (!APAGES.includes(page)) return; shell(); fn(); };
