@@ -1,0 +1,23 @@
+{
+  "name": "Ghostdesk · Restaurant OS",
+  "short_name": "Ghostdesk",
+  "description": "Till, kitchen display, delivery, stock and profit for restaurants. By Midnight Ghost Studio.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0a0914",
+  "theme_color": "#0a0914",
+  "categories": ["business", "food", "productivity"],
+  "icons": [
+    { "src": "/console/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/console/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/console/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Point of sale", "url": "/#pos", "icons": [{ "src": "/console/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kitchen", "url": "/#kds", "icons": [{ "src": "/console/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

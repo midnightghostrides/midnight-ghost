@@ -20,6 +20,6 @@ print("index.html", round(len(html) / 1024), "KB · app.js", round(len(js) / 102
 import shutil
 D = os.path.join(H, "..", "..", "ghostdesk-panel")
 os.makedirs(os.path.join(D, "console"), exist_ok=True)
-for f in ("index.html", "app.js", "sw.js"): shutil.copy(os.path.join(H, f), os.path.join(D, "console", f))
+for f in ("index.html", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"): shutil.copy(os.path.join(H, f), os.path.join(D, "console", f))
 shutil.copy(os.path.join(H, "..", "favicon.svg"), os.path.join(D, "favicon.svg"))
 print("copied to ghostdesk-panel")

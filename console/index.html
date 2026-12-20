@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="/console/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/console/icon-192.png">
 <title>Ghostdesk · Restaurant OS</title>
 <meta name="description" content="Ghostdesk: POS, recipe costing, inventory, purchases, expenses, P&L and analytics for fast-food restaurants. Built by Midnight Ghost Studio.">
 <meta name="theme-color" content="#0a0914">
@@ -282,6 +285,57 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 .dfoot{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dfoot b{font-size:16px;margin-right:auto}
 .dact{display:grid;grid-template-columns:1fr auto;gap:6px}.dact .btn{width:auto}
 .top .r{min-width:0;max-width:100%}#dlt,#asf,#oper{max-width:100%;overflow-x:auto;scrollbar-width:none}#dlt::-webkit-scrollbar{display:none}
+
+/* --- v7: POS terminals, Android tablets, low-power devices --- */
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,.tile,nav a,.seg button,.cats button{touch-action:manipulation}
+.tile,.cats,.seg,nav,.stepper,.mbar,.kds .tk{-webkit-user-select:none;user-select:none}
+body.touch .btn{min-height:44px}body.touch .btn.sm{min-height:38px}
+body.touch .in{min-height:44px;font-size:16px}
+body.touch .cats button{padding:11px 16px;font-size:14px}
+body.touch .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+body.touch .tile{min-height:118px;padding:16px}body.touch .tile b{font-size:15px}body.touch .tile .p{font-size:15.5px}
+body.touch .stepper button{width:40px;height:40px;font-size:20px}
+body.touch .cl li .nm b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+body.touch .seg button{min-height:38px;padding-left:12px;padding-right:12px}
+body.touch nav a{padding:11px 10px}
+body.touch .tile:hover{border-color:var(--line2)}
+/* register layout: on any landscape screen the till fits the screen, menu and cart scroll on their own */
+.pos.fit{height:var(--posh,auto);align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.pos.fit>div:first-child{display:flex;flex-direction:column;min-height:0}
+.pos.fit .tiles{overflow-y:auto;flex:1;min-height:0;align-content:start;padding:2px 4px 8px 2px;overscroll-behavior:contain}
+.pos.fit .cart{position:static;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pos.fit .cart>#cl{flex:1;min-height:60px;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.pos.fit .cart .dlbox{max-height:40%;overflow-y:auto;flex:none}
+body.posfit main{padding-bottom:12px}
+body.posfit .toasts{bottom:auto;top:max(14px,env(safe-area-inset-top))}
+@media (max-height:760px){.pos.fit .cart{padding:12px 14px}.pos.fit .cart .ch{margin-bottom:8px}.pos.fit .cart .otype{margin-bottom:8px}.pos.fit .cart .tot{padding:3px 0;font-size:13px}.pos.fit .cart .tot.big{font-size:18px;padding-top:6px}
+ .pos.fit .cart .btn.lg{min-height:48px;padding:10px}.pos.fit .cats{flex-wrap:nowrap;margin-bottom:8px}.pos.fit .cart #cl li{padding:6px 0}.pos.fit .cart .ometa{margin-bottom:6px}}
+/* compact menu rail for terminals and landscape tablets */
+body.rail .app{grid-template-columns:74px 1fr}
+body.rail aside{padding:12px 8px;align-items:stretch}
+body.rail .brand{justify-content:center;padding:4px 0}body.rail .brand>div,body.rail .ckbtn span,body.rail .ckbtn kbd,body.rail nav h6,body.rail .roles,body.rail .demo,body.rail .me>div,body.rail .sync span{display:none}
+body.rail .ckbtn{justify-content:center;padding:10px 0}
+body.rail nav h6+a{margin-top:12px}
+body.rail nav a{position:relative;justify-content:center;padding:12px 0;font-size:0;gap:0}
+body.rail nav a svg{width:21px;height:21px}
+body.rail nav a .badge{position:absolute;top:3px;right:6px;font-size:10px;padding:0 5px;line-height:16px;margin:0}
+body.rail .me{flex-direction:column;justify-content:center;padding:8px 0;gap:8px}body.rail #so{font-size:0;width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center}body.rail #so::before{content:"\23FB";font-size:18px;line-height:1}
+body.rail nav{scrollbar-width:none}body.rail nav::-webkit-scrollbar{display:none}
+/* low-power devices: no blur, no shadows, no motion */
+body.lite *,body.lite *::before,body.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important;box-shadow:none!important}
+body.lite aside{background:#0c0b18}body.lite .card{background:#13112a}
+/* standalone / fullscreen app */
+@media (display-mode:standalone),(display-mode:fullscreen){main{padding-top:max(14px,env(safe-area-inset-top))}}
+.mbar{bottom:max(10px,env(safe-area-inset-bottom))}
+.devrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.devrow:first-of-type{border-top:0}.devrow b{display:block;font-size:13.5px}.devrow small{color:var(--mute);font-size:12px}
+.devrow .seg{flex-wrap:nowrap}
+#scanok{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:90;pointer-events:none}
+/* thermal receipts */
+#printArea .receipt.th{width:var(--pw,72mm);margin:0 auto;padding:0;background:#fff;color:#000;font:12px/1.35 "Courier New",ui-monospace,monospace;border:0;box-shadow:none}
+#printArea .receipt.th b{color:#000}#printArea .receipt.th hr{border:0;border-top:1px dashed #000;margin:6px 0}
+#printArea .receipt.th .l{display:flex;justify-content:space-between;gap:8px}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;padding:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -316,6 +370,6 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 <div id="printArea" hidden></div>
 <div id="authv" hidden></div>
 
-<script src="/console/app.js?v=757235eeba"></script>
+<script src="/console/app.js?v=41ec9bb038"></script>
 </body>
 </html>

@@ -98,6 +98,7 @@ const COLL = { ing: "ings", item: "items", cat: "cats", purchase: "purchases", w
 const IDR = /^[\w-]{1,40}$/, idv = v => typeof v === "string" && IDR.test(v), DR = /^\d{4}-\d{2}-\d{2}$/, OT = ["here", "away", "deliv"], OS = ["new", "prep", "ready", "done"];
 const N = (v, a = -1e9, b = 1e9) => { const n = +v; return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : 0; };
 const S2 = (v, m = 200) => typeof v === "string" ? v.slice(0, m) : "";
+const BC = v => typeof v === "string" && /^[\w.-]{4,32}$/.test(v.trim()) ? v.trim() : "";
 const NM = n => ({ ka: S2(n?.ka, 80), en: S2(n?.en, 80), fr: S2(n?.fr, 80) });
 const HEV = ["order", "refund", "low_stock", "support"], CHN = ["direct", "web", "ubereats", "deliveroo", "wolt", "glovo", "bolt"], PLATF = ["ubereats", "deliveroo", "wolt", "glovo", "bolt"], DSS = ["wait", "out", "done"];
 const PH = v => typeof v === "string" && /^[+\d][\d\s().-]{5,24}$/.test(v.trim()) ? v.trim() : "";
@@ -107,7 +108,7 @@ function cleanEnt(type, j) {
   const dt = v => DR.test(v) ? v : ds(new Date());
   switch (type) {
     case "ing": return { id, name: NM(j.name), unit: ["kg", "l", "pcs"].includes(j.unit) ? j.unit : "kg", cost: N(j.cost, 0), waste: N(j.waste, 0, 90), stock: N(j.stock), min: N(j.min, 0), sup: S2(j.sup, 80) };
-    case "item": return { id, cat: idv(j.cat) ? j.cat : "", em: "", name: NM(j.name), price: N(j.price, 0), pack: N(j.pack, 0), active: j.active !== false,
+    case "item": return { id, cat: idv(j.cat) ? j.cat : "", em: "", name: NM(j.name), price: N(j.price, 0), pack: N(j.pack, 0), active: j.active !== false, bc: BC(j.bc),
       recipe: (Array.isArray(j.recipe) ? j.recipe : []).map(l => l && idv(l.item) ? { item: l.item, qty: N(l.qty, 0) } : l && idv(l.ing) ? { ing: l.ing, qty: N(l.qty, 0) } : null).filter(Boolean) };
     case "cat": return { id, em: "", name: NM(j.name) };
     case "expense": return { id, name: S2(j.name, 80), cat: ECATS.includes(j.cat) ? j.cat : "e_other", amount: N(j.amount, 0), period: j.period === "once" ? "once" : "monthly", date: dt(j.date) };
@@ -495,7 +496,7 @@ function shell() {
   $("#roles").hidden = true;
   $("#roles").innerHTML = CLOUD ? "" : ["owner", "manager", "cashier"].map(r => `<button data-r="${r}" class="${r === role ? "on" : ""}">${t(r)}</button>`).join("");
   const w = who();
-  $("#me").innerHTML = `<span class="av">${esc(w.split(" ").map(s => s[0]).join("").slice(0, 2))}</span><div style="min-width:0;flex:1"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(w)}</b><small>${t(role)}${CLOUD ? "" : " · " + t("demo_short")}</small></div>${CLOUD ? `<button class="btn sm g" id="so">${t("signout")}</button>` : ""}`;
+  $("#me").innerHTML = `<span class="av">${esc(w.split(" ").map(s => s[0]).join("").slice(0, 2))}</span><div style="min-width:0;flex:1"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(w)}</b><small>${t(role)}${CLOUD ? "" : " · " + t("demo_short")}</small></div>${CLOUD ? `<button class="btn sm g" id="so" title="${t("signout")}">${t("signout")}</button>` : ""}`;
   if (CLOUD) $("#so").onclick = () => signOut();
   $$("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
 }
@@ -506,7 +507,8 @@ function go(p) {
   shell();
   $("#title").textContent = t(p); $("#subtitle").textContent = t(SUB[p]);
   $("#topR").innerHTML = ""; $("#view").innerHTML = "";
-  VIEWS[p]();
+  posRefresh = null; fitPos.done = false; document.body.classList.remove("posfit");
+  VIEWS[p](); applyDev();
   if (location.hash.slice(1) !== p) history.replaceState(null, "", "#" + p);
 }
 const rerender = () => { const y = scrollY; go(page); scrollTo(0, y); };
@@ -635,13 +637,15 @@ VIEWS.pos = function () {
     $("#payCard").disabled = $("#payCash").disabled = !ids.length;
     const cnt = ids.reduce((a, id) => a + cart[id], 0); $("#mbar").classList.toggle("hide", !cnt); $("#mbn").textContent = `${cnt} × · ${t("total")}`; $("#mbt").textContent = money(tot);
   };
-  drawTiles(); drawCart();
-  $("#pcats").onclick = e => { const b = e.target.closest("button"); if (!b) return; posCat = b.dataset.c; $$("#pcats button").forEach(x => x.classList.toggle("on", x === b)); drawTiles(); };
+  drawTiles(); drawCart(); posRefresh = () => { if ($("#tiles")) { drawTiles(); drawCart(); } };
+  $("#topR").innerHTML = `<button class="btn sm g" id="devb" title="${L("ეს მოწყობილობა", "This device", "Cet appareil")}">${DEVI}<span>${L("ტერმინალი", "Terminal", "Terminal")}</span></button>`; $("#devb").onclick = deviceDlg;
+  requestAnimationFrame(fitPos);
+  $("#pcats").onclick = e => { const b = e.target.closest("button"); if (!b) return; posCat = b.dataset.c; $$("#pcats button").forEach(x => x.classList.toggle("on", x === b)); drawTiles(); $("#tiles").scrollTop = 0; };
   $("#tiles").onclick = e => { const b = e.target.closest(".tile"); if (!b) return; cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1; drawTiles(); drawCart(); };
   $("#cl").onclick = e => { const b = e.target.closest("button[data-d]"); if (!b) return; const id = b.dataset.id; cart[id] = Math.max(0, (cart[id] || 0) + +b.dataset.d); if (!cart[id]) delete cart[id]; drawTiles(); drawCart(); };
   $("#tots").onclick = e => { const b = e.target.closest("#disc button"); if (!b) return; posDisc = +b.dataset.d; drawCart(); };
   $("#clr").onclick = () => { cart = {}; posDisc = 0; posTable = posNote = ""; $("#otable").value = $("#onote").value = ""; drawTiles(); drawCart(); };
-  $("#otype").onclick = e => { const b = e.target.closest("button"); if (!b) return; posType = b.dataset.k; $$("#otype button").forEach(x => x.classList.toggle("on", x === b)); $("#otable").hidden = posType !== "here"; $("#dlbox").hidden = posType !== "deliv"; drawCart(); };
+  $("#otype").onclick = e => { const b = e.target.closest("button"); if (!b) return; posType = b.dataset.k; $$("#otype button").forEach(x => x.classList.toggle("on", x === b)); $("#otable").hidden = posType !== "here"; $("#dlbox").hidden = posType !== "deliv"; drawCart(); fitPos(); };
   const dlRead = () => { posDl = { ch: $("#dlch").value, phone: $("#dlph").value, name: $("#dlnm").value, addr: $("#dladdr").value, zone: $("#dlzone").value, cod: $("#dlcod").checked, ref: $("#dlref").value }; };
   $("#dlbox").addEventListener("input", e => { dlRead();
     if (e.target.id === "dlph") { const c = custBy(posDl.phone); $("#dlhint").textContent = c ? `${t("dl_known")} · ${c.n} ${t("orders").toLowerCase()}` : "";
@@ -673,7 +677,7 @@ VIEWS.pos = function () {
       document.body.classList.remove("busy"); cacheState(true);
     }
     cart = {}; posDisc = 0; posTable = posNote = ""; if (dl) posDl = { ch: posDl.ch, phone: "", name: "", addr: "", zone: "", cod: false, ref: "" };
-    receipt(o); $("#otable").value = $("#onote").value = ""; if (dl) { ["#dlph", "#dlnm", "#dladdr", "#dlref"].forEach(k => $(k).value = ""); $("#dlzone").value = ""; $("#dlcod").checked = false; $("#dlhint").textContent = ""; } drawTiles(); drawCart(); shell(); $("#ono").textContent = "#" + S.counter;
+    receipt(o, true); $("#otable").value = $("#onote").value = ""; if (dl) { ["#dlph", "#dlnm", "#dladdr", "#dlref"].forEach(k => $(k).value = ""); $("#dlzone").value = ""; $("#dlcod").checked = false; $("#dlhint").textContent = ""; } drawTiles(); drawCart(); shell(); $("#ono").textContent = "#" + S.counter;
     offline ? toast(`#${o.id} · ${t("off_saved")}`, "var(--amber)") : toast(`#${o.id} · ${t("paid")} ${money(orderTotal(o))} · ${t("deducted")}`);
     const lowNow = S.ings.filter(g => stockState(g) !== "ok").length; if (lowNow && role !== "cashier") setTimeout(() => toast(`${t("lowstock")}: ${lowNow}`, "var(--amber)"), 400);
   };
@@ -681,17 +685,108 @@ VIEWS.pos = function () {
   $("#mbgo").onclick = () => $(".cart").scrollIntoView({ behavior: "smooth" });
   new IntersectionObserver(([en]) => $("#mbar") && $("#mbar").style.setProperty("visibility", en.isIntersecting ? "hidden" : "visible")).observe($(".cart"));
 };
-function receipt(o) {
+function receipt(o, fresh) {
   const g = o.lines.reduce((a, [, q, p]) => a + q * p, 0), tot = g * (1 - o.disc / 100) + (o.dl?.fee || 0);
-  const html = `<div class="receipt">${o.void ? `<div class="rvoid">${t("voided")} · ${esc(o.void.reason)}</div>` : ""}<div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>${new Date(o.t).toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}<br>${t("order")} #${esc(o.id)}${o.pending ? ` · ${t("off_tag")}` : ""}<br>${t("t_" + o.type)}${o.table ? ` · ${t("table")} ${esc(o.table)}` : ""}${o.dl ? ` · ${t("ch_" + o.dl.ch)}${o.dl.ref ? " " + esc(o.dl.ref) : ""}` : ""}</div>${o.dl && o.dl.addr ? `<hr><div><b>${esc(o.dl.name)}</b> · ${esc(o.dl.phone)}<br>${esc(o.dl.addr)}</div>` : ""}<hr>
+  const html = `<div class="receipt${DEV.paper === "a4" ? "" : " th"}">${o.void ? `<div class="rvoid">${t("voided")} · ${esc(o.void.reason)}</div>` : ""}<div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>${new Date(o.t).toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}<br>${t("order")} #${esc(o.id)}${o.pending ? ` · ${t("off_tag")}` : ""}<br>${t("t_" + o.type)}${o.table ? ` · ${t("table")} ${esc(o.table)}` : ""}${o.dl ? ` · ${t("ch_" + o.dl.ch)}${o.dl.ref ? " " + esc(o.dl.ref) : ""}` : ""}</div>${o.dl && o.dl.addr ? `<hr><div><b>${esc(o.dl.name)}</b> · ${esc(o.dl.phone)}<br>${esc(o.dl.addr)}</div>` : ""}<hr>
     ${o.lines.map(([id, q, p]) => `<div class="l"><span>${q} × ${esc(nm(ITEM(id)))}</span><span>${money(q * p)}</span></div>`).join("")}<hr>
     ${o.disc ? `<div class="l"><span>${t("discount")} ${o.disc}%</span><span>−${money(g - (tot - (o.dl?.fee || 0)))}</span></div>` : ""}${o.dl?.fee ? `<div class="l"><span>${t("dl_fee")}</span><span>${money(o.dl.fee)}</span></div>` : ""}<div class="l"><span>${t("vat")} ${S.cfg.vat}% (${t("incl")})</span><span>${money(tot - net(tot))}</span></div>
     <div class="l" style="font-weight:700;font-size:15px"><span>${t("total")}</span><span>${money(tot)}</span></div><div class="l"><span>${t(o.pay)}</span><span>${o.dl?.cod && o.ds !== "done" ? t("cod_collect") : t("paid")}</span></div>${o.note ? `<hr><div>${t("note")}: ${esc(o.note)}</div>` : ""}<hr><div style="text-align:center">${t("thanks")}</div></div>`;
   const canVoid = role !== "cashier" && !o.void && !o.pending;
   dlg(`<h3>${t("receipt")}</h3>${html}<div class="row">${canVoid ? `<button class="btn red" id="rv" style="margin-right:auto">${t("void")}</button>` : ""}<button class="btn g" id="rp">${t("print")}</button><button class="btn" id="rx">${t("close")}</button></div>`, d => {
-    $("#rx", d).onclick = () => d.close(); if (canVoid) $("#rv", d).onclick = () => { d.close(); voidOrder(o); }; $("#rp", d).onclick = () => { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; };
+    $("#rx", d).onclick = () => d.close(); if (canVoid) $("#rv", d).onclick = () => { d.close(); voidOrder(o); }; $("#rp", d).onclick = () => printHtml(html);
+    if (fresh && DEV.autoprint) setTimeout(() => printHtml(html), 60);
   });
 }
+
+
+/* ============ this device: terminal / tablet settings (stored on the device only) ============ */
+const DEVK = "ghostdesk-dev";
+const DEV = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem(DEVK) || "{}") || {}; } catch (_) {}
+  const pick = (v, ok, def) => ok.includes(v) ? v : def;
+  return { paper: pick(d.paper, ["80", "58", "a4"], "80"), autoprint: d.autoprint === true, wake: d.wake !== false, lite: pick(d.lite, ["auto", "on", "off"], "auto"), rail: pick(d.rail, ["auto", "on", "off"], "auto"), touch: pick(d.touch, ["auto", "on", "off"], "auto"), scan: d.scan !== false }; })();
+const saveDev = () => { localStorage.setItem(DEVK, JSON.stringify(DEV)); applyDev(); };
+const isTouch = () => matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0;
+const lowPower = () => (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && isTouch());
+function applyDev() {
+  const b = document.body, w = innerWidth, touch = DEV.touch === "on" || (DEV.touch === "auto" && isTouch());
+  b.classList.toggle("touch", touch);
+  b.classList.toggle("lite", DEV.lite === "on" || (DEV.lite === "auto" && !!lowPower()));
+  b.classList.toggle("rail", w > 860 && (DEV.rail === "on" || (DEV.rail === "auto" && touch && w < 1280)));
+  let st = $("#pagesz"); if (!st) { st = document.createElement("style"); st.id = "pagesz"; document.head.append(st); }
+  st.textContent = DEV.paper === "a4" ? "@page{margin:12mm}" : `@page{size:${DEV.paper}mm auto;margin:0}#printArea{--pw:${DEV.paper === "58" ? "48mm" : "72mm"}}@media print{#printArea{padding:2mm 0!important}}`;
+  fitPos(); wake();
+}
+function fitPos() {
+  const p = $(".pos"), on = !!p && innerWidth > 860 && innerHeight >= 420;
+  document.body.classList.toggle("posfit", on); if (!p) return; p.classList.toggle("fit", on);
+  if (!on) return;
+  // short screens (terminals with banners above the till): the till takes the whole screen and the page scrolls to it once
+  let h = innerHeight - (p.getBoundingClientRect().top + scrollY) - 12, full = h < 440;
+  if (full) h = innerHeight - 16;
+  p.style.setProperty("--posh", h + "px");
+  if (full && !fitPos.done) { fitPos.done = true; setTimeout(() => { const q = $(".pos.fit"); if (q) scrollTo({ top: q.getBoundingClientRect().top + scrollY - 8 }); }, 30); }
+}
+addEventListener("resize", () => { clearTimeout(fitPos.t); fitPos.t = setTimeout(applyDev, 120); });
+// keep the screen on while the till or kitchen screen is open
+let wakeLock = null;
+async function wake() {
+  const want = DEV.wake && S && document.visibilityState === "visible" && $("#authv").hidden;
+  try { if (want && !wakeLock && "wakeLock" in navigator) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); }
+    else if (!want && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (_) { wakeLock = null; }
+}
+document.addEventListener("visibilitychange", wake);
+const fsOn = () => !!document.fullscreenElement;
+async function toggleFs() { try { fsOn() ? await document.exitFullscreen() : await document.documentElement.requestFullscreen({ navigationUI: "hide" }); } catch (_) { toast(L("სრული ეკრანი ამ მოწყობილობაზე მიუწვდომელია", "Full screen isn't available on this device", "Plein écran indisponible sur cet appareil"), "var(--amber)"); } }
+let installEv = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; });
+addEventListener("appinstalled", () => { installEv = null; toast(L("აპი დაინსტალირდა", "App installed", "Application installée")); });
+const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+// USB / Bluetooth barcode scanners type the code fast and press Enter
+const scanBuf = { s: "", t: 0, from: null };
+document.addEventListener("keydown", e => {
+  if (!DEV.scan || !S || !$("#authv").hidden || e.ctrlKey || e.metaKey || e.altKey || $("#drawer").classList.contains("open") || $("#dlg").open) return;
+  const now = performance.now(), gap = now - scanBuf.t; scanBuf.t = now;
+  if (e.key === "Enter") { const code = scanBuf.s; scanBuf.s = "";
+    if (code.length >= 4 && gap < 80) { const tgt = e.target; if (tgt && tgt.matches && tgt.matches("input,textarea") && tgt === scanBuf.from) { tgt.value = tgt.value.slice(0, Math.max(0, tgt.value.length - code.length)); tgt.dispatchEvent(new Event("input", { bubbles: true })); }
+      if (onScan(code)) { e.preventDefault(); e.stopPropagation(); } }
+    return; }
+  if (e.key.length !== 1) return;
+  if (gap > 80) { scanBuf.s = ""; scanBuf.from = e.target; }
+  scanBuf.s = (scanBuf.s + e.key).slice(-48);
+}, true);
+function onScan(code) {
+  const c = code.trim(), it = S.items.find(i => i.bc && i.bc === c);
+  if (!it) { toast(`${L("შტრიხკოდი ვერ მოიძებნა", "Barcode not found", "Code-barres inconnu")}: ${c}`, "var(--amber)"); return true; }
+  if (!it.active) { toast(`${nm(it)} · ${L("გამორთულია", "inactive", "inactif")}`, "var(--amber)"); return true; }
+  if (!ROLE[role].includes("pos")) return false;
+  cart[it.id] = (cart[it.id] || 0) + 1;
+  if (page === "pos" && posRefresh) posRefresh(); else go("pos");
+  toast(`+1 ${nm(it)}`); return true;
+}
+let posRefresh = null;
+function deviceDlg() {
+  const seg = (k, opts) => `<div class="seg" data-dev="${k}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(DEV[k]) === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  const AUTO = L("ავტო", "Auto", "Auto"), ON = L("ჩართ.", "On", "Oui"), OFF = L("გამორთ.", "Off", "Non");
+  const row = (title, sub, ctl) => `<div class="devrow"><div><b>${title}</b><small>${sub}</small></div>${ctl}</div>`;
+  dlg(`<h3>${L("ეს მოწყობილობა", "This device", "Cet appareil")}</h3><p class="note" style="margin:4px 0 8px">${L("პარამეტრები ინახება მხოლოდ ამ ტერმინალზე ან პლანშეტზე.", "These settings are saved on this terminal or tablet only.", "Ces réglages sont enregistrés sur ce terminal ou cette tablette uniquement.")}</p>
+    ${row(L("ჩეკის ქაღალდი", "Receipt paper", "Papier ticket"), L("თერმული პრინტერი 80 ან 58 მმ, ან ჩვეულებრივი A4", "Thermal printer 80 or 58 mm, or regular A4", "Imprimante thermique 80 ou 58 mm, ou A4"), seg("paper", [["80", "80 mm"], ["58", "58 mm"], ["a4", "A4"]]))}
+    ${row(L("ჩეკის ავტომატური ბეჭდვა", "Print receipt automatically", "Imprimer le ticket automatiquement"), L("გადახდისთანავე იხსნება ბეჭდვა", "Opens printing right after payment", "Lance l'impression dès le paiement"), seg("autoprint", [["true", ON], ["false", OFF]]))}
+    ${row(L("ეკრანი არ ჩაქრეს", "Keep screen on", "Garder l'écran allumé"), L("სალაროსა და სამზარეულოს ეკრანისთვის", "For the till and the kitchen screen", "Pour la caisse et l'écran cuisine"), seg("wake", [["true", ON], ["false", OFF]]))}
+    ${row(L("შტრიხკოდის სკანერი", "Barcode scanner", "Lecteur de codes-barres"), L("USB ან Bluetooth სკანერი პროდუქტს კალათაში ამატებს", "A USB or Bluetooth scanner adds the item to the cart", "Un lecteur USB ou Bluetooth ajoute l'article au panier"), seg("scan", [["true", ON], ["false", OFF]]))}
+    ${row(L("სენსორული რეჟიმი", "Touch mode", "Mode tactile"), L("დიდი ღილაკები თითისთვის", "Bigger buttons for fingers", "Boutons plus grands pour les doigts"), seg("touch", [["auto", AUTO], ["on", ON], ["off", OFF]]))}
+    ${row(L("კომპაქტური მენიუ", "Compact menu", "Menu compact"), L("მხოლოდ ხატულები, მეტი ადგილი სალაროსთვის", "Icons only, more room for the till", "Icônes seules, plus de place pour la caisse"), seg("rail", [["auto", AUTO], ["on", ON], ["off", OFF]]))}
+    ${row(L("მსუბუქი რეჟიმი", "Light mode for older devices", "Mode léger pour appareils modestes"), L("ანიმაციისა და ბუნდოვანი ეფექტების გარეშე", "No animations or blur effects", "Sans animations ni effets de flou"), seg("lite", [["auto", AUTO], ["on", ON], ["off", OFF]]))}
+    <div class="row" style="flex-wrap:wrap"><button class="btn g" id="dvfs">${fsOn() ? L("სრული ეკრანიდან გამოსვლა", "Exit full screen", "Quitter le plein écran") : L("სრული ეკრანი", "Full screen", "Plein écran")}</button>${installEv && !standalone() ? `<button class="btn g" id="dvin">${L("აპის დაყენება", "Install app", "Installer l'application")}</button>` : ""}<button class="btn g" id="dvtp">${L("სატესტო ჩეკი", "Test receipt", "Ticket de test")}</button><button class="btn" id="dvx" style="margin-left:auto">${t("close")}</button></div>
+    ${standalone() ? "" : `<p class="note" style="margin-top:8px">${L("Android: Chrome მენიუ ⋮ → „მთავარ ეკრანზე დამატება“ — Ghostdesk გაიხსნება როგორც ცალკე აპი.", "Android: Chrome menu ⋮ → “Add to Home screen” — Ghostdesk then opens as its own app.", "Android : menu Chrome ⋮ → « Ajouter à l'écran d'accueil » — Ghostdesk s'ouvre alors comme une application.")}</p>`}`, d => {
+    d.onclick = e => { const b = e.target.closest("[data-dev] button"); if (!b) return; const k = b.parentElement.dataset.dev, v = b.dataset.v;
+      DEV[k] = v === "true" ? true : v === "false" ? false : v; saveDev(); $$("button", b.parentElement).forEach(x => x.classList.toggle("on", x === b)); };
+    $("#dvx", d).onclick = () => d.close();
+    $("#dvfs", d).onclick = async () => { await toggleFs(); d.close(); };
+    if ($("#dvin", d)) $("#dvin", d).onclick = async () => { d.close(); installEv.prompt(); await installEv.userChoice.catch(() => {}); installEv = null; };
+    $("#dvtp", d).onclick = () => printHtml(`<div class="receipt th"><div style="text-align:center"><b>${esc(S.cfg.name)}</b><br>Ghostdesk · ${L("სატესტო ჩეკი", "Test receipt", "Ticket de test")}<br>${new Date().toLocaleString(L("ka-GE", "en-GB", "fr-FR"))}</div><hr><div class="l"><span>1 × Test</span><span>${money(1)}</span></div><hr><div style="text-align:center">${DEV.paper === "a4" ? "A4" : DEV.paper + " mm"} · OK</div></div>`);
+  });
+}
+function printHtml(html) { const pa = $("#printArea"); pa.innerHTML = html; pa.hidden = false; print(); pa.hidden = true; }
+const DEVI = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h2M14 14h2M8 18h2M14 18h2"/></svg>`;
 
 /* ---- Kitchen display ---- */
 let kSeen = null, kSound = localStorage.getItem(KEY + "-ksound") !== "0", kTimer = 0;
@@ -918,7 +1013,7 @@ function editItem(orig) {
     <div class="body"><div class="fr"><label class="f">${t("name")} (KA)<input class="in" id="fnka" value="${esc(it.name.ka)}"></label><label class="f">${t("name")} (EN)<input class="in" id="fnen" value="${esc(it.name.en)}"></label><label class="f">${t("name")} (FR)<input class="in" id="fnfr" value="${esc(it.name.fr || "")}"></label></div>
     <div class="fr"><label class="f">${t("category")}<select class="in" id="fcat">${S.cats.map(c => `<option value="${c.id}" ${c.id === it.cat ? "selected" : ""}>${esc(nm(c))}</option>`).join("")}</select></label>
       <label class="f">${t("price")} (${CUR[S.cfg.cur]}, ${L("დღგ-ით", "incl. VAT", "TTC")})<input class="in num" id="fprice" type="number" step="0.1" min="0" value="${it.price}"></label></div>
-    <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="fact" ${it.active ? "checked" : ""}> ${t("active")}</label>
+    <div class="fr"><label class="f">${L("შტრიხკოდი", "Barcode", "Code-barres")}<input class="in" id="fbc" value="${esc(it.bc || "")}" maxlength="32" autocomplete="off" placeholder="${L("დაასკანერე ან ჩაწერე", "Scan or type", "Scannez ou saisissez")}"></label><label style="display:flex;gap:8px;align-items:center;font-size:13px;align-self:end;padding-bottom:12px"><input type="checkbox" id="fact" ${it.active ? "checked" : ""}> ${t("active")}</label></div>
     <div><div class="ch" style="margin-bottom:8px"><h3>${t("recipe")}</h3><div class="r"><button class="btn sm g" id="addL">${t("addline")}</button><button class="btn sm g" id="addS">${t("addsub")}</button></div></div><div id="lines" style="display:flex;flex-direction:column;gap:6px"></div>
       <div class="rl" style="margin-top:8px"><span style="font-size:13px">${t("pack")}</span><input class="in num" id="fpack" type="number" step="0.05" min="0" value="${it.pack || 0}"><span class="u">${CUR[S.cfg.cur]}</span><span></span><span></span></div></div>
     <div id="costv"></div></div>
@@ -955,7 +1050,9 @@ function editItem(orig) {
     $("#fsave", d).onclick = () => {
       it.name = { ka: $("#fnka", d).value.trim(), en: $("#fnen", d).value.trim(), fr: $("#fnfr", d).value.trim() }; if (!it.name.ka && !it.name.en && !it.name.fr) return toast(t("required"), "var(--red)");
       it.name.en ||= it.name.fr || it.name.ka; it.name.ka ||= it.name.en; it.name.fr ||= it.name.en;
-      it.cat = $("#fcat", d).value; it.active = $("#fact", d).checked; it.price = +$("#fprice", d).value || 0; it.pack = +$("#fpack", d).value || 0;
+      const bc = $("#fbc", d).value.trim(); if (bc && !BC(bc)) return toast(L("შტრიხკოდი: 4–32 ასო ან ციფრი", "Barcode: 4–32 letters or digits", "Code-barres : 4 à 32 lettres ou chiffres"), "var(--red)");
+      if (bc && S.items.some(x => x.id !== it.id && x.bc === bc)) return toast(L("ეს შტრიხკოდი უკვე სხვა პროდუქტს აქვს", "This barcode is already used by another item", "Ce code-barres est déjà utilisé"), "var(--red)");
+      it.bc = bc; it.cat = $("#fcat", d).value; it.active = $("#fact", d).checked; it.price = +$("#fprice", d).value || 0; it.pack = +$("#fpack", d).value || 0;
       if (it.price <= 0) return toast(t("price_gt0"), "var(--red)");
       it.recipe = it.recipe.filter(l => l.qty > 0);
       run(() => { const i = S.items.findIndex(x => x.id === it.id); if (i >= 0 && S.items[i].price !== it.price) addLog("price", `${nm(it)} · ${S.items[i].price} → ${it.price}`); if (i < 0) addLog("item_new", `${nm(it)} · ${it.price}`); i >= 0 ? S.items[i] = it : S.items.push(it); }, "PUT", "/ent/item/" + it.id, { json: it }).then(() => { closeDrawer(); toast(`${nm(it)} · ${t("saved")}`); rerender(); }, () => {});

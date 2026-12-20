@@ -1,6 +1,6 @@
 // Ghostdesk service worker: keeps the app shell available offline. API calls are never cached.
 // Served as /console/sw.js on midnightghost.shop and as /sw.js on panel.midnightghost.shop.
-const CACHE = "ghostdesk-shell-757235eeba";
+const CACHE = "ghostdesk-shell-41ec9bb038";
 const ROOT = self.location.pathname.startsWith("/console/") ? "/console/" : "/";
 const SHELL = [ROOT, "/favicon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
