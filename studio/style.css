@@ -481,3 +481,9 @@ html.dawn{--acc:#ff9db4}
 .gdcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 @media (max-width:1080px){.gdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.gdgrid{grid-template-columns:minmax(0,1fr)}.gdcta .btn{width:100%;justify-content:center}}
+
+.gdshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.gdshots figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(14,13,24,.7)}
+.gdshots img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}.gdshots a:hover img{transform:scale(1.02)}
+.gdshots figcaption{font:500 12.5px/1.4 var(--f-mono);color:var(--mute);padding:10px 14px}
+@media (max-width:640px){.gdshots{grid-template-columns:minmax(0,1fr)}}
