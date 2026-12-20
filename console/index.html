@@ -286,6 +286,26 @@ nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid
 .dact{display:grid;grid-template-columns:1fr auto;gap:6px}.dact .btn{width:auto}
 .top .r{min-width:0;max-width:100%}#dlt,#asf,#oper{max-width:100%;overflow-x:auto;scrollbar-width:none}#dlt::-webkit-scrollbar{display:none}
 
+
+/* --- v8: accounts --- */
+.aubar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.aubar .search{flex:1 1 220px}.aubar select.in{width:auto;min-width:180px;flex:0 1 240px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}.who>div{min-width:0}.who b{display:block;font-size:13.5px}.who small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer header .who h3{font-size:16px}
+.auk{grid-template-columns:repeat(4,minmax(0,1fr))}.auk .kpi{padding:12px 16px}.auk .kpi .v{font-size:24px;margin-top:2px}.auk .kpi small{margin-top:2px}
+.chev{font-size:22px;color:var(--dim);line-height:1}.autbl tr.click:hover .chev{color:#fff}
+@media (max-width:640px){.auk{grid-template-columns:1fr 1fr}}
+.autbl td{vertical-align:middle}.autbl tr.click:hover td{background:rgba(139,124,255,.05)}
+.lnk{color:var(--vio2);font-weight:600;text-decoration:none;padding:0;background:none;border:0;cursor:pointer;font:inherit}.lnk:hover{text-decoration:underline}
+.step{display:flex;align-items:center;gap:10px;margin-top:4px}.step .sn{width:24px;height:24px;border-radius:50%;background:var(--vio);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}.step b{font-size:14px}
+.seg.wide{display:flex}.seg.wide button{flex:1}
+.rcards{display:grid;gap:8px}.rcard{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.rcard input{margin-top:3px;accent-color:var(--vio)}.rcard b{display:block;font-size:13.5px}.rcard small{color:var(--mute);font-size:12px}
+.rcard:has(input:checked){border-color:var(--vio);background:rgba(139,124,255,.1)}
+.lab2{font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.note.box{padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.03)}
+.err{color:var(--red);font-size:13px}
+.who small.mo{display:none}
+@media (max-width:640px){.aubar select.in{flex:1 1 100%}.aubar .seg{flex:1 1 100%;overflow-x:auto}.autbl thead{display:none}.autbl td:nth-child(2),.autbl td:nth-child(3),.autbl td:nth-child(4),.autbl td:nth-child(5){display:none}.who small.mo{display:block;color:#cfcce4}.autbl td{padding-left:4px;padding-right:4px}}
 /* --- v7: POS terminals, Android tablets, low-power devices --- */
 html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button,.tile,nav a,.seg button,.cats button{touch-action:manipulation}
@@ -370,6 +390,6 @@ body.lite aside{background:#0c0b18}body.lite .card{background:#13112a}
 <div id="printArea" hidden></div>
 <div id="authv" hidden></div>
 
-<script src="/console/app.js?v=41ec9bb038"></script>
+<script src="/console/app.js?v=cf4ae0a94a"></script>
 </body>
 </html>

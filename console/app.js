@@ -82,6 +82,9 @@ let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { 
 /* ============ cloud ============ */
 const API = (location.hostname === "localhost" && localStorage.getItem("ghostdesk-api")) || "https://ghostdesk-api.midnightghost.workers.dev", TOKK = KEY + "-token", MODEK = KEY + "-mode";
 let CLOUD = false, ME = null, lastSync = 0, syncTimer = null;
+Object.assign(T.en, { e_last_owner: "This is the only owner of the restaurant. Make someone else owner first, or turn the account off.", e_protected: "Studio admin accounts are protected.", e_org: "Restaurant not found" });
+Object.assign(T.fr, { e_last_owner: "C'est le seul propriétaire du restaurant. Nommez d'abord un autre propriétaire, ou désactivez le compte.", e_protected: "Les comptes administrateurs du studio sont protégés.", e_org: "Restaurant introuvable" });
+Object.assign(T.ka, { e_last_owner: "ეს რესტორნის ერთადერთი მფლობელია. ჯერ სხვა დანიშნე მფლობელად ან ანგარიში გამორთე.", e_protected: "სტუდიის ადმინის ანგარიშები დაცულია.", e_org: "რესტორანი ვერ მოიძებნა" });
 const errMsg = e => T[LANG]["e_" + e.code] || T.en["e_" + e.code] || t("e_server");
 async function api(path, method = "GET", body) {
   let r; const tok = localStorage.getItem(TOKK);
@@ -1414,17 +1417,123 @@ VIEWS.a_tasks = aview(() => {
   $(".tasks").onchange = e => { const li = e.target.closest("li[data-id]"); const k = AD.tasks.find(x => x.id === li.dataset.id); const j = { ...k, done: e.target.checked }; adminRun(() => Object.assign(k, j), "PUT", "/admin/task/" + k.id, { json: j }).then(rerender, () => {}); };
   $(".tasks").onclick = e => { const b = e.target.closest("[data-del]"); if (!b) return; const id = b.closest("li").dataset.id; adminRun(() => AD.tasks = AD.tasks.filter(x => x.id !== id), "DELETE", "/admin/task/" + id).then(rerender, () => {}); };
 });
-let auQ = "";
+let auQ = "", auOrg = "", auRole = "", auSt = "";
+const RDESC = () => ({ owner: L("ყველაფერი: ფინანსები, გუნდი, პარამეტრები", "Everything: money, team and settings", "Tout : finances, équipe et réglages"),
+  manager: L("სალარო, სამზარეულო, მარაგი, მენიუ. ხარჯებისა და გუნდის გარეშე", "Till, kitchen, stock and menu. No expenses or team", "Caisse, cuisine, stock et menu. Sans charges ni équipe"),
+  cashier: L("მხოლოდ სალარო და სამზარეულო. მოგებას ვერ ხედავს", "Till and kitchen only. Never sees profit", "Caisse et cuisine uniquement. Ne voit jamais la marge") });
+const ROLE_C = { owner: "vio", manager: "info", cashier: "mutet" };
+const initials = n => esc(String(n || "?").split(/\s+/).map(x => x[0] || "").join("").slice(0, 2).toUpperCase());
+const roleCards = sel => `<div class="rcards">${["owner", "manager", "cashier"].map(r => `<label class="rcard"><input type="radio" name="frole" value="${r}" ${r === sel ? "checked" : ""}><span><b>${t(r)}</b><small>${RDESC()[r]}</small></span></label>`).join("")}</div>`;
+const orgOpts = sel => AD.orgs.slice().sort((x, y) => x.name.localeCompare(y.name)).map(o => `<option value="${esc(o.id)}" ${o.id === sel ? "selected" : ""}>${esc(o.name)}${o.owner ? " · " + esc(o.owner.name) : ""}</option>`).join("");
+function auAlog(d) { AD.alog.unshift({ id: uid("a"), t: Date.now(), by: AD.me, act: "user", d }); }
+function orgRefresh(id) { const o = AD.orgs.find(x => x.id === id); if (!o) return; o.users = AD.users.filter(u => u.org === id).length; const own = AD.users.find(u => u.org === id && u.role === "owner" && u.active); o.owner = own ? { name: own.name, email: own.email } : null; }
 VIEWS.a_users = aview(() => {
-  $("#view").innerHTML = `<div class="card"><div class="ch"><label class="search">${SI}<input id="auq" placeholder="${t("search")}" value="${esc(auQ)}"></label><span class="r note">${fmt(AD.users.length)} ${t("users_n").toLowerCase()}</span></div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>${t("name")}</th><th>${t("email")}</th><th>${t("a_clients")}</th><th>${t("role")}</th><th class="n">${t("sessions")}</th><th></th></tr></thead><tbody id="aut"></tbody></table></div></div>`;
-  const draw = () => { const q = auQ.toLowerCase(); $("#aut").innerHTML = AD.users.filter(u => !q || (u.name + u.email + orgName(u.org)).toLowerCase().includes(q)).map(u => `<tr data-id="${esc(u.id)}"><td><b>${esc(u.name)}</b> ${u.super ? `<span class="tag vio">${t("super")}</span>` : ""}${u.active ? "" : ` <span class="tag bad">${t("inactive")}</span>`}</td><td style="color:var(--mute)">${esc(u.email)}</td><td>${esc(orgName(u.org))}</td><td>${t(u.role)}</td><td class="n num">${u.sessions}</td>
-    <td>${u.super ? "" : `<div style="display:flex;gap:5px"><button class="btn sm g" data-a="out">${t("forcelogout")}</button><button class="btn sm ${u.active ? "red" : "g"}" data-a="act">${u.active ? t("deactivate") : t("activate")}</button></div>`}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">${t("noresults")}</td></tr>`; };
-  draw(); $("#auq").oninput = e => { auQ = e.target.value; draw(); };
-  $("#aut").onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const u = AD.users.find(x => x.id === b.closest("tr").dataset.id); if (!confirm(t("sure"))) return;
-    const body = b.dataset.a === "act" ? { active: u.active ? 0 : 1 } : { logout: true };
-    adminRun(() => { if (body.active !== undefined) u.active = body.active; if (body.logout || body.active === 0) u.sessions = 0; AD.alog.unshift({ id: uid("a"), t: Date.now(), by: AD.me, act: "user", d: `${u.name} <${u.email}>` }); }, "PATCH", "/admin/user/" + u.id, body).then(() => { toast(t("saved")); draw(); }, () => {}); };
+  const ON = L("აქტიური", "Active", "Actif"), OFF = L("გამორთული", "Off", "Désactivé");
+  const cnt = k => AD.users.filter(u => k === "inactive" ? !u.active : u.role === k).length;
+  $("#topR").innerHTML = `<button class="btn" id="aunew">+ ${L("ახალი ანგარიში", "New account", "Nouveau compte")}</button>`;
+  $("#view").innerHTML = `<div class="grid g4 auk">${kpi(L("ყველა ანგარიში", "All accounts", "Tous les comptes"), fmt(AD.users.length), `${fmt(AD.orgs.length)} ${t("restaurants").toLowerCase()}`)}${kpi(t("owner"), fmt(cnt("owner")))}${kpi(`${t("manager")} · ${t("cashier")}`, `${fmt(cnt("manager"))} · ${fmt(cnt("cashier"))}`)}${kpi(L("გამორთული", "Turned off", "Désactivés"), fmt(cnt("inactive")), "", cnt("inactive") ? "var(--amber)" : "")}</div>
+    <div class="card mt"><div class="aubar"><label class="search">${SI}<input id="auq" placeholder="${L("სახელი, ელფოსტა ან რესტორანი", "Name, email or restaurant", "Nom, e-mail ou restaurant")}" value="${esc(auQ)}"></label>
+      <select class="in" id="auorg"><option value="">${L("ყველა რესტორანი", "All restaurants", "Tous les restaurants")}</option>${orgOpts(auOrg)}</select>
+      <div class="seg" id="aurole">${[["", L("ყველა როლი", "All roles", "Tous les rôles")], ["owner", t("owner")], ["manager", t("manager")], ["cashier", t("cashier")]].map(([k, l]) => `<button data-k="${k}" class="${k === auRole ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="seg" id="aust">${[["", L("ყველა", "All", "Tous")], ["on", ON], ["off", OFF]].map(([k, l]) => `<button data-k="${k}" class="${k === auSt ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="scroll"><table class="tbl autbl"><thead><tr><th>${L("ადამიანი", "Person", "Personne")}</th><th>${L("რესტორანი", "Restaurant", "Restaurant")}</th><th>${t("role")}</th><th>${t("status")}</th><th class="n">${t("sessions")}</th><th></th></tr></thead><tbody id="aut"></tbody></table></div><p class="note" id="aun" style="margin-top:10px"></p></div>`;
+  const draw = () => { const q = auQ.toLowerCase().trim();
+    const list = AD.users.filter(u => (!q || (u.name + " " + u.email + " " + orgName(u.org)).toLowerCase().includes(q)) && (!auOrg || u.org === auOrg) && (!auRole || u.role === auRole) && (!auSt || (auSt === "on" ? u.active : !u.active)));
+    $("#aut").innerHTML = list.map(u => `<tr class="click" data-id="${esc(u.id)}"><td><div class="who"><span class="av">${initials(u.name)}</span><div><b>${esc(u.name)}${u.super ? ` <span class="tag vio">${t("super")}</span>` : ""}</b><small>${esc(u.email)}</small><small class="mo">${esc(orgName(u.org))} · ${t(u.role)}${u.active ? "" : " · " + OFF}</small></div></div></td>
+      <td><button class="lnk" data-org="${esc(u.org)}">${esc(orgName(u.org))}</button></td><td><span class="tag ${ROLE_C[u.role] || ""}">${t(u.role)}</span></td>
+      <td>${u.active ? `<span class="tag ok">${ON}</span>` : `<span class="tag bad">${OFF}</span>`}</td><td class="n num">${u.sessions}</td><td class="n"><span class="chev" aria-hidden="true">›</span></td></tr>`).join("")
+      || `<tr><td colspan="6"><div class="empty"><p>${t("noresults")}</p>${q || auOrg || auRole || auSt ? `<button class="btn sm g" id="auclr" style="margin-top:8px">${L("ფილტრების გასუფთავება", "Clear filters", "Effacer les filtres")}</button>` : ""}</div></td></tr>`;
+    $("#aun").textContent = `${fmt(list.length)} / ${fmt(AD.users.length)} · ${L("დააჭირე ადამიანს როლის, რესტორნის ან სტატუსის შესაცვლელად.", "Tap a person to change their role, restaurant or status.", "Touchez une personne pour changer son rôle, son restaurant ou son statut.")}`;
+    if ($("#auclr")) $("#auclr").onclick = () => { auQ = auOrg = auRole = auSt = ""; rerender(); }; };
+  draw();
+  $("#auq").oninput = e => { auQ = e.target.value; draw(); };
+  $("#auorg").onchange = e => { auOrg = e.target.value; draw(); };
+  $("#aurole").onclick = e => { const b = e.target.closest("button"); if (!b) return; auRole = b.dataset.k; $$("#aurole button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  $("#aust").onclick = e => { const b = e.target.closest("button"); if (!b) return; auSt = b.dataset.k; $$("#aust button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  $("#aut").onclick = e => { const o = e.target.closest("[data-org]"); if (o) { e.stopPropagation(); return clientDrawer(o.dataset.org); } const r = e.target.closest("tr[data-id]"); if (r) userDrawer(r.dataset.id); };
+  $("#aunew").onclick = () => newUserDrawer(auOrg);
 });
+function newUserDrawer(orgId) {
+  const hasOrgs = AD.orgs.length > 0; let mode = hasOrgs ? "old" : "new";
+  openDrawer(`<header><h3>${L("ახალი ანგარიში", "New account", "Nouveau compte")}</h3><button class="btn g sm" style="margin-left:auto" id="dx" aria-label="${t("close")}">${XI}</button></header><div class="body">
+    <div class="step"><span class="sn">1</span><div><b>${L("რომელ რესტორანში მუშაობს?", "Which restaurant do they work at?", "Dans quel restaurant travaille-t-il ?")}</b></div></div>
+    <div class="seg wide" id="nmode">${hasOrgs ? `<button data-k="old" class="on">${L("არსებული რესტორანი", "Existing restaurant", "Restaurant existant")}</button>` : ""}<button data-k="new" class="${hasOrgs ? "" : "on"}">+ ${L("ახალი რესტორანი", "New restaurant", "Nouveau restaurant")}</button></div>
+    <div id="nold" ${hasOrgs ? "" : "hidden"}><label class="f">${L("რესტორანი", "Restaurant", "Restaurant")}<select class="in" id="norg">${orgOpts(orgId || "")}</select></label><small class="note" id="norgi"></small></div>
+    <div id="nnew" ${hasOrgs ? "hidden" : ""}><label class="f">${L("რესტორნის სახელი", "Restaurant name", "Nom du restaurant")}<input class="in" id="non" maxlength="80" placeholder="${L("მაგ. Pasta Lab", "e.g. Pasta Lab", "ex. Pasta Lab")}"></label>
+      <div class="fr"><label class="f">${t("currency")}<select class="in" id="noc"><option>EUR</option><option>GEL</option><option>USD</option></select></label><label class="f">${t("vatrate")}<input class="in num" id="nov" type="number" min="0" max="40" step="0.5" value="10"></label></div></div>
+    <div class="step"><span class="sn">2</span><div><b>${L("ვინ არის?", "Who is it?", "Qui est-ce ?")}</b></div></div>
+    <div class="fr"><label class="f">${t("name")}<input class="in" id="nnm" maxlength="80" autocomplete="off"></label><label class="f">${t("email")}<input class="in" id="nem" type="email" maxlength="160" autocomplete="off" inputmode="email"></label></div>
+    <div class="step"><span class="sn">3</span><div><b>${L("რა შეუძლია?", "What can they do?", "Que peut-il faire ?")}</b></div></div>
+    ${roleCards("cashier")}
+    <label class="tog"><input type="checkbox" id="ninv" checked><span><b>${L("მისასალმებელი წერილის გაგზავნა", "Send a welcome email", "Envoyer un e-mail de bienvenue")}</b><small>${L("ბმული და ახსნა: შესვლა ერთჯერადი კოდით, პაროლის გარეშე.", "A link and a short note: they sign in with a one-time code, no password.", "Un lien et une note : connexion par code à usage unique, sans mot de passe.")}</small></span></label>
+    <p class="err" id="nerr" hidden></p></div>
+    <footer><button class="btn g" id="ncan">${t("cancel")}</button><button class="btn" id="nsave">${L("ანგარიშის შექმნა", "Create account", "Créer le compte")}</button></footer>`, d => {
+    const info = () => { const o = AD.orgs.find(x => x.id === $("#norg", d).value); $("#norgi", d).textContent = o ? `${o.users} ${t("users_n").toLowerCase()} · ${L("მფლობელი", "owner", "propriétaire")}: ${o.owner ? o.owner.name : "—"}` : ""; };
+    if (hasOrgs) { info(); $("#norg", d).onchange = info; }
+    $("#nmode", d).onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.k; $$("#nmode button", d).forEach(x => x.classList.toggle("on", x === b)); $("#nold", d).hidden = mode !== "old"; $("#nnew", d).hidden = mode !== "new";
+      if (mode === "new") { const own = $$("[name=frole]", d).find(x => x.value === "owner"); own.checked = true; $("#non", d).focus(); } };
+    $("#noc", d).onchange = e => { $("#nov", d).value = e.target.value === "GEL" ? 18 : e.target.value === "USD" ? 0 : 10; };
+    $("#dx", d).onclick = $("#ncan", d).onclick = closeDrawer;
+    const err = m => { const x = $("#nerr", d); x.textContent = m; x.hidden = !m; };
+    $("#nsave", d).onclick = () => {
+      const name = $("#nnm", d).value.trim(), email = $("#nem", d).value.trim().toLowerCase(), role = $$("[name=frole]", d).find(x => x.checked)?.value || "cashier", invite = $("#ninv", d).checked;
+      const newOrg = mode === "new" ? { name: $("#non", d).value.trim(), cur: $("#noc", d).value, vat: +$("#nov", d).value || 0 } : null, org = mode === "old" ? $("#norg", d).value : "";
+      if (mode === "new" && !newOrg.name) { err(L("ჩაწერე რესტორნის სახელი", "Enter the restaurant name", "Saisissez le nom du restaurant")); return $("#non", d).focus(); }
+      if (!name) { err(L("ჩაწერე სახელი", "Enter a name", "Saisissez un nom")); return $("#nnm", d).focus(); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(L("ელფოსტა არასწორია", "This email doesn't look right", "Cette adresse e-mail semble incorrecte")); return $("#nem", d).focus(); }
+      if (AD.users.some(u => u.email === email)) { err(t("e_email_taken")); return $("#nem", d).focus(); }
+      err("");
+      const local = () => { let oid = org; if (newOrg) { oid = uid("o"); AD.orgs.push({ id: oid, name: newOrg.name, cur: newOrg.cur, vat: newOrg.vat, created: Date.now(), owner: null, users: 0, orders30: 0, rev30: 0, refunds30: 0, last: 0, plan: { id: oid, plan: "trial", price: 0, cur: "EUR", status: "trial", due: "", note: "", paid: [] } }); }
+        AD.users.unshift({ id: uid("u"), org: oid, email, name, role, active: 1, created: Date.now(), sessions: 0, super: false }); orgRefresh(oid); auAlog(`${name} <${email}> · ${role} · ${orgName(oid)} · created`); };
+      adminRun(local, "POST", "/admin/user", { name, email, role, invite, lang: LANG, ...(newOrg ? { newOrg } : { org }) })
+        .then(r => { closeDrawer(); toast(`${name} · ${L("ანგარიში შეიქმნა", "account created", "compte créé")}${invite && (r.mailed || !CLOUD) ? " · " + L("წერილი გაიგზავნა", "email sent", "e-mail envoyé") : ""}`); auOrg = ""; rerender(); }, e => err(errMsg(e)));
+    };
+    setTimeout(() => (hasOrgs ? $("#nnm", d) : $("#non", d)).focus(), 60);
+  });
+}
+function userDrawer(id) {
+  const u = AD.users.find(x => x.id === id); if (!u) return;
+  const me = u.email === AD.me, locked = u.super || me, o = AD.orgs.find(x => x.id === u.org);
+  openDrawer(`<header><div class="who"><span class="av">${initials(u.name)}</span><div><h3>${esc(u.name)}</h3><small>${esc(u.email)}</small></div></div><button class="btn g sm" style="margin-left:auto" id="dx" aria-label="${t("close")}">${XI}</button></header><div class="body">
+    ${locked ? `<p class="note box">${L("ეს სტუდიის ადმინის ანგარიშია: მისი როლი, რესტორანი და სტატუსი დაცულია.", "This is a studio admin account: its role, restaurant and status are protected.", "Compte administrateur du studio : son rôle, son restaurant et son statut sont protégés.")}</p>` : ""}
+    <label class="f">${t("name")}<input class="in" id="unm" maxlength="80" value="${esc(u.name)}"></label>
+    <label class="f">${L("რესტორანი", "Restaurant", "Restaurant")}<select class="in" id="uorg" ${locked ? "disabled" : ""}>${orgOpts(u.org)}</select></label>
+    <small class="note" id="umove" hidden>${L("გადატანისას ადამიანი ძველი რესტორნიდან გამოვა და ახალში შესასვლელად ხელახლა შევა.", "Moving signs them out; next time they sign in they land in the new restaurant.", "Le déplacement le déconnecte ; à la prochaine connexion il arrive dans le nouveau restaurant.")}</small>
+    <div><div class="lab2">${t("role")}</div>${locked ? `<p><span class="tag ${ROLE_C[u.role]}">${t(u.role)}</span></p>` : roleCards(u.role)}</div>
+    ${locked ? "" : `<label class="tog"><input type="checkbox" id="uact" ${u.active ? "checked" : ""}><span><b>${L("ანგარიში აქტიურია", "Account is active", "Compte actif")}</b><small>${L("გამორთვისას შესვლა იბლოკება, მონაცემები რჩება.", "Turning it off blocks sign-in and keeps the data.", "Désactivé, la connexion est bloquée et les données restent.")}</small></span></label>`}
+    <div class="card" style="animation:none"><div class="costbox"><div><small>${t("sessions")}</small><b class="num">${u.sessions}</b></div><div><small>${t("created")}</small><b>${new Date(u.created).toLocaleDateString(loc())}</b></div></div>
+      ${o ? `<p class="note" style="margin-top:8px">${esc(o.name)} · ${o.users} ${t("users_n").toLowerCase()} · <button class="lnk" id="uorgo">${L("რესტორნის გახსნა", "Open restaurant", "Ouvrir le restaurant")}</button></p>` : ""}</div>
+    <p class="err" id="uerr" hidden></p></div>
+    <footer>${locked ? "" : `<button class="btn red" id="udel" style="margin-right:auto">${t("del")}</button>`}<button class="btn g" id="uout" ${u.sessions ? "" : "disabled"}>${t("forcelogout")}</button><button class="btn" id="usave">${t("save")}</button></footer>`, d => {
+    const err = m => { const x = $("#uerr", d); x.textContent = m; x.hidden = !m; };
+    $("#dx", d).onclick = closeDrawer;
+    if ($("#uorgo", d)) $("#uorgo", d).onclick = () => clientDrawer(u.org);
+    if (!locked) $("#uorg", d).onchange = e => { $("#umove", d).hidden = e.target.value === u.org; };
+    $("#uout", d).onclick = () => adminRun(() => { u.sessions = 0; auAlog(`${u.name} <${u.email}> · signed out`); }, "PATCH", "/admin/user/" + u.id, { logout: true }).then(() => { closeDrawer(); toast(`${u.name} · ${L("ყველგან გამოვიდა", "signed out everywhere", "déconnecté partout")}`); rerender(); }, e => err(errMsg(e)));
+    $("#usave", d).onclick = () => {
+      const body = {}, name = $("#unm", d).value.trim(); if (!name) return err(L("ჩაწერე სახელი", "Enter a name", "Saisissez un nom"));
+      if (name !== u.name) body.name = name;
+      if (!locked) { const org = $("#uorg", d).value, role = $$("[name=frole]", d).find(x => x.checked)?.value, act = $("#uact", d).checked ? 1 : 0;
+        if (org !== u.org) body.org = org; if (role && role !== u.role) body.role = role; if (act !== u.active) body.active = act;
+        const leavesOrg = u.role === "owner" && u.active && (body.org || (body.role && body.role !== "owner") || body.active === 0);
+        if (leavesOrg && !AD.users.some(x => x.org === u.org && x.id !== u.id && x.role === "owner" && x.active)) return err(t("e_last_owner")); }
+      if (!Object.keys(body).length) return closeDrawer();
+      const old = u.org;
+      adminRun(() => { Object.assign(u, body); if (body.org) u.sessions = 0; if (body.active === 0) u.sessions = 0; orgRefresh(old); orgRefresh(u.org); auAlog(`${u.name} <${u.email}> · ${Object.keys(body).join(", ")}`); }, "PATCH", "/admin/user/" + u.id, body)
+        .then(() => { closeDrawer(); toast(`${u.name} · ${t("saved")}`); rerender(); }, e => err(errMsg(e)));
+    };
+    if ($("#udel", d)) $("#udel", d).onclick = () => {
+      if (u.role === "owner" && u.active && !AD.users.some(x => x.org === u.org && x.id !== u.id && x.role === "owner" && x.active) && (AD.users.some(x => x.org === u.org && x.id !== u.id) || (o && o.orders30))) return err(t("e_last_owner"));
+      dlg(`<h3>${L("ანგარიშის წაშლა?", "Delete this account?", "Supprimer ce compte ?")}</h3><p style="margin:8px 0 4px"><b>${esc(u.name)}</b> · ${esc(u.email)}<br>${esc(orgName(u.org))} · ${t(u.role)}</p>
+        <p class="note">${L("ადამიანი ვეღარ შევა. გაყიდვები და ჩანაწერები რესტორანში რჩება. თუ მხოლოდ დროებით გინდა, უმჯობესია გამორთო.", "They can no longer sign in. Sales and records stay with the restaurant. If it's only for a while, turning the account off is better.", "La personne ne pourra plus se connecter. Les ventes et données restent au restaurant. Pour une pause, mieux vaut désactiver le compte.")}</p>
+        <div class="row"><button class="btn g" id="dno">${t("cancel")}</button><button class="btn red" id="dyes">${t("del")}</button></div>`, g => {
+        $("#dno", g).onclick = () => g.close();
+        $("#dyes", g).onclick = () => { g.close(); adminRun(() => { AD.users = AD.users.filter(x => x.id !== u.id); orgRefresh(u.org); auAlog(`${u.name} <${u.email}> · deleted`); }, "DELETE", "/admin/user/" + u.id)
+          .then(() => { closeDrawer(); toast(`${u.name} · ${L("წაიშალა", "deleted", "supprimé")}`); rerender(); }, e => err(errMsg(e))); };
+      });
+    };
+  });
+}
 VIEWS.a_roles = aview(() => {
   const Y = '<span class="yes">✓</span>', NO = '<span class="no">–</span>', rows = [["pm_sell", 1, 1, 1, 1], ["pm_kds", 1, 1, 1, 1], ["pm_disc", "50%", "50%", "50%", "15%"], ["pm_refund", 1, 1, 1, 0], ["pm_menu", 1, 1, 1, 0], ["pm_stock", 1, 1, 1, 0], ["pm_fin", 1, 1, 0, 0], ["pm_team", 1, 1, 0, 0], ["pm_plat", 1, 0, 0, 0]];
   $("#view").innerHTML = `<div class="grid g21"><div class="card"><div class="scroll"><table class="tbl perm"><thead><tr><th>${t("perm")}</th><th>${t("super")}</th><th>${t("owner")}</th><th>${t("manager")}</th><th>${t("cashier")}</th></tr></thead><tbody>
@@ -1444,6 +1553,7 @@ function clientDrawer(id) {
   openDrawer(`<header><h3>${esc(o.name)}</h3><button class="btn g sm" style="margin-left:auto" id="dx">${XI}</button></header><div class="body">
     <div class="costbox"><div><small>${t("orders")} · ${t("d30")}</small><b class="num">${fmt(o.orders30)}</b></div><div><small>${t("revenue")}</small><b class="num">${curFmt(o.rev30, o.cur)}</b></div><div><small>${t("refunds")}</small><b class="num">${fmt(o.refunds30)}</b></div><div><small>${t("lastact")}</small><b>${ago(o.last)}</b></div></div>
     <div class="card" style="animation:none"><h3>${t("owner_c")}</h3><p style="margin-top:6px"><b>${esc(o.owner?.name || "–")}</b> · <a class="lnk" href="mailto:${esc(o.owner?.email || "")}">${esc(o.owner?.email || "")}</a></p><p class="note" style="margin-top:4px">${o.cur} · ${t("vat")} ${o.vat}% · ${t("created")} ${new Date(o.created).toLocaleDateString(loc())} · ${o.users} ${t("users_n").toLowerCase()}</p></div>
+    <div class="card" style="animation:none"><div class="ch" style="margin-bottom:6px"><h3>${L("გუნდი", "Team", "Équipe")}</h3><button class="r btn sm" id="padd">+ ${L("თანამშრომლის დამატება", "Add a person", "Ajouter une personne")}</button></div>${AD.users.filter(x => x.org === id).map(x => `<div class="li2 click" data-u="${esc(x.id)}"><b>${esc(x.name)} <span class="tag ${ROLE_C[x.role] || ""}">${t(x.role)}</span>${x.active ? "" : ` <span class="tag bad">${L("გამორთული", "Off", "Désactivé")}</span>`}</b><small>${esc(x.email)}</small></div>`).join("") || `<p class="empty">—</p>`}</div>
     <div class="card" style="animation:none"><h3 style="margin-bottom:10px">${t("plan")}</h3><div class="fr"><label class="f">${t("plan")}<select class="in" id="pp">${["trial", "starter", "pro", "custom"].map(k => `<option value="${k}" ${k === p.plan ? "selected" : ""}>${t("p_" + k)}</option>`).join("")}</select></label>
       <label class="f">${t("price")} / ${L("თვე", "month", "mois")}<input class="in num" id="ppr" type="number" min="0" step="1" value="${p.price}"></label><label class="f">${t("currency")}<select class="in" id="pcu">${["EUR", "USD", "GEL"].map(c => `<option ${c === p.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label></div>
       <div class="fr" style="margin-top:10px"><label class="f">${t("status")}<select class="in" id="pst">${["trial", "active", "overdue", "suspended"].map(k => `<option value="${k}" ${k === p.status ? "selected" : ""}>${t("s_" + k)}</option>`).join("")}</select></label><label class="f">${t("due")}<input class="in" id="pdu" type="date" value="${p.due || ""}"></label></div>
@@ -1453,6 +1563,7 @@ function clientDrawer(id) {
     const read = () => ({ plan: $("#pp", d).value, price: +$("#ppr", d).value || 0, cur: $("#pcu", d).value, status: $("#pst", d).value, due: $("#pdu", d).value, note: $("#pno", d).value.trim(), paid: p.paid || [] });
     const save = j => adminRun(() => { o.plan = { id, ...j }; AD.alog.unshift({ id: uid("a"), t: Date.now(), by: AD.me, act: "plan", d: `${o.name} · ${j.plan} · ${j.price} ${j.cur} · ${j.status}` }); }, "PUT", "/admin/plan/" + id, { json: j }).then(() => { closeDrawer(); toast(`${o.name} · ${t("saved")}`); rerender(); }, () => {});
     $("#dx", d).onclick = closeDrawer; $("#psave", d).onclick = () => save(read());
+    $("#padd", d).onclick = () => newUserDrawer(id); d.querySelectorAll("[data-u]").forEach(x => x.onclick = () => userDrawer(x.dataset.u));
     $("#ppaid", d).onclick = () => { const j = read(), base = j.due && j.due > ds(new Date()) ? new Date(j.due) : new Date(); base.setMonth(base.getMonth() + 1); save({ ...j, status: "active", due: ds(base), paid: [...j.paid, { t: Date.now(), amount: j.price }] }); };
     $("#psus", d).onclick = () => { if (!confirm(t("sure"))) return; save({ ...read(), status: p.status === "suspended" ? "active" : "suspended" }); };
     $("#pexp", d).onclick = async () => { if (!CLOUD) return toast(t("localmode"), "var(--amber)"); try { const data = await api("/admin/export/" + id); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })); a.download = `ghostdesk-${o.name.replace(/\W+/g, "-")}-${ds(new Date())}.json`; a.click(); } catch (x) { toast(errMsg(x), "var(--red)"); } };
