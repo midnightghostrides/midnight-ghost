@@ -548,7 +548,7 @@ def page(t):
 <section class="sec ghostdesk" id="ghostdesk" aria-labelledby="gd-h">
  <div class="wrap">
   <div class="sechead reveal"><div><p class="kick">{E(g["kick"])}</p><h2 class="h2" id="gd-h">{E(g["h"])}</h2></div><p class="lede">{E(g["lede"])}</p></div>
-  <ul class="gdgrid reveal" role="list">{"".join(f'<li><b>0{i + 1}</b><h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(g["cards"]))}</ul>
+  <ul class="gdgrid reveal" role="list">{"".join(f'<li><b>{i + 1:02d}</b><h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, (h, p) in enumerate(g["cards"]))}</ul>
   <div class="gdshots reveal">{"".join(f'<figure><a href="https://panel.midnightghost.shop/?demo" target="_blank" rel="noopener"><img src="/studio/ghostdesk/{k}.webp" width="1116" height="698" alt="{E(c)}" loading="lazy" decoding="async"></a><figcaption>{E(c)}</figcaption></figure>' for k, c in g["shots"])}</div>
   <div class="gdsrv reveal"><p class="kick">{E(g["srv_h"])}</p><ul role="list">{"".join(f"<li>{E(x)}</li>" for x in g["srv"])}</ul>
    <div class="gdcta"><a class="btn p" href="https://panel.midnightghost.shop/?demo" target="_blank" rel="noopener">{E(g["demo"])} <i>→</i></a><a class="btn g" href="#start">{E(g["setup"])}</a></div></div>
