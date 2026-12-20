@@ -254,6 +254,26 @@ kbd{font:600 10.5px/1 Inter,system-ui;padding:3px 6px;border-radius:6px;border:1
 @media (max-width:960px){.awrap{grid-template-columns:minmax(0,440px);justify-content:center}.ahero{display:none}}
 @media (max-width:1100px){.kds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.kds{grid-template-columns:minmax(0,1fr)}.kcol{min-height:0}}
+/* --- v5: platform --- */
+nav a .badge.soft{background:rgba(255,255,255,.1);color:#d9d6f0;border:1px solid rgba(255,255,255,.12)}
+#annbar{display:flex;flex-direction:column;gap:8px;margin:-4px 0 12px}#annbar[hidden]{display:none}
+.ann{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:13px;border:1px solid rgba(90,169,255,.35);background:rgba(90,169,255,.1);font-size:13px}
+.ann b{font-weight:700}.ann span{color:#cfcce4;flex:1;min-width:180px}.ann .btn{margin-left:auto}
+.ann.warn{border-color:rgba(245,196,81,.4);background:rgba(245,196,81,.1)}.ann.ok{border-color:rgba(70,214,140,.4);background:rgba(70,214,140,.1)}
+.li2{display:flex;flex-direction:column;gap:2px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.05)}.li2 b{font-size:13.5px}.li2 small{color:var(--mute);font-size:12px}.li2.click{cursor:pointer}.li2.click:hover{background:rgba(255,255,255,.03)}
+.taskadd{display:grid;grid-template-columns:1fr 150px auto;gap:8px;margin-bottom:10px}
+.tasks{list-style:none}.tasks li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.05)}.tasks label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer}.tasks li.done span{color:var(--mute);text-decoration:line-through}
+.perm td,.perm th{text-align:center}.perm td:first-child,.perm th:first-child{text-align:left}.perm .yes{color:var(--green);font-weight:800}.perm .no{color:var(--dim)}
+.thread{display:flex;flex-direction:column;gap:10px}.msg{max-width:88%;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.msg.me{align-self:flex-end;background:rgba(139,124,255,.16);border-color:rgba(139,124,255,.35)}.msg small{color:var(--mute);font-size:11px}.msg p{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.icard{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ich{display:flex;gap:12px;align-items:flex-start}.ich b{display:block;font-size:14px}.ich small{color:var(--mute);font-size:12px;line-height:1.4;display:block;margin-top:2px}
+.iic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(139,124,255,.3),rgba(79,209,197,.2));border:1px solid rgba(139,124,255,.3)}.iic svg{width:18px;height:18px}
+.code1{font:12px ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.35);border:1px solid var(--line);overflow-wrap:anywhere}
+.hook{display:flex;gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}.hook b{display:block;font-size:13px}.hook small{color:var(--mute);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tog{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.tog b{display:block;font-size:13px}.tog small{color:var(--mute);font-size:12px}
+.evs{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}.evs label{display:flex;gap:6px;align-items:center}
+.lnk{color:var(--vio2)}.bad-t{color:var(--red);font-weight:700}
+@media (max-width:640px){.taskadd{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;padding:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -272,6 +292,7 @@ kbd{font:600 10.5px/1 Inter,system-ui;padding:3px 6px;border-radius:6px;border:1
   <div class="demo"><span data-t="madeby"></span> <a href="https://midnightghost.shop" target="_blank" rel="noopener">Midnight Ghost Studio</a></div>
 </aside>
 <main>
+  <div id="annbar" hidden></div>
   <div id="demobar" hidden></div>
   <header class="top">
     <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -384,11 +405,12 @@ async function api(path, method = "GET", body) {
   if (!r.ok) throw Object.assign(new Error(j.error || "server"), { code: j.error || "server", status: r.status });
   setOnline(true); return j;
 }
-const COLL = { ing: "ings", item: "items", cat: "cats", purchase: "purchases", waste: "wastes", expense: "expenses", log: "logs" };
+const COLL = { ing: "ings", item: "items", cat: "cats", purchase: "purchases", waste: "wastes", expense: "expenses", log: "logs", hook: "hooks" };
 const IDR = /^[\w-]{1,40}$/, idv = v => typeof v === "string" && IDR.test(v), DR = /^\d{4}-\d{2}-\d{2}$/, OT = ["here", "away", "deliv"], OS = ["new", "prep", "ready", "done"];
 const N = (v, a = -1e9, b = 1e9) => { const n = +v; return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : 0; };
 const S2 = (v, m = 200) => typeof v === "string" ? v.slice(0, m) : "";
 const NM = n => ({ ka: S2(n?.ka, 80), en: S2(n?.en, 80), fr: S2(n?.fr, 80) });
+const HEV = ["order", "refund", "low_stock", "support"];
 const ECATS = ["e_rent", "e_salary", "e_util", "e_mkt", "e_soft", "e_other"], RSN = ["r_spoil", "r_drop", "r_expired", "r_staff", "r_other", "variance"];
 function cleanEnt(type, j) {
   if (!j || typeof j !== "object") return null; const id = IDR.test(String(j.id)) ? String(j.id) : null; if (!id) return null;
@@ -401,6 +423,7 @@ function cleanEnt(type, j) {
     case "expense": return { id, name: S2(j.name, 80), cat: ECATS.includes(j.cat) ? j.cat : "e_other", amount: N(j.amount, 0), period: j.period === "once" ? "once" : "monthly", date: dt(j.date) };
     case "purchase": return { id, date: dt(j.date), sup: S2(j.sup, 80), inv: S2(j.inv, 60), lines: (Array.isArray(j.lines) ? j.lines : []).filter(l => l && idv(l.ing)).map(l => ({ ing: l.ing, qty: N(l.qty, 0), total: N(l.total, 0) })) };
     case "waste": return { id, date: dt(j.date), ing: idv(j.ing) ? j.ing : "", qty: N(j.qty, 0), reason: RSN.includes(j.reason) ? j.reason : "r_other", cost: N(j.cost, 0) };
+    case "hook": return /^https:\/\//i.test(j.url) ? { id, url: S2(j.url, 400), name: S2(j.name, 60), events: (Array.isArray(j.events) ? j.events : []).filter(e => HEV.includes(e)), active: j.active !== false, secret: /^[a-f0-9]{32}$/.test(j.secret) ? j.secret : "" } : null;
     case "log": return { id, t: N(j.t, 0, 1e14), by: S2(j.by, 80), role: ["owner", "manager", "cashier"].includes(j.role) ? j.role : "", act: S2(j.act, 40).replace(/\W/g, ""), d: S2(j.d, 200) };
   }
   return null;
@@ -416,7 +439,7 @@ function cleanOrd(o) {
 function cleanState(st) {
   for (const [type, k] of Object.entries(COLL)) st[k] = (Array.isArray(st[k]) ? st[k] : []).map(j => cleanEnt(type, j)).filter(Boolean);
   st.orders = (Array.isArray(st.orders) ? st.orders : []).map(cleanOrd).filter(Boolean);
-  const c = st.cfg || {}; st.cfg = { name: S2(c.name, 80) || "Ghostdesk", cur: ["EUR", "USD", "GEL"].includes(c.cur) ? c.cur : "EUR", vat: N(c.vat, 0, 40), target: N(c.target, 5, 80) || 33, lang: c.lang };
+  const c = st.cfg || {}; st.cfg = { name: S2(c.name, 80) || "Ghostdesk", cur: ["EUR", "USD", "GEL"].includes(c.cur) ? c.cur : "EUR", vat: N(c.vat, 0, 40), target: N(c.target, 5, 80) || 33, lang: c.lang, digest: c.digest === true };
   st.counter = N(st.counter, 1, 1e9) || 1001; st.v = 1; return st;
 }
 function merge(ch) {
@@ -478,12 +501,12 @@ async function signOut(expired) {
   localStorage.removeItem(TOKK); CLOUD = false; ME = null; showAuth("login");
 }
 async function enterCloud() {
-  const st = await api("/state"); ME = st.user; role = ME.role; lastSync = st.now; fromState(st); CLOUD = true; localStorage.setItem(MODEK, "cloud");
+  const st = await api("/state"); ME = st.user; role = ME.role; Object.assign(ROLE, JSON.parse(JSON.stringify(ROLE0))); if (ME.super) ROLE[role] = [...ROLE[role], ...APAGES]; ANNS = Array.isArray(st.anns) ? st.anns : []; AD = null; lastSync = st.now; fromState(st); CLOUD = true; localStorage.setItem(MODEK, "cloud");
   const q = queue(); if (q.length) { const pn = pendingNeeds(); for (const id in pn) { const g = ING(id); if (g) g.stock = r3(g.stock - pn[id]); } }
   $("#authv").hidden = true; startSync(); go(location.hash.slice(1) || (role === "cashier" ? "pos" : "dash")); setOnline(true); cacheState(true); flush();
 }
 function enterDemo(r = "owner", fresh = false) {
-  cart = {}; localStorage.setItem(MODEK, "demo"); CLOUD = false; ME = null; clearInterval(syncTimer);
+  cart = {}; localStorage.setItem(MODEK, "demo"); Object.assign(ROLE, JSON.parse(JSON.stringify(ROLE0))); AD = null; ANNS = demoAnns(); CLOUD = false; ME = null; clearInterval(syncTimer);
   if (fresh) { demo(); save(); } else load();
   role = ROLE[r] ? r : "owner"; localStorage.setItem(KEY + "-role", role);
   $("#authv").hidden = true; history.replaceState(null, "", location.pathname + "#" + (role === "cashier" ? "pos" : "dash"));
@@ -720,14 +743,23 @@ const IC = {
   stock: '<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>', purchases: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>', waste: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   expenses: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', reports: '<path d="M3 21h18M5 17V10M10 17V6M15 17v-5M20 17V8"/>', settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   shift: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', kds: '<path d="M7 14a4 4 0 1 1 1.6-7.7A4.5 4.5 0 0 1 15.4 6 4 4 0 1 1 17 14v6H7z"/><path d="M7 17h10"/>',
-  orders: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"/>', team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>',
+  orders: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"/>',
+  a_over: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', a_tasks: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="m8 12 2.5 2.5L16 9M8 2v4M16 2v4"/>',
+  a_users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>', a_roles: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  a_clients: '<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/>', a_support: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8.5 10h7M8.5 13.5h4"/>',
+  a_ann: '<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/>', a_mod: '<path d="M4 21V4M4 4h12l-2 4 2 4H4"/>',
+  a_fin: '<path d="M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>', a_bill: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  a_log: '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', a_int: '<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/>',
+  a_sys: '<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/>', team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>',
 };
 const XI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', SI = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--mute);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const catColor = id => PAL[Math.max(0, S.cats.findIndex(c => c.id === id)) % PAL.length];
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const ROLE = { owner: ["dash", "pos", "kds", "orders", "menu", "stock", "purchases", "waste", "expenses", "reports", "team", "settings"], manager: ["dash", "pos", "kds", "orders", "menu", "stock", "purchases", "waste"], cashier: ["pos", "kds", "shift"] };
-const NAVG = [["g_ops", ["dash", "pos", "kds", "orders", "shift"]], ["g_stock", ["menu", "stock", "purchases", "waste"]], ["g_money", ["expenses", "reports"]], ["g_sys", ["team", "settings"]]];
-const WHO = { owner: ["ნიკა ბერიძე", "Alex Morgan", "Camille Laurent"], manager: ["ანა გელაშვილი", "Sam Rivera", "Julie Martin"], cashier: ["ლუკა მამულაშვილი", "Leo Bennett", "Hugo Bernard"] };
+const APAGES = ["a_over", "a_tasks", "a_users", "a_roles", "a_clients", "a_support", "a_ann", "a_mod", "a_fin", "a_bill", "a_log", "a_int", "a_sys"];
+ROLE.super = APAGES.slice(); const ROLE0 = JSON.parse(JSON.stringify(ROLE));
+const NAVG = [["g_plat", ["a_over", "a_tasks"]], ["g_ops", ["dash", "pos", "kds", "orders", "shift"]], ["g_stock", ["menu", "stock", "purchases", "waste"]], ["g_money", ["expenses", "reports"]], ["g_people", ["a_users", "a_roles", "a_clients", "a_support", "a_ann"]], ["g_biz", ["a_mod", "a_fin", "a_bill"]], ["g_sys", ["team", "a_log", "a_int", "a_sys", "settings"]]];
+const WHO = { super: ["Midnight Ghost Studio", "Midnight Ghost Studio", "Midnight Ghost Studio"], owner: ["ნიკა ბერიძე", "Alex Morgan", "Camille Laurent"], manager: ["ანა გელაშვილი", "Sam Rivera", "Julie Martin"], cashier: ["ლუკა მამულაშვილი", "Leo Bennett", "Hugo Bernard"] };
 const who = () => CLOUD ? ME.name : WHO[role][LANG === "ka" ? 0 : LANG === "fr" ? 2 : 1];
 let role = localStorage.getItem(KEY + "-role") || "owner", page = "dash", per = "d30";
 if (!ROLE[role]) role = "owner";
@@ -737,11 +769,15 @@ const catOf = id => S.cats.find(c => c.id === id);
 
 function shell() {
   document.documentElement.lang = LANG;
-  $("#bizName").textContent = S.cfg.name; $("#bizSub").textContent = "Ghostdesk · " + (L("რესტორნის მართვა", "restaurant OS", "gestion de restaurant"));
+  $("#bizName").textContent = role === "super" ? "Ghostdesk" : S.cfg.name; $("#bizSub").textContent = role === "super" ? "Midnight Ghost Studio · " + t("super") : "Ghostdesk · " + (L("რესტორნის მართვა", "restaurant OS", "gestion de restaurant"));
   const low = S.ings.filter(g => stockState(g) !== "ok").length;
-  $("#nav").innerHTML = NAVG.map(([g, ps]) => { const vis = ps.filter(p => ROLE[role].includes(p)); return vis.length ? `<h6>${t(g)}</h6>` + vis.map(p => `<a href="#${p}" class="${p === page ? "on" : ""}">${ico(p)}${t(p)}${p === "stock" && low ? `<span class="badge">${low}</span>` : ""}</a>`).join("") : ""; }).join("");
+  const BD = { stock: low, ...(AD ? adminBadges() : {}) };
+  $("#nav").innerHTML = NAVG.map(([g, ps]) => { const vis = ps.filter(p => ROLE[role].includes(p)); return vis.length ? `<h6>${t(g)}</h6>` + vis.map(p => `<a href="#${p}" class="${p === page ? "on" : ""}">${ico(p)}${t(p)}${BD[p] ? `<span class="badge${p.startsWith("a_") ? " soft" : ""}">${BD[p]}</span>` : ""}</a>`).join("") : ""; }).join("");
+  const ab = $("#annbar"), dis = JSON.parse(localStorage.getItem(KEY + "-anndis") || "[]"), list = (ANNS || []).filter(a => !dis.includes(a.id) && role !== "super");
+  ab.hidden = !list.length; ab.innerHTML = list.map(a => `<div class="ann ${a.level}"><b>${esc(a.title)}</b><span>${esc(a.body)}</span><button class="btn sm g" data-ad="${esc(a.id)}" aria-label="${t("close")}">${XI}</button></div>`).join("");
+  ab.onclick = e => { const b = e.target.closest("[data-ad]"); if (!b) return; localStorage.setItem(KEY + "-anndis", JSON.stringify([...dis, b.dataset.ad])); shell(); };
   const db = $("#demobar"); db.hidden = CLOUD;
-  if (!CLOUD) { db.innerHTML = `<span class="dtag">${t("demo_bar")}</span><span class="lab">${t("demo_view")}</span><div class="seg" id="dseg">${["owner", "manager", "cashier"].map(r => `<button data-r="${r}" class="${r === role ? "on" : ""}">${t(r)}</button>`).join("")}</div>
+  if (!CLOUD) { db.innerHTML = `<span class="dtag">${t("demo_bar")}</span><span class="lab">${t("demo_view")}</span><div class="seg" id="dseg">${["owner", "manager", "cashier", "super"].map(r => `<button data-r="${r}" class="${r === role ? "on" : ""}">${t(r)}</button>`).join("")}</div>
       <div class="r"><button class="btn sm g" id="dreset" title="${t("demo_reset")}">${t("demo_reset")}</button><button class="btn sm" id="dacc">${t("demo_acc")}</button><button class="btn sm g" id="dexit">${t("demo_exit")}</button></div>`;
     $("#dseg").onclick = e => { const b = e.target.closest("button[data-r]"); if (!b) return; role = b.dataset.r; localStorage.setItem(KEY + "-role", role); go(ROLE[role].includes(page) ? page : ROLE[role][0]); };
     $("#dreset").onclick = () => enterDemo(role, true);
@@ -754,7 +790,7 @@ function shell() {
   if (CLOUD) $("#so").onclick = () => signOut();
   $$("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
 }
-const SUB = { kds: "sub_kds", orders: "sub_orders", dash: "sub_dash", pos: "sub_pos", menu: "sub_menu", stock: "sub_stock", purchases: "sub_pur", waste: "sub_waste", expenses: "sub_exp", reports: "sub_rep", settings: "sub_set", shift: "sub_shift", team: "sub_team" };
+const SUB = { a_over: "sa_over", a_tasks: "sa_tasks", a_users: "sa_users", a_roles: "sa_roles", a_clients: "sa_clients", a_support: "sa_support", a_ann: "sa_ann", a_mod: "sa_mod", a_fin: "sa_fin", a_bill: "sa_bill", a_log: "sa_log", a_int: "sa_int", a_sys: "sa_sys", kds: "sub_kds", orders: "sub_orders", dash: "sub_dash", pos: "sub_pos", menu: "sub_menu", stock: "sub_stock", purchases: "sub_pur", waste: "sub_waste", expenses: "sub_exp", reports: "sub_rep", settings: "sub_set", shift: "sub_shift", team: "sub_team" };
 function go(p) {
   if (!ROLE[role].includes(p)) p = ROLE[role][0];
   page = p; closeDrawer(); document.body.classList.remove("nav");
@@ -1325,10 +1361,11 @@ VIEWS.settings = function () {
   if (CLOUD) $("#view").insertAdjacentHTML("beforeend", `<div class="card mt" style="max-width:560px"><h3>${t("account")}</h3><p style="margin-top:6px"><b>${esc(ME.name)}</b> · ${esc(ME.email)} · ${t(role)}</p><p class="note" style="margin-top:6px">${t("acc_note")}</p>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn g" id="lall">${t("logout_all")}</button><span class="note">${t("logout_all_d")}</span></div></div>`);
   if ($("#lall")) $("#lall").onclick = async () => { if (!confirm(t("sure"))) return; try { await api("/auth/logout-all", "POST"); } catch (_) {} signOut(true); };
+  settingsExtras();
   const logs = (S.logs || []).slice().sort((x, y) => y.t - x.t).slice(0, 60);
   $("#view").insertAdjacentHTML("beforeend", `<div class="card mt"><div class="ch"><div><h3>${t("activity")}</h3><p class="sub">${t("activity_s")}</p></div></div><div class="scroll"><table class="tbl"><thead><tr><th>${t("time")}</th><th>${t("name")}</th><th>${t("status")}</th><th></th></tr></thead><tbody>
     ${logs.map(l => `<tr><td class="num" style="color:var(--mute)">${new Date(l.t).toLocaleString(loc(), { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(l.by)} <small style="color:var(--mute)">${l.role ? t(l.role) : ""}</small></td><td><span class="tag ${l.act === "void" || l.act === "delete" || l.act === "user_del" ? "bad" : l.act === "price" ? "warn" : "vio"}">${esc(T[LANG]["act_" + l.act] || T.en["act_" + l.act] || l.act)}</span></td><td style="white-space:normal">${esc(l.d)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">—</td></tr>`}</tbody></table></div></div>`);
-  $("#csave").onclick = () => { const cfg = { name: $("#cn").value.trim() || "Ghostdesk", cur: $("#ccur").value, vat: Math.max(0, +$("#cvat").value || 0), target: +$("#ctg").value || 30 }; LANG = $("#clang").value; localStorage.setItem(KEY + "-lang", LANG);
+  $("#csave").onclick = () => { LANG = $("#clang").value; const cfg = { name: $("#cn").value.trim() || "Ghostdesk", cur: $("#ccur").value, vat: Math.max(0, +$("#cvat").value || 0), target: +$("#ctg").value || 30, lang: LANG, digest: !!S.cfg.digest }; localStorage.setItem(KEY + "-lang", LANG);
     run(() => { Object.assign(S.cfg, cfg); addLog("settings", `${cfg.name} · ${cfg.cur} · ${cfg.vat}% · ${cfg.target}%`); }, "PUT", "/cfg", { cfg }).then(() => { toast(t("saved")); go("settings"); }, () => {}); };
   $("#dexp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `ghostdesk-backup-${ds(new Date())}.json`; a.click(); };
   $("#dimp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(txt => { try { const d = cleanState(JSON.parse(txt)); if (!d.items.length && !d.ings.length) throw 0; if (CLOUD) { toast(t("importing"), "var(--vio)"); uploadState(d).then(enterCloud).then(() => toast(t("saved")), x => toast(errMsg(x), "var(--red)")); } else { S = d; save(); toast(t("saved")); go("dash"); } } catch (_) { toast("JSON", "var(--red)"); } }); };
@@ -1337,6 +1374,284 @@ VIEWS.settings = function () {
   $("#dempty").onclick = async () => { if (!confirm(t("confirm_empty"))) return; const empty = { v: 1, cfg: { ...S.cfg }, cats: S.cats, ings: [], items: [], orders: [], purchases: [], wastes: [], expenses: [], counter: 1001 };
     if (CLOUD) { try { await uploadState(empty); await enterCloud(); go("stock"); } catch (x) { toast(errMsg(x), "var(--red)"); } } else { S = empty; save(); go("stock"); } };
 };
+
+/* ============ Platform (super admin) ============ */
+let ANNS = [], AD = null, adLoading = null;
+Object.assign(T.en, { g_plat: "Platform", g_people: "People", g_biz: "Business", super: "Platform", a_over: "Reports", a_tasks: "Tasks", a_users: "All accounts", a_roles: "Roles & access", a_clients: "Clients", a_support: "Support", a_ann: "Announcements", a_mod: "Moderation", a_fin: "Finance", a_bill: "Billing", a_log: "Activity log", a_int: "Integrations", a_sys: "System",
+  sa_over: "Every restaurant on Ghostdesk at a glance", sa_tasks: "The studio's to-do list", sa_users: "Every account on the platform", sa_roles: "Who can do what", sa_clients: "Restaurants, plans and activity", sa_support: "Questions from restaurants", sa_ann: "Messages shown inside every restaurant's Ghostdesk", sa_mod: "Accounts that need a look", sa_fin: "Sales across the platform and studio income", sa_bill: "Plans, due dates and payments", sa_log: "Every super-admin action", sa_int: "Connected services and what's ready to connect", sa_sys: "Database, health and limits",
+  restaurants: "Restaurants", users_n: "Accounts", gmv: "Sales on Ghostdesk", mrr: "Monthly recurring income", arr: "Yearly run rate", signups: "New restaurants", lastact: "Last sale", created: "Created", plan: "Plan", p_trial: "Trial", p_starter: "Starter", p_pro: "Pro", p_custom: "Custom",
+  s_trial: "Trial", s_active: "Active", s_overdue: "Overdue", s_suspended: "Suspended", due: "Next payment", markpaid: "Mark paid", suspend: "Suspend", reactivate: "Reactivate", exportdata: "Export data", owner_c: "Owner", sessions: "Sessions", forcelogout: "Sign out", never: "never",
+  f_new: "New sign-up · review the setup", f_refunds: "High refund rate", f_idle: "No sales for 7+ days", f_overdue: "Payment overdue", f_susp: "Suspended", open_c: "Open", t_open: "Open", t_answered: "Answered", t_closed: "Closed", reply: "Reply", send: "Send", subject: "Subject", message: "Message",
+  newtask: "New task", newann: "New announcement", ann_title: "Title", ann_body: "Text", level: "Style", l_info: "Info", l_warn: "Warning", l_ok: "Good news", shown: "Shown", hidden_: "Hidden", supers: "Super admins", supers_note: "Super admins are set on the server (SUPERADMINS secret). Nobody can grant this role from inside the app.",
+  perm: "Permission", pm_sell: "Sell at the till", pm_kds: "Kitchen screen", pm_refund: "Refunds", pm_menu: "Menu, recipes, prices", pm_stock: "Stock, purchases, waste", pm_fin: "Expenses and profit & loss", pm_team: "Team and settings", pm_plat: "All restaurants, billing, support", pm_disc: "Discount up to",
+  connected: "Connected", ready: "Ready to connect", off_: "Off", healthcheck: "Run health check", rows: "Rows", table_: "Table", limits: "Free plan limits: 100,000 database writes and 5 million reads a day; Resend sends 100 emails a day.",
+  i_workers: "Cloudflare Workers", i_workers_d: "API on Cloudflare's edge network", i_d1: "D1 database", i_d1_d: "SQLite in Western Europe, 7-day point-in-time restore", i_resend: "Resend email", i_resend_d: "One-time codes and daily summaries from studio@midnightghost.shop", i_cfmail: "Cloudflare Email", i_cfmail_d: "Fallback sender for verified addresses",
+  i_logs: "Workers logs", i_logs_d: "Server and app errors, searchable in Cloudflare", i_cron: "Daily summary", i_cron_d: "07:00 Paris · owners who opt in + this platform report", i_hooks: "Webhooks", i_hooks_d: "Slack, Discord, Zapier, Make or any https URL, per restaurant", i_health: "Uptime check", i_health_d: "GET /health for UptimeRobot, Better Stack or similar",
+  i_vercel: "Vercel hosting", i_vercel_d: "midnightghost.shop, strict security headers", i_gh: "GitHub", i_gh_d: "Code: midnightghostrides/ghostdesk", i_stripe: "Stripe billing", i_stripe_d: "Card payments for plans; needs the studio's Stripe account", i_tg: "Telegram alerts", i_tg_d: "Order and stock alerts to a chat; needs a bot token",
+  edit: "Edit", integrations: "Integrations", hooks_note: "Send events to Slack, Discord, Zapier, Make or any https address. Slack and Discord get a readable message; other addresses get signed JSON.", newhook: "+ Webhook", hook_url: "Address (https)", hook_name: "Name", events: "Events",
+  ev_order: "New order", ev_refund: "Refund", ev_low_stock: "Low stock", ev_support: "Support reply", test: "Test", sent_ok: "Delivered", sent_bad: "Not delivered", digest: "Daily email summary", digest_d: "Every morning: yesterday's revenue, orders, food cost, refunds and low stock, to the owner's email.",
+  support: "Support", support_d: "Ask the Ghostdesk team anything. We answer here and by email.", newticket: "+ New question", noticket: "No questions yet.", suspended_msg: "This restaurant's account is paused. Contact Midnight Ghost Studio.", e_suspended: "This restaurant's account is paused. Contact Midnight Ghost Studio.", e_url: "Use an https:// address" });
+Object.assign(T.fr, { g_plat: "Plateforme", g_people: "Personnes", g_biz: "Business", super: "Plateforme", a_over: "Rapports", a_tasks: "Tâches", a_users: "Tous les comptes", a_roles: "Rôles et accès", a_clients: "Clients", a_support: "Support", a_ann: "Annonces", a_mod: "Modération", a_fin: "Finances", a_bill: "Facturation", a_log: "Journal d'activité", a_int: "Intégrations", a_sys: "Système",
+  sa_over: "Tous les restaurants Ghostdesk en un coup d'œil", sa_tasks: "La liste de tâches du studio", sa_users: "Tous les comptes de la plateforme", sa_roles: "Qui peut faire quoi", sa_clients: "Restaurants, formules et activité", sa_support: "Questions des restaurants", sa_ann: "Messages affichés dans le Ghostdesk de chaque restaurant", sa_mod: "Comptes à vérifier", sa_fin: "Ventes de la plateforme et revenus du studio", sa_bill: "Formules, échéances et paiements", sa_log: "Chaque action super-admin", sa_int: "Services connectés et prêts à connecter", sa_sys: "Base de données, santé et limites",
+  restaurants: "Restaurants", users_n: "Comptes", gmv: "Ventes sur Ghostdesk", mrr: "Revenu mensuel récurrent", arr: "Projection annuelle", signups: "Nouveaux restaurants", lastact: "Dernière vente", created: "Créé", plan: "Formule", p_trial: "Essai", p_starter: "Starter", p_pro: "Pro", p_custom: "Sur mesure",
+  s_trial: "Essai", s_active: "Actif", s_overdue: "En retard", s_suspended: "Suspendu", due: "Prochain paiement", markpaid: "Marquer payé", suspend: "Suspendre", reactivate: "Réactiver", exportdata: "Exporter les données", owner_c: "Gérant", sessions: "Sessions", forcelogout: "Déconnecter", never: "jamais",
+  f_new: "Nouvelle inscription · vérifier la configuration", f_refunds: "Taux de remboursement élevé", f_idle: "Aucune vente depuis 7 jours", f_overdue: "Paiement en retard", f_susp: "Suspendu", open_c: "Ouvrir", t_open: "Ouvert", t_answered: "Répondu", t_closed: "Fermé", reply: "Répondre", send: "Envoyer", subject: "Sujet", message: "Message",
+  newtask: "Nouvelle tâche", newann: "Nouvelle annonce", ann_title: "Titre", ann_body: "Texte", level: "Style", l_info: "Info", l_warn: "Avertissement", l_ok: "Bonne nouvelle", shown: "Affichée", hidden_: "Masquée", supers: "Super-admins", supers_note: "Les super-admins sont définis sur le serveur (secret SUPERADMINS). Personne ne peut attribuer ce rôle depuis l'application.",
+  perm: "Droit", pm_sell: "Vendre à la caisse", pm_kds: "Écran cuisine", pm_refund: "Remboursements", pm_menu: "Menu, recettes, prix", pm_stock: "Stock, achats, pertes", pm_fin: "Charges et résultat", pm_team: "Équipe et paramètres", pm_plat: "Tous les restaurants, facturation, support", pm_disc: "Remise jusqu'à",
+  connected: "Connecté", ready: "Prêt à connecter", off_: "Désactivé", healthcheck: "Tester la santé", rows: "Lignes", table_: "Table", limits: "Limites gratuites : 100 000 écritures et 5 millions de lectures par jour ; Resend envoie 100 e-mails par jour.",
+  i_workers: "Cloudflare Workers", i_workers_d: "API sur le réseau mondial de Cloudflare", i_d1: "Base D1", i_d1_d: "SQLite en Europe de l'Ouest, restauration à la minute sur 7 jours", i_resend: "E-mail Resend", i_resend_d: "Codes de connexion et résumés quotidiens depuis studio@midnightghost.shop", i_cfmail: "Cloudflare Email", i_cfmail_d: "Expéditeur de secours pour adresses vérifiées",
+  i_logs: "Journaux Workers", i_logs_d: "Erreurs serveur et application, consultables dans Cloudflare", i_cron: "Résumé quotidien", i_cron_d: "7 h (Paris) · gérants inscrits + ce rapport plateforme", i_hooks: "Webhooks", i_hooks_d: "Slack, Discord, Zapier, Make ou toute URL https, par restaurant", i_health: "Surveillance", i_health_d: "GET /health pour UptimeRobot, Better Stack, etc.",
+  i_vercel: "Hébergement Vercel", i_vercel_d: "midnightghost.shop, en-têtes de sécurité stricts", i_gh: "GitHub", i_gh_d: "Code : midnightghostrides/ghostdesk", i_stripe: "Facturation Stripe", i_stripe_d: "Paiement des formules par carte ; nécessite le compte Stripe du studio", i_tg: "Alertes Telegram", i_tg_d: "Alertes commandes et stock dans un chat ; nécessite un bot",
+  edit: "Modifier", integrations: "Intégrations", hooks_note: "Envoyez les événements vers Slack, Discord, Zapier, Make ou toute adresse https. Slack et Discord reçoivent un message lisible ; les autres adresses un JSON signé.", newhook: "+ Webhook", hook_url: "Adresse (https)", hook_name: "Nom", events: "Événements",
+  ev_order: "Nouvelle commande", ev_refund: "Remboursement", ev_low_stock: "Stock bas", ev_support: "Réponse du support", test: "Tester", sent_ok: "Livré", sent_bad: "Non livré", digest: "Résumé quotidien par e-mail", digest_d: "Chaque matin : chiffre d'affaires, commandes, coût matière, remboursements et stock bas de la veille, sur l'e-mail du gérant.",
+  support: "Support", support_d: "Posez vos questions à l'équipe Ghostdesk. Nous répondons ici et par e-mail.", newticket: "+ Nouvelle question", noticket: "Aucune question pour l'instant.", suspended_msg: "Le compte de ce restaurant est en pause. Contactez Midnight Ghost Studio.", e_suspended: "Le compte de ce restaurant est en pause. Contactez Midnight Ghost Studio.", e_url: "Utilisez une adresse https://" });
+Object.assign(T.ka, { g_plat: "პლატფორმა", g_people: "ხალხი", g_biz: "ბიზნესი", super: "პლატფორმა", a_over: "ანგარიშები", a_tasks: "დავალებები", a_users: "ყველა ანგარიში", a_roles: "როლები და წვდომა", a_clients: "კლიენტები", a_support: "მხარდაჭერა", a_ann: "განცხადებები", a_mod: "მოდერაცია", a_fin: "ფინანსები", a_bill: "გადასახადები", a_log: "ქმედებების ჟურნალი", a_int: "ინტეგრაციები", a_sys: "სისტემა",
+  sa_over: "Ghostdesk-ის ყველა რესტორანი ერთ ეკრანზე", sa_tasks: "სტუდიის დავალებები", sa_users: "პლატფორმის ყველა ანგარიში", sa_roles: "ვის რისი უფლება აქვს", sa_clients: "რესტორნები, გეგმები და აქტივობა", sa_support: "რესტორნების კითხვები", sa_ann: "შეტყობინებები ყველა რესტორნის Ghostdesk-ში", sa_mod: "ანგარიშები, რომლებსაც ყურადღება სჭირდება", sa_fin: "პლატფორმის გაყიდვები და სტუდიის შემოსავალი", sa_bill: "გეგმები, ვადები და გადახდები", sa_log: "სუპერ-ადმინის ყველა ქმედება", sa_int: "დაკავშირებული და მზა სერვისები", sa_sys: "ბაზა, მდგომარეობა და ლიმიტები",
+  restaurants: "რესტორნები", users_n: "ანგარიშები", gmv: "გაყიდვები Ghostdesk-ზე", mrr: "თვიური შემოსავალი", arr: "წლიური პროგნოზი", signups: "ახალი რესტორნები", lastact: "ბოლო გაყიდვა", created: "შეიქმნა", plan: "გეგმა", p_trial: "საცდელი", p_starter: "Starter", p_pro: "Pro", p_custom: "ინდივიდუალური",
+  s_trial: "საცდელი", s_active: "აქტიური", s_overdue: "ვადაგადაცილებული", s_suspended: "შეჩერებული", due: "შემდეგი გადახდა", markpaid: "გადახდილია", suspend: "შეჩერება", reactivate: "აღდგენა", exportdata: "მონაცემების ექსპორტი", owner_c: "მფლობელი", sessions: "სესიები", forcelogout: "გამოგდება", never: "არასდროს",
+  f_new: "ახალი რეგისტრაცია · გადაამოწმე", f_refunds: "ბევრი დაბრუნება", f_idle: "7+ დღე გაყიდვის გარეშე", f_overdue: "გადახდა დაგვიანებულია", f_susp: "შეჩერებული", open_c: "გახსნა", t_open: "ღია", t_answered: "პასუხგაცემული", t_closed: "დახურული", reply: "პასუხი", send: "გაგზავნა", subject: "თემა", message: "შეტყობინება",
+  newtask: "ახალი დავალება", newann: "ახალი განცხადება", ann_title: "სათაური", ann_body: "ტექსტი", level: "სტილი", l_info: "ინფო", l_warn: "გაფრთხილება", l_ok: "კარგი ამბავი", shown: "ჩანს", hidden_: "დამალულია", supers: "სუპერ-ადმინები", supers_note: "სუპერ-ადმინები სერვერზე იწერება (SUPERADMINS). აპიდან ამ როლს ვერავინ მიანიჭებს.",
+  perm: "უფლება", pm_sell: "სალაროში გაყიდვა", pm_kds: "სამზარეულოს ეკრანი", pm_refund: "დაბრუნება", pm_menu: "მენიუ, რეცეპტები, ფასები", pm_stock: "საწყობი, შესყიდვა, ჩამოწერა", pm_fin: "ხარჯები და მოგება-ზარალი", pm_team: "გუნდი და პარამეტრები", pm_plat: "ყველა რესტორანი, გადასახადები, მხარდაჭერა", pm_disc: "ფასდაკლება მაქს.",
+  connected: "დაკავშირებულია", ready: "მზადაა დასაკავშირებლად", off_: "გამორთულია", healthcheck: "შემოწმება", rows: "ჩანაწერი", table_: "ცხრილი", limits: "უფასო ლიმიტები: დღეში 100 000 ჩაწერა და 5 მლნ წაკითხვა; Resend დღეში 100 წერილს აგზავნის.",
+  i_workers: "Cloudflare Workers", i_workers_d: "API Cloudflare-ის გლობალურ ქსელზე", i_d1: "D1 ბაზა", i_d1_d: "SQLite დასავლეთ ევროპაში, 7-დღიანი აღდგენა", i_resend: "Resend ფოსტა", i_resend_d: "შესვლის კოდები და დღის შეჯამება studio@midnightghost.shop-დან", i_cfmail: "Cloudflare Email", i_cfmail_d: "სათადარიგო გამგზავნი დადასტურებულ მისამართებზე",
+  i_logs: "Workers-ის ლოგები", i_logs_d: "სერვერისა და აპის შეცდომები Cloudflare-ში", i_cron: "დღის შეჯამება", i_cron_d: "07:00 პარიზით · მსურველ მფლობელებს + პლატფორმის ანგარიში", i_hooks: "Webhook-ები", i_hooks_d: "Slack, Discord, Zapier, Make ან ნებისმიერი https მისამართი", i_health: "მუშაობის შემოწმება", i_health_d: "GET /health — UptimeRobot, Better Stack და სხვ.",
+  i_vercel: "Vercel ჰოსტინგი", i_vercel_d: "midnightghost.shop, მკაცრი დაცვის სათაურები", i_gh: "GitHub", i_gh_d: "კოდი: midnightghostrides/ghostdesk", i_stripe: "Stripe გადახდები", i_stripe_d: "გეგმების ბარათით გადახდა; სჭირდება სტუდიის Stripe ანგარიში", i_tg: "Telegram შეტყობინებები", i_tg_d: "შეკვეთები და მარაგი ჩატში; სჭირდება ბოტი",
+  edit: "რედაქტირება", integrations: "ინტეგრაციები", hooks_note: "მოვლენები გააგზავნე Slack-ში, Discord-ში, Zapier-ში, Make-ში ან ნებისმიერ https მისამართზე. Slack-სა და Discord-ს მისდის ტექსტი, სხვებს — ხელმოწერილი JSON.", newhook: "+ Webhook", hook_url: "მისამართი (https)", hook_name: "სახელი", events: "მოვლენები",
+  ev_order: "ახალი შეკვეთა", ev_refund: "დაბრუნება", ev_low_stock: "მარაგი იწურება", ev_support: "მხარდაჭერის პასუხი", test: "ტესტი", sent_ok: "მივიდა", sent_bad: "ვერ მივიდა", digest: "დღის შეჯამება ელფოსტით", digest_d: "ყოველ დილით: გუშინდელი შემოსავალი, შეკვეთები, თვითღირებულება, დაბრუნებები და მარაგი — მფლობელის ელფოსტაზე.",
+  support: "მხარდაჭერა", support_d: "ჰკითხე Ghostdesk-ის გუნდს. ვპასუხობთ აქ და ელფოსტით.", newticket: "+ ახალი კითხვა", noticket: "კითხვები ჯერ არ არის.", suspended_msg: "ამ რესტორნის ანგარიში შეჩერებულია. დაუკავშირდი Midnight Ghost Studio-ს.", e_suspended: "ამ რესტორნის ანგარიში შეჩერებულია. დაუკავშირდი Midnight Ghost Studio-ს.", e_url: "გამოიყენე https:// მისამართი" });
+
+const curFmt = (v, c, d = 0) => { const n = fmt(v, d); return c === "GEL" ? `${n} ₾` : c === "USD" ? `$${n}` : LANG === "fr" ? `${n} €` : `€${n}`; };
+const byCur = rows => { const m = {}; for (const [v, c] of rows) m[c] = (m[c] || 0) + v; return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([c, v]) => curFmt(v, c)).join(" · ") || "–"; };
+const ago = ts => { if (!ts) return t("never"); const m = Math.round((Date.now() - ts) / 60000); return m < 60 ? `${m}′` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} ${t("days")}`; };
+const sTag = st => `<span class="tag ${st === "active" ? "ok" : st === "overdue" ? "bad" : st === "suspended" ? "mutet" : "info"}">${t("s_" + (st || "trial"))}</span>`;
+function demoAnns() { return [{ id: "ann1", title: L("ახალი: სამზარეულოს ეკრანი", "New: kitchen display", "Nouveau : écran cuisine"), body: L("შეკვეთები სალაროდან სამზარეულოში წამებში.", "Tickets go from the till to the kitchen in seconds. Open Kitchen in the menu.", "Les tickets passent de la caisse à la cuisine en quelques secondes."), level: "ok", active: true, t: Date.now() - 864e5 }]; }
+function fakeAdmin() {
+  seed = 11; const now = Date.now(), D = 864e5, iso = d => ds(new Date(now + d * D));
+  const R = [["Ghost Burger · Nice", "EUR", 21, "pro", "active"], ["Le Petit Four", "EUR", 140, "starter", "active"], ["Khinkali House", "GEL", 96, "pro", "active"], ["Tbilisi Grill", "GEL", 61, "starter", "overdue"], ["Café Lumière", "EUR", 44, "starter", "active"],
+    ["Pasta Lab", "EUR", 33, "pro", "active"], ["Vake Street Food", "GEL", 52, "starter", "active"], ["Sushi Moon", "USD", 5, "trial", "trial"], ["La Socca", "EUR", 2, "trial", "trial"]];
+  const P = { trial: 0, starter: 49, pro: 99 }, FN = ["Alex", "Sam", "Nino", "Giorgi", "Léa", "Marco", "Tamar", "Ken", "Inès", "Luka", "Ana", "Hugo", "Mariam", "Paul"], LN = ["Martin", "Rossi", "Beridze", "Kapanadze", "Dubois", "Bianchi", "Lomidze", "Sato", "Moreau", "Gelashvili"];
+  const pn = () => `${FN[Math.floor(rnd() * FN.length)]} ${LN[Math.floor(rnd() * LN.length)]}`, users = [];
+  const orgs = R.map(([name, cur, age, plan, status], i) => { const id = "o" + (100 + i), created = now - age * D, idle = i === 6, n = idle ? 0 : Math.round(age < 10 ? 40 + rnd() * 120 : 900 + rnd() * 2400), rate = cur === "GEL" ? 21 : cur === "USD" ? 19 : 17.5;
+    const own = pn(), slug = name.toLowerCase().replace(/[^a-z]+/g, ""); users.push({ id: "u" + i + "a", org: id, email: `${own.split(" ")[0].toLowerCase()}@${slug}.example`, name: own, role: "owner", active: 1, created, sessions: 1 + Math.floor(rnd() * 3), super: false });
+    for (let k = 0; k < 1 + Math.floor(rnd() * 3); k++) { const nmx = pn(); users.push({ id: "u" + i + k, org: id, email: `${nmx.split(" ")[0].toLowerCase()}${k}@${slug}.example`, name: nmx, role: k ? "cashier" : "manager", active: i === 3 && k === 1 ? 0 : 1, created: created + D, sessions: Math.floor(rnd() * 2), super: false }); }
+    return { id, name, cur, vat: cur === "GEL" ? 18 : 10, created, owner: { name: own, email: users.find(u => u.org === id && u.role === "owner").email }, users: users.filter(u => u.org === id).length, orders30: n, rev30: r2(n * rate * (.9 + rnd() * .2)), refunds30: i === 4 ? Math.round(n * .07) : Math.round(n * .01), last: idle ? now - 9 * D : now - Math.round(rnd() * 90) * 60e3,
+      plan: { id, plan, price: P[plan], cur: "EUR", status, due: status === "overdue" ? iso(-6) : iso(4 + Math.floor(rnd() * 24)), note: "", paid: status === "trial" ? [] : [{ t: now - 25 * D, amount: P[plan] }] } }; });
+  users.unshift({ id: "uS", org: "o100", email: "studio@midnightghost.shop", name: "Midnight Ghost Studio", role: "owner", active: 1, created: now - 200 * D, sessions: 2, super: true });
+  const daily = Array.from({ length: 30 }, (_, i) => ({ d: iso(i - 29), n: Math.round(220 + i * 4 + rnd() * 70 + ([5, 6].includes(new Date(now + (i - 29) * D).getDay()) ? 80 : 0)) }));
+  const tk = (id, oi, subj, msg, st, h, rep) => ({ id, org: orgs[oi].id, orgName: orgs[oi].name, by: orgs[oi].owner.name, email: orgs[oi].owner.email, subject: subj, status: st, t: now - h * 3600e3, msgs: [{ by: orgs[oi].owner.name, admin: false, body: msg, t: now - h * 3600e3 }, ...(rep ? [{ by: "Ghostdesk support", admin: true, body: rep, t: now - (h - 1) * 3600e3 }] : [])] });
+  return { now, me: "studio@midnightghost.shop", supers: ["studio@midnightghost.shop"], orgs, users, daily,
+    tickets: [tk("t1", 7, "How do I add a second till?", "We open a second counter on Friday. Can two tablets sell at the same time?", "open", 2), tk("t2", 3, "Invoice for December", "Can you send the December invoice with our VAT number?", "open", 5), tk("t3", 1, "Printer for receipts", "Which receipt printer works with Ghostdesk?", "open", 20),
+      tk("t4", 8, "Import our menu", "We have our menu in Excel. Can you import it?", "open", 1), tk("t5", 2, "Kitchen screen sound", "Can the kitchen beep louder?", "answered", 30, "Yes: turn the tablet volume up and keep Sound on in the Kitchen page. We'll add a louder tone next week."), tk("t6", 5, "Thanks!", "The new P&L page is great.", "closed", 70, "Thank you, happy to hear it!")],
+    anns: [{ id: "ann1", title: "New: kitchen display", body: "Tickets go from the till to the kitchen in seconds. Open Kitchen in the menu.", level: "ok", active: true, t: now - D }, { id: "ann2", title: "Planned maintenance", body: "Sunday 04:00–04:15 (Paris). The till keeps working offline.", level: "warn", active: false, t: now - 9 * D }],
+    tasks: [{ id: "k1", title: "Call Tbilisi Grill about the overdue invoice", done: false, due: iso(1), t: now - D }, { id: "k2", title: "Onboard La Socca: import menu from Excel", done: true, due: iso(-1), t: now - 2 * D }, { id: "k3", title: "Record a 60-second Ghostdesk demo video", done: true, due: "", t: now - 6 * D }],
+    alog: [["plan", "Tbilisi Grill · starter · 49 EUR · overdue"], ["ann", "New: kitchen display · on"], ["ticket", "Khinkali House · Kitchen screen sound · answered"], ["user", "Paul Moreau <paul1@tbilisigrill.example> · deactivated"], ["plan", "Sushi Moon · trial · 0 EUR · trial"]].map(([act, d], i) => ({ id: "a" + i, t: now - (i * 7 + 1) * 3600e3, by: "studio@midnightghost.shop", act, d })),
+    counts: { orgs: 9, users: users.length, sessions: users.reduce((a, u) => a + u.sessions, 0), orders: 48213, ents: 2310, codes: 1, hits: 37 }, integrations: { resend: true, email: true, d1: true, supers: true, cron: true } };
+}
+async function loadA(force) {
+  if (AD && !force) return AD;
+  if (!CLOUD) { AD = fakeAdmin(); return AD; }
+  adLoading ||= api("/admin/state").then(r => { AD = r; return r; }).finally(() => adLoading = null);
+  return adLoading;
+}
+async function adminRun(local, method, path, body) {
+  if (!CLOUD) { local(); return {}; }
+  document.body.classList.add("busy");
+  try { const r = await api(path, method, body); await loadA(true); return r; } catch (e) { toast(e.code === "net" ? t("needs_net") : errMsg(e), "var(--red)"); throw e; } finally { document.body.classList.remove("busy"); }
+}
+function aflags() { const out = []; if (!AD) return out; for (const o of AD.orgs) { const age = (AD.now - o.created) / DAYMS, st = o.plan?.status;
+  if (age <= 14) out.push({ o, k: "new", c: "info" }); if (o.orders30 >= 50 && o.refunds30 / o.orders30 > .05) out.push({ o, k: "refunds", c: "bad", v: pct(o.refunds30 / o.orders30) });
+  if (age > 7 && (!o.last || AD.now - o.last > 7 * DAYMS)) out.push({ o, k: "idle", c: "warn" }); if (st === "overdue") out.push({ o, k: "overdue", c: "bad" }); if (st === "suspended") out.push({ o, k: "susp", c: "mutet" }); } return out; }
+function adminBadges() { return { a_tasks: AD.tasks.filter(k => !k.done).length, a_clients: AD.orgs.filter(o => AD.now - o.created < 7 * DAYMS).length, a_support: AD.tickets.filter(k => k.status === "open").length, a_mod: aflags().length, a_fin: AD.orgs.filter(o => o.plan?.status === "overdue").length }; }
+function bars(host, labels, vals, color, f = v => fmt(v)) {
+  const W = 760, H = 200, B = 22, mx = Math.max(1, ...vals) * 1.1, bw = (W - 10) / vals.length;
+  host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${[.5, 1].map(k => `<line class="gl" x1="0" x2="${W}" y1="${(H - B) * (1 - k / 1.1)}" y2="${(H - B) * (1 - k / 1.1)}"/>`).join("")}${vals.map((v, i) => { const h = v / mx * (H - B - 6); return `<rect x="${(i * bw + 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${color}" opacity="${i === vals.length - 1 ? .55 : .9}"><title>${labels[i]} · ${f(v)}</title></rect>`; }).join("")}
+    ${labels.map((l, i) => i % Math.ceil(labels.length / 8) === 0 ? `<text class="ax" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${l.slice(8)}.${l.slice(5, 7)}</text>` : "").join("")}</svg>`;
+}
+const aview = fn => async function () { $("#view").innerHTML = `<div class="card"><p class="empty">${t("loading")}</p></div>`; try { await loadA(); } catch (e) { $("#view").innerHTML = `<div class="card"><p class="empty">${esc(errMsg(e))}</p></div>`; return; } if (!APAGES.includes(page)) return; shell(); fn(); };
+const orgName = id => AD.orgs.find(o => o.id === id)?.name || id;
+const kpi = (l, v, sm = "", c = "") => `<div class="card kpi"><div class="lab">${l}</div><div class="v num"${c ? ` style="color:${c}"` : ""}>${v}</div>${sm ? `<small>${sm}</small>` : ""}</div>`;
+const mrrOf = () => byCur(AD.orgs.filter(o => o.plan && ["active", "overdue"].includes(o.plan.status)).map(o => [o.plan.price, o.plan.cur]));
+
+VIEWS.a_over = aview(() => {
+  const active = AD.orgs.filter(o => o.plan?.status !== "suspended"), o30 = AD.orgs.reduce((a, o) => a + o.orders30, 0), news = AD.orgs.filter(o => AD.now - o.created < 30 * DAYMS);
+  $("#view").innerHTML = `<div class="grid g4">${kpi(t("restaurants"), fmt(active.length), `${news.length} ${t("signups").toLowerCase()} · ${t("d30")}`)}${kpi(t("users_n"), fmt(AD.users.length), `${fmt(AD.counts.sessions)} ${t("sessions").toLowerCase()}`)}${kpi(t("orders") + " · " + t("d30"), fmt(o30))}${kpi(t("mrr"), mrrOf())}</div>
+    <div class="grid g21 mt"><div class="card"><div class="ch"><div><h3>${t("orders")}</h3><p class="sub">${t("byday")} · ${t("d30")} · ${t("restaurants").toLowerCase()}: ${AD.orgs.length}</p></div></div><div id="aoc"></div></div>
+    <div class="card"><div class="ch"><h3>${t("a_support")}</h3><a class="r btn sm g" href="#a_support">${t("open_c")}</a></div>${AD.tickets.filter(k => k.status === "open").slice(0, 5).map(k => `<div class="li2"><b>${esc(k.subject)}</b><small>${esc(k.orgName)} · ${ago(k.t)}</small></div>`).join("") || `<p class="empty">—</p>`}</div></div>
+    <div class="grid g2 mt"><div class="card"><div class="ch"><h3>${t("gmv")} · ${t("d30")}</h3></div><div class="scroll"><table class="tbl"><thead><tr><th>${t("a_clients")}</th><th class="n">${t("orders")}</th><th class="n">${t("revenue")}</th><th>${t("lastact")}</th></tr></thead><tbody>${AD.orgs.slice().sort((a, b) => b.orders30 - a.orders30).slice(0, 8).map(o => `<tr class="click" data-o="${esc(o.id)}"><td><b>${esc(o.name)}</b></td><td class="n num">${fmt(o.orders30)}</td><td class="n num">${curFmt(o.rev30, o.cur)}</td><td style="color:var(--mute)">${ago(o.last)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><div class="ch"><h3>${t("signups")}</h3></div>${news.map(o => `<div class="li2 click" data-o="${esc(o.id)}"><b>${esc(o.name)}</b><small>${esc(o.owner?.name || "")} · ${new Date(o.created).toLocaleDateString(loc())} · ${sTag(o.plan?.status)}</small></div>`).join("") || `<p class="empty">—</p>`}</div></div>`;
+  bars($("#aoc"), AD.daily.map(d => d.d), AD.daily.map(d => d.n), "#8b7cff");
+  $("#view").onclick = e => { const r = e.target.closest("[data-o]"); if (r) clientDrawer(r.dataset.o); };
+});
+VIEWS.a_tasks = aview(() => {
+  $("#view").innerHTML = `<div class="card" style="max-width:820px"><form id="tf" class="taskadd"><input class="in" id="tt" maxlength="160" placeholder="${t("newtask")}…"><input class="in" id="td" type="date"><button class="btn">${t("save")}</button></form>
+    <ul class="tasks">${AD.tasks.map(k => `<li class="${k.done ? "done" : ""}" data-id="${esc(k.id)}"><label><input type="checkbox" ${k.done ? "checked" : ""}> <span>${esc(k.title)}</span></label>${k.due ? `<span class="tag ${!k.done && k.due < ds(new Date()) ? "bad" : "mutet"}">${k.due}</span>` : ""}<button class="btn sm g" data-del aria-label="${t("del")}">${XI}</button></li>`).join("") || `<li class="empty">—</li>`}</ul></div>`;
+  $("#tf").onsubmit = e => { e.preventDefault(); const title = $("#tt").value.trim(); if (!title) return; const k = { id: uid("k"), title, due: $("#td").value, done: false, t: Date.now() };
+    adminRun(() => AD.tasks.unshift(k), "PUT", "/admin/task/" + k.id, { json: k }).then(rerender, () => {}); };
+  $(".tasks").onchange = e => { const li = e.target.closest("li[data-id]"); const k = AD.tasks.find(x => x.id === li.dataset.id); const j = { ...k, done: e.target.checked }; adminRun(() => Object.assign(k, j), "PUT", "/admin/task/" + k.id, { json: j }).then(rerender, () => {}); };
+  $(".tasks").onclick = e => { const b = e.target.closest("[data-del]"); if (!b) return; const id = b.closest("li").dataset.id; adminRun(() => AD.tasks = AD.tasks.filter(x => x.id !== id), "DELETE", "/admin/task/" + id).then(rerender, () => {}); };
+});
+let auQ = "";
+VIEWS.a_users = aview(() => {
+  $("#view").innerHTML = `<div class="card"><div class="ch"><label class="search">${SI}<input id="auq" placeholder="${t("search")}" value="${esc(auQ)}"></label><span class="r note">${fmt(AD.users.length)} ${t("users_n").toLowerCase()}</span></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>${t("name")}</th><th>${t("email")}</th><th>${t("a_clients")}</th><th>${t("role")}</th><th class="n">${t("sessions")}</th><th></th></tr></thead><tbody id="aut"></tbody></table></div></div>`;
+  const draw = () => { const q = auQ.toLowerCase(); $("#aut").innerHTML = AD.users.filter(u => !q || (u.name + u.email + orgName(u.org)).toLowerCase().includes(q)).map(u => `<tr data-id="${esc(u.id)}"><td><b>${esc(u.name)}</b> ${u.super ? `<span class="tag vio">${t("super")}</span>` : ""}${u.active ? "" : ` <span class="tag bad">${t("inactive")}</span>`}</td><td style="color:var(--mute)">${esc(u.email)}</td><td>${esc(orgName(u.org))}</td><td>${t(u.role)}</td><td class="n num">${u.sessions}</td>
+    <td>${u.super ? "" : `<div style="display:flex;gap:5px"><button class="btn sm g" data-a="out">${t("forcelogout")}</button><button class="btn sm ${u.active ? "red" : "g"}" data-a="act">${u.active ? t("deactivate") : t("activate")}</button></div>`}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">${t("noresults")}</td></tr>`; };
+  draw(); $("#auq").oninput = e => { auQ = e.target.value; draw(); };
+  $("#aut").onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const u = AD.users.find(x => x.id === b.closest("tr").dataset.id); if (!confirm(t("sure"))) return;
+    const body = b.dataset.a === "act" ? { active: u.active ? 0 : 1 } : { logout: true };
+    adminRun(() => { if (body.active !== undefined) u.active = body.active; if (body.logout || body.active === 0) u.sessions = 0; AD.alog.unshift({ id: uid("a"), t: Date.now(), by: AD.me, act: "user", d: `${u.name} <${u.email}>` }); }, "PATCH", "/admin/user/" + u.id, body).then(() => { toast(t("saved")); draw(); }, () => {}); };
+});
+VIEWS.a_roles = aview(() => {
+  const Y = '<span class="yes">✓</span>', NO = '<span class="no">–</span>', rows = [["pm_sell", 1, 1, 1, 1], ["pm_kds", 1, 1, 1, 1], ["pm_disc", "50%", "50%", "50%", "15%"], ["pm_refund", 1, 1, 1, 0], ["pm_menu", 1, 1, 1, 0], ["pm_stock", 1, 1, 1, 0], ["pm_fin", 1, 1, 0, 0], ["pm_team", 1, 1, 0, 0], ["pm_plat", 1, 0, 0, 0]];
+  $("#view").innerHTML = `<div class="grid g21"><div class="card"><div class="scroll"><table class="tbl perm"><thead><tr><th>${t("perm")}</th><th>${t("super")}</th><th>${t("owner")}</th><th>${t("manager")}</th><th>${t("cashier")}</th></tr></thead><tbody>
+    ${rows.map(([k, ...v]) => `<tr><td>${t(k)}</td>${v.map(x => `<td>${x === 1 ? Y : x === 0 ? NO : `<b>${x}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><h3>${t("supers")}</h3>${AD.supers.map(e => `<div class="li2"><b>${esc(e)}</b><small>${t("super")}</small></div>`).join("")}<p class="note" style="margin-top:10px">${t("supers_note")}</p>
+    <div style="margin-top:14px;display:grid;gap:6px">${["owner", "manager", "cashier"].map(r => `<div class="li2"><b>${t(r)}</b><small>${fmt(AD.users.filter(u => u.role === r).length)} · ${t("r_" + r + "_d")}</small></div>`).join("")}</div></div></div>`;
+});
+let acQ = "";
+VIEWS.a_clients = aview(() => {
+  $("#view").innerHTML = `<div class="grid g4">${kpi(t("restaurants"), fmt(AD.orgs.length))}${kpi(t("s_active"), fmt(AD.orgs.filter(o => o.plan?.status === "active").length))}${kpi(t("s_trial"), fmt(AD.orgs.filter(o => !o.plan || o.plan.status === "trial").length))}${kpi(t("s_overdue"), fmt(AD.orgs.filter(o => o.plan?.status === "overdue").length), "", "var(--red)")}</div>
+    <div class="card mt"><div class="ch"><label class="search">${SI}<input id="acq" placeholder="${t("search")}" value="${esc(acQ)}"></label></div><div class="scroll"><table class="tbl"><thead><tr><th>${t("a_clients")}</th><th>${t("owner_c")}</th><th>${t("plan")}</th><th class="n">${t("users_n")}</th><th class="n">${t("orders")} · ${t("d30")}</th><th class="n">${t("revenue")}</th><th>${t("lastact")}</th><th>${t("created")}</th></tr></thead><tbody id="act"></tbody></table></div></div>`;
+  const draw = () => { const q = acQ.toLowerCase(); $("#act").innerHTML = AD.orgs.filter(o => !q || (o.name + (o.owner?.email || "")).toLowerCase().includes(q)).map(o => `<tr class="click" data-o="${esc(o.id)}"><td><b>${esc(o.name)}</b></td><td style="color:var(--mute)">${esc(o.owner?.email || "")}</td><td>${o.plan ? t("p_" + o.plan.plan) : t("p_trial")} ${sTag(o.plan?.status)}</td><td class="n num">${o.users}</td><td class="n num">${fmt(o.orders30)}</td><td class="n num">${curFmt(o.rev30, o.cur)}</td><td style="color:var(--mute)">${ago(o.last)}</td><td class="num" style="color:var(--mute)">${new Date(o.created).toLocaleDateString(loc())}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">${t("noresults")}</td></tr>`; };
+  draw(); $("#acq").oninput = e => { acQ = e.target.value; draw(); }; $("#act").onclick = e => { const r = e.target.closest("[data-o]"); if (r) clientDrawer(r.dataset.o); };
+});
+function clientDrawer(id) {
+  const o = AD.orgs.find(x => x.id === id); if (!o) return; const p = o.plan || { plan: "trial", price: 0, cur: "EUR", status: "trial", due: "", note: "", paid: [] };
+  openDrawer(`<header><h3>${esc(o.name)}</h3><button class="btn g sm" style="margin-left:auto" id="dx">${XI}</button></header><div class="body">
+    <div class="costbox"><div><small>${t("orders")} · ${t("d30")}</small><b class="num">${fmt(o.orders30)}</b></div><div><small>${t("revenue")}</small><b class="num">${curFmt(o.rev30, o.cur)}</b></div><div><small>${t("refunds")}</small><b class="num">${fmt(o.refunds30)}</b></div><div><small>${t("lastact")}</small><b>${ago(o.last)}</b></div></div>
+    <div class="card" style="animation:none"><h3>${t("owner_c")}</h3><p style="margin-top:6px"><b>${esc(o.owner?.name || "–")}</b> · <a class="lnk" href="mailto:${esc(o.owner?.email || "")}">${esc(o.owner?.email || "")}</a></p><p class="note" style="margin-top:4px">${o.cur} · ${t("vat")} ${o.vat}% · ${t("created")} ${new Date(o.created).toLocaleDateString(loc())} · ${o.users} ${t("users_n").toLowerCase()}</p></div>
+    <div class="card" style="animation:none"><h3 style="margin-bottom:10px">${t("plan")}</h3><div class="fr"><label class="f">${t("plan")}<select class="in" id="pp">${["trial", "starter", "pro", "custom"].map(k => `<option value="${k}" ${k === p.plan ? "selected" : ""}>${t("p_" + k)}</option>`).join("")}</select></label>
+      <label class="f">${t("price")} / ${L("თვე", "month", "mois")}<input class="in num" id="ppr" type="number" min="0" step="1" value="${p.price}"></label><label class="f">${t("currency")}<select class="in" id="pcu">${["EUR", "USD", "GEL"].map(c => `<option ${c === p.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label></div>
+      <div class="fr" style="margin-top:10px"><label class="f">${t("status")}<select class="in" id="pst">${["trial", "active", "overdue", "suspended"].map(k => `<option value="${k}" ${k === p.status ? "selected" : ""}>${t("s_" + k)}</option>`).join("")}</select></label><label class="f">${t("due")}<input class="in" id="pdu" type="date" value="${p.due || ""}"></label></div>
+      <label class="f" style="margin-top:10px">${t("note")}<input class="in" id="pno" maxlength="300" value="${esc(p.note || "")}"></label>
+      ${(p.paid || []).length ? `<p class="note" style="margin-top:8px">${p.paid.slice(-4).reverse().map(x => `${new Date(x.t).toLocaleDateString(loc())} · ${curFmt(x.amount, p.cur)}`).join(" · ")}</p>` : ""}</div></div>
+    <footer><button class="btn ${p.status === "suspended" ? "g" : "red"}" id="psus" style="margin-right:auto">${p.status === "suspended" ? t("reactivate") : t("suspend")}</button><button class="btn g" id="pexp">${t("exportdata")}</button><button class="btn g" id="ppaid">${t("markpaid")}</button><button class="btn" id="psave">${t("save")}</button></footer>`, d => {
+    const read = () => ({ plan: $("#pp", d).value, price: +$("#ppr", d).value || 0, cur: $("#pcu", d).value, status: $("#pst", d).value, due: $("#pdu", d).value, note: $("#pno", d).value.trim(), paid: p.paid || [] });
+    const save = j => adminRun(() => { o.plan = { id, ...j }; AD.alog.unshift({ id: uid("a"), t: Date.now(), by: AD.me, act: "plan", d: `${o.name} · ${j.plan} · ${j.price} ${j.cur} · ${j.status}` }); }, "PUT", "/admin/plan/" + id, { json: j }).then(() => { closeDrawer(); toast(`${o.name} · ${t("saved")}`); rerender(); }, () => {});
+    $("#dx", d).onclick = closeDrawer; $("#psave", d).onclick = () => save(read());
+    $("#ppaid", d).onclick = () => { const j = read(), base = j.due && j.due > ds(new Date()) ? new Date(j.due) : new Date(); base.setMonth(base.getMonth() + 1); save({ ...j, status: "active", due: ds(base), paid: [...j.paid, { t: Date.now(), amount: j.price }] }); };
+    $("#psus", d).onclick = () => { if (!confirm(t("sure"))) return; save({ ...read(), status: p.status === "suspended" ? "active" : "suspended" }); };
+    $("#pexp", d).onclick = async () => { if (!CLOUD) return toast(t("localmode"), "var(--amber)"); try { const data = await api("/admin/export/" + id); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })); a.download = `ghostdesk-${o.name.replace(/\W+/g, "-")}-${ds(new Date())}.json`; a.click(); } catch (x) { toast(errMsg(x), "var(--red)"); } };
+  });
+}
+let asF = "open";
+VIEWS.a_support = aview(() => {
+  $("#topR").innerHTML = `<div class="seg" id="asf">${["open", "answered", "closed"].map(k => `<button data-k="${k}" class="${k === asF ? "on" : ""}">${t("t_" + k)} · ${AD.tickets.filter(x => x.status === k).length}</button>`).join("")}</div>`;
+  $("#view").innerHTML = `<div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${t("subject")}</th><th>${t("a_clients")}</th><th>${t("name")}</th><th>${t("time")}</th><th>${t("status")}</th></tr></thead><tbody>
+    ${AD.tickets.filter(k => k.status === asF).map(k => `<tr class="click" data-k="${esc(k.id)}"><td><b>${esc(k.subject)}</b><br><small style="color:var(--mute);white-space:normal">${esc(k.msgs[k.msgs.length - 1].body.slice(0, 90))}</small></td><td>${esc(k.orgName)}</td><td style="color:var(--mute)">${esc(k.by)}</td><td style="color:var(--mute)">${ago(k.msgs[k.msgs.length - 1].t)}</td><td><span class="tag ${k.status === "open" ? "warn" : k.status === "answered" ? "ok" : "mutet"}">${t("t_" + k.status)}</span></td></tr>`).join("") || `<tr><td colspan="5" class="empty">—</td></tr>`}</tbody></table></div></div>`;
+  $("#asf").onclick = e => { const b = e.target.closest("button"); if (!b) return; asF = b.dataset.k; rerender(); };
+  $("#view tbody").onclick = e => { const r = e.target.closest("[data-k]"); if (r) ticketDrawer(AD.tickets.find(x => x.id === r.dataset.k), true); };
+});
+function thread(k) { return `<div class="thread">${k.msgs.map(m => `<div class="msg ${m.admin ? "me" : ""}"><small>${esc(m.by)} · ${new Date(m.t).toLocaleString(loc(), { dateStyle: "short", timeStyle: "short" })}</small><p>${esc(m.body)}</p></div>`).join("")}</div>`; }
+function ticketDrawer(k, admin) {
+  if (!k) return;
+  openDrawer(`<header><h3>${esc(k.subject)}</h3><button class="btn g sm" style="margin-left:auto" id="dx">${XI}</button></header><div class="body"><p class="note">${esc(k.orgName || "")} · ${esc(k.by)}${admin ? ` · <a class="lnk" href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ""}</p>${thread(k)}
+    <label class="f">${t("reply")}<textarea class="in" id="tr" rows="4" maxlength="3000"></textarea></label></div>
+    <footer>${admin ? `<select class="in" id="tst" style="width:auto;margin-right:auto">${["open", "answered", "closed"].map(s => `<option value="${s}" ${s === (k.status === "open" ? "answered" : k.status) ? "selected" : ""}>${t("t_" + s)}</option>`).join("")}</select>` : ""}<button class="btn g" id="tc">${t("cancel")}</button><button class="btn" id="ts">${t("send")}</button></footer>`, d => {
+    $("#dx", d).onclick = $("#tc", d).onclick = closeDrawer;
+    $("#ts", d).onclick = async () => { const body = $("#tr", d).value.trim(), status = admin ? $("#tst", d).value : "open"; if (!body && !admin) return;
+      if (admin) adminRun(() => { if (body) k.msgs.push({ by: "Ghostdesk support", admin: true, body, t: Date.now() }); k.status = status; }, "POST", "/admin/ticket/" + k.id, { body, status }).then(() => { closeDrawer(); toast(t("saved")); rerender(); }, () => {});
+      else { if (!CLOUD) { k.msgs.push({ by: who(), admin: false, body, t: Date.now() }); k.status = "open"; closeDrawer(); rerender(); return; } try { await api("/support/reply/" + k.id, "POST", { body }); closeDrawer(); toast(t("saved")); rerender(); } catch (x) { toast(errMsg(x), "var(--red)"); } } };
+  });
+}
+VIEWS.a_ann = aview(() => {
+  $("#topR").innerHTML = `<button class="btn" id="nann">${t("newann")}</button>`;
+  $("#view").innerHTML = `<div class="grid" style="max-width:860px">${AD.anns.map(a => `<div class="card annrow" data-id="${esc(a.id)}"><div class="ann ${a.level}" style="margin:0"><b>${esc(a.title)}</b><span>${esc(a.body)}</span></div>
+    <div class="ch" style="margin:10px 0 0"><span class="tag ${a.active ? "ok" : "mutet"}">${a.active ? t("shown") : t("hidden_")}</span><span class="note">${new Date(a.t).toLocaleDateString(loc())}</span><div class="r"><button class="btn sm g" data-a="tog">${a.active ? t("deactivate") : t("activate")}</button><button class="btn sm g" data-a="edit">${t("edit")}</button><button class="btn sm red" data-a="del" aria-label="${t("del")}">${XI}</button></div></div></div>`).join("") || `<div class="card"><p class="empty">—</p></div>`}</div>`;
+  const edit = a => dlg(`<h3>${a ? esc(a.title) : t("newann")}</h3><div style="display:flex;flex-direction:column;gap:10px"><label class="f">${t("ann_title")}<input class="in" id="at" maxlength="120" value="${esc(a?.title || "")}"></label><label class="f">${t("ann_body")}<textarea class="in" id="ab" rows="3" maxlength="600">${esc(a?.body || "")}</textarea></label>
+    <div class="fr"><label class="f">${t("level")}<select class="in" id="al">${["info", "warn", "ok"].map(l => `<option value="${l}" ${l === (a?.level || "info") ? "selected" : ""}>${t("l_" + l)}</option>`).join("")}</select></label><label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:18px"><input type="checkbox" id="aa" ${!a || a.active ? "checked" : ""}> ${t("shown")}</label></div></div>
+    <div class="row"><button class="btn g" id="ax">${t("cancel")}</button><button class="btn" id="aok">${t("save")}</button></div>`, d => {
+    $("#ax", d).onclick = () => d.close();
+    $("#aok", d).onclick = () => { const j = { title: $("#at", d).value.trim(), body: $("#ab", d).value.trim(), level: $("#al", d).value, active: $("#aa", d).checked, t: a?.t || Date.now() }, id = a?.id || uid("an"); if (!j.title) return toast(t("required"), "var(--red)");
+      adminRun(() => { const i = AD.anns.findIndex(x => x.id === id); i >= 0 ? AD.anns[i] = { id, ...j } : AD.anns.unshift({ id, ...j }); if (!CLOUD) ANNS = AD.anns.filter(x => x.active); }, "PUT", "/admin/ann/" + id, { json: j }).then(() => { d.close(); toast(t("saved")); rerender(); }, () => {}); };
+  });
+  $("#nann").onclick = () => edit(null);
+  $("#view").onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const a = AD.anns.find(x => x.id === b.closest(".annrow").dataset.id);
+    if (b.dataset.a === "edit") return edit(a);
+    if (b.dataset.a === "tog") { const j = { ...a, active: !a.active }; delete j.id; return adminRun(() => { a.active = !a.active; }, "PUT", "/admin/ann/" + a.id, { json: j }).then(rerender, () => {}); }
+    if (b.dataset.a === "del" && confirm(t("sure"))) adminRun(() => { AD.anns = AD.anns.filter(x => x !== a); }, "DELETE", "/admin/ann/" + a.id).then(rerender, () => {}); };
+});
+VIEWS.a_mod = aview(() => {
+  const F = aflags();
+  $("#view").innerHTML = `<div class="grid g4">${["new", "refunds", "idle", "overdue"].map(k => kpi(t("f_" + k), fmt(F.filter(f => f.k === k).length))).join("")}</div>
+    <div class="card mt"><div class="scroll"><table class="tbl"><thead><tr><th>${t("a_clients")}</th><th>${t("reason")}</th><th>${t("owner_c")}</th><th>${t("lastact")}</th><th></th></tr></thead><tbody>
+    ${F.map(f => `<tr><td><b>${esc(f.o.name)}</b></td><td><span class="tag ${f.c}">${t("f_" + f.k)}${f.v ? " · " + f.v : ""}</span></td><td style="color:var(--mute)">${esc(f.o.owner?.email || "")}</td><td style="color:var(--mute)">${ago(f.o.last)}</td><td><button class="btn sm g" data-o="${esc(f.o.id)}">${t("open_c")}</button></td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("allgood")}</td></tr>`}</tbody></table></div></div>`;
+  $("#view").onclick = e => { const b = e.target.closest("[data-o]"); if (b) clientDrawer(b.dataset.o); };
+});
+VIEWS.a_fin = aview(() => {
+  const o30 = AD.orgs.reduce((a, o) => a + o.orders30, 0), od = AD.orgs.filter(o => o.plan?.status === "overdue");
+  $("#view").innerHTML = `<div class="grid g4">${kpi(t("gmv") + " · " + t("d30"), byCur(AD.orgs.map(o => [o.rev30, o.cur])))}${kpi(t("orders") + " · " + t("d30"), fmt(o30))}${kpi(t("mrr"), mrrOf(), `${t("arr")}: ${byCur(AD.orgs.filter(o => o.plan && ["active", "overdue"].includes(o.plan.status)).map(o => [o.plan.price * 12, o.plan.cur]))}`)}${kpi(t("s_overdue"), byCur(od.map(o => [o.plan.price, o.plan.cur])), `${od.length} ${t("a_clients").toLowerCase()}`, od.length ? "var(--red)" : "")}</div>
+    <div class="card mt"><div class="ch"><h3>${t("orders")} · ${t("byday")}</h3></div><div id="afc"></div></div>
+    <div class="card mt"><div class="scroll"><table class="tbl"><thead><tr><th>${t("a_clients")}</th><th class="n">${t("orders")}</th><th class="n">${t("revenue")}</th><th class="n">${t("avgcheck")}</th><th class="n">${t("refunds")}</th><th class="n">${t("plan")}</th></tr></thead><tbody>
+    ${AD.orgs.slice().sort((a, b) => b.rev30 - a.rev30).map(o => `<tr class="click" data-o="${esc(o.id)}"><td><b>${esc(o.name)}</b></td><td class="n num">${fmt(o.orders30)}</td><td class="n num">${curFmt(o.rev30, o.cur)}</td><td class="n num">${o.orders30 ? curFmt(o.rev30 / o.orders30, o.cur, 2) : "–"}</td><td class="n num">${fmt(o.refunds30)}</td><td class="n num">${o.plan ? curFmt(o.plan.price, o.plan.cur) : "–"}</td></tr>`).join("")}</tbody></table></div></div>`;
+  bars($("#afc"), AD.daily.map(d => d.d), AD.daily.map(d => d.n), "#4fd1c5");
+  $("#view").onclick = e => { const r = e.target.closest("[data-o]"); if (r) clientDrawer(r.dataset.o); };
+});
+VIEWS.a_bill = aview(() => {
+  const P = AD.orgs.map(o => ({ o, p: o.plan || { plan: "trial", price: 0, cur: "EUR", status: "trial", due: "", paid: [] } }));
+  $("#view").innerHTML = `<div class="grid g4">${kpi(t("mrr"), mrrOf())}${kpi(t("s_trial"), fmt(P.filter(x => x.p.status === "trial").length))}${kpi(t("s_overdue"), fmt(P.filter(x => x.p.status === "overdue").length), "", "var(--red)")}${kpi(t("due") + " · 7 " + t("days"), fmt(P.filter(x => x.p.due && x.p.due <= ds(addDays(new Date(), 7)) && x.p.status !== "trial").length))}</div>
+    <div class="card mt"><div class="scroll"><table class="tbl"><thead><tr><th>${t("a_clients")}</th><th>${t("plan")}</th><th class="n">${t("price")}</th><th>${t("status")}</th><th>${t("due")}</th><th>${L("ბოლო გადახდა", "Last payment", "Dernier paiement")}</th><th></th></tr></thead><tbody>
+    ${P.sort((a, b) => (a.p.due || "9") .localeCompare(b.p.due || "9")).map(({ o, p }) => `<tr data-o="${esc(o.id)}"><td><b>${esc(o.name)}</b></td><td>${t("p_" + p.plan)}</td><td class="n num">${curFmt(p.price, p.cur)}</td><td>${sTag(p.status)}</td><td class="num ${p.status === "overdue" ? "bad-t" : ""}">${p.due || "–"}</td><td style="color:var(--mute)">${p.paid?.length ? new Date(p.paid[p.paid.length - 1].t).toLocaleDateString(loc()) : "–"}</td><td><button class="btn sm g" data-o="${esc(o.id)}">${t("open_c")}</button></td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin-top:10px">${L("გადახდები ჯერ ხელით აღირიცხება. ბარათის მონაცემები აქ არ ინახება. Stripe-ის დაკავშირება შესაძლებელია ინტეგრაციებიდან.", "Payments are recorded by hand for now. No card data is stored here. Stripe can be connected from Integrations.", "Les paiements sont saisis à la main pour l'instant. Aucune donnée de carte n'est stockée ici. Stripe peut être connecté depuis Intégrations.")}</p></div>`;
+  $("#view").onclick = e => { const b = e.target.closest("button[data-o]"); if (b) clientDrawer(b.dataset.o); };
+});
+VIEWS.a_log = aview(() => {
+  $("#view").innerHTML = `<div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${t("time")}</th><th>${t("name")}</th><th>${t("status")}</th><th></th></tr></thead><tbody>
+    ${AD.alog.map(l => `<tr><td class="num" style="color:var(--mute)">${new Date(l.t).toLocaleString(loc(), { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(l.by)}</td><td><span class="tag vio">${esc(l.act)}</span></td><td style="white-space:normal">${esc(l.d)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">—</td></tr>`}</tbody></table></div></div>`;
+});
+VIEWS.a_int = aview(() => {
+  const I = AD.integrations, card = (k, on, extra = "") => `<div class="card icard"><div class="ich"><span class="iic">${ico(k.startsWith("i_hooks") ? "a_int" : k === "i_stripe" ? "a_bill" : k === "i_d1" ? "a_sys" : k === "i_logs" ? "a_log" : k === "i_tg" || k === "i_resend" || k === "i_cfmail" || k === "i_cron" ? "a_support" : "a_over")}</span><div><b>${t(k)}</b><small>${t(k + "_d")}</small></div></div><span class="tag ${on === 1 ? "ok" : on === 2 ? "info" : "mutet"}">${on === 1 ? t("connected") : on === 2 ? t("ready") : t("off_")}</span>${extra}</div>`;
+  $("#view").innerHTML = `<div class="igrid">${card("i_workers", 1)}${card("i_d1", I.d1 ? 1 : 0)}${card("i_resend", I.resend ? 1 : 0)}${card("i_cfmail", I.email ? 1 : 0)}${card("i_logs", 1)}${card("i_cron", I.cron ? 1 : 0)}${card("i_hooks", 1)}${card("i_health", 1, `<code class="code1">${esc(API)}/health</code>`)}${card("i_vercel", 1)}${card("i_gh", 1)}${card("i_stripe", 2)}${card("i_tg", 2)}</div>`;
+});
+VIEWS.a_sys = aview(() => {
+  const C = AD.counts;
+  $("#topR").innerHTML = `<button class="btn g" id="hc">${t("healthcheck")}</button>`;
+  $("#view").innerHTML = `<div class="grid g4">${kpi(t("orders"), fmt(C.orders))}${kpi(t("users_n"), fmt(C.users))}${kpi(t("sessions"), fmt(C.sessions))}${kpi("API", `<span id="hcv">${CLOUD ? "…" : "demo"}</span>`)}</div>
+    <div class="grid g2 mt"><div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${t("table_")}</th><th class="n">${t("rows")}</th></tr></thead><tbody>${Object.entries(C).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n num">${fmt(v)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><h3>Ghostdesk</h3><p class="note" style="margin-top:8px">API · <code class="code1">${esc(API)}</code></p><p class="note" style="margin-top:6px">D1 · ghostdesk · WEUR</p><p class="note" style="margin-top:6px">${t("limits")}</p></div></div>`;
+  const hc = async () => { if (!CLOUD) return; const t0 = performance.now(); try { const r = await fetch(API + "/health").then(x => x.json()); $("#hcv").textContent = `${r.ok ? "OK" : "!"} · ${Math.round(performance.now() - t0)} ms · ${r.version}`; } catch (_) { $("#hcv").textContent = t("offline"); } };
+  $("#hc").onclick = hc; hc();
+});
+
+/* ---- restaurant side: integrations + support (Settings) ---- */
+function settingsExtras() {
+  if (role !== "owner") return;
+  $("#view").insertAdjacentHTML("beforeend", `<div class="grid g2 mt"><div class="card"><div class="ch"><div><h3>${t("integrations")}</h3><p class="sub">${t("hooks_note")}</p></div></div>
+    <label class="tog"><input type="checkbox" id="dg" ${S.cfg.digest ? "checked" : ""}><span><b>${t("digest")}</b><small>${t("digest_d")}</small></span></label>
+    <div id="hl" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div><button class="btn g" id="nh" style="margin-top:10px">${t("newhook")}</button></div>
+    <div class="card"><div class="ch"><div><h3>${t("support")}</h3><p class="sub">${t("support_d")}</p></div><button class="r btn sm" id="nt">${t("newticket")}</button></div><div id="tl"><p class="empty">${t("loading")}</p></div></div></div>`);
+  const drawHooks = () => { $("#hl").innerHTML = (S.hooks || []).map(h => `<div class="hook" data-id="${esc(h.id)}"><div style="min-width:0;flex:1"><b>${esc(h.name || new URL(h.url).hostname)}</b><small>${esc(new URL(h.url).hostname)} · ${h.events.map(e => t("ev_" + e)).join(", ") || "–"}</small></div><button class="btn sm g" data-a="test">${t("test")}</button><button class="btn sm red" data-a="del" aria-label="${t("del")}">${XI}</button></div>`).join("") || `<p class="note">—</p>`; };
+  drawHooks();
+  $("#dg").onchange = e => { const cfg = { ...S.cfg, digest: e.target.checked, lang: LANG }; run(() => { S.cfg.digest = cfg.digest; }, "PUT", "/cfg", { cfg }).then(() => toast(t("saved")), () => { e.target.checked = !e.target.checked; }); };
+  $("#nh").onclick = () => dlg(`<h3>${t("newhook").replace("+ ", "")}</h3><div style="display:flex;flex-direction:column;gap:10px"><label class="f">${t("hook_name")}<input class="in" id="hn" maxlength="60" placeholder="Slack #kitchen"></label><label class="f">${t("hook_url")}<input class="in" id="hu" type="url" placeholder="https://hooks.slack.com/services/…"></label>
+    <div><p class="note" style="margin-bottom:6px">${t("events")}</p><div class="evs">${HEV.map(e => `<label><input type="checkbox" value="${e}" ${e !== "support" ? "checked" : ""}> ${t("ev_" + e)}</label>`).join("")}</div></div></div>
+    <div class="row"><button class="btn g" id="hx">${t("cancel")}</button><button class="btn" id="hok">${t("save")}</button></div>`, d => {
+    $("#hx", d).onclick = () => d.close();
+    $("#hok", d).onclick = () => { const url = $("#hu", d).value.trim(); if (!/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(url)) return toast(t("e_url"), "var(--red)");
+      const h = { id: uid("h"), name: $("#hn", d).value.trim(), url, events: $$(".evs input:checked", d).map(i => i.value), active: true };
+      run(() => { (S.hooks ||= []).push({ ...h, secret: "" }); }, "PUT", "/ent/hook/" + h.id, { json: h }).then(() => { d.close(); toast(t("saved")); drawHooks(); }, () => {}); };
+  });
+  $("#hl").onclick = async e => { const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".hook").dataset.id;
+    if (b.dataset.a === "del") { if (!confirm(t("sure"))) return; return run(() => { S.hooks = S.hooks.filter(x => x.id !== id); }, "DELETE", "/ent/hook/" + id).then(drawHooks, () => {}); }
+    if (!CLOUD) return toast(t("localmode"), "var(--amber)");
+    try { const r = await api("/hooks/test/" + id, "POST"); toast(`${t("test")}: ${r.status >= 200 && r.status < 300 ? t("sent_ok") : t("sent_bad")} (${r.status || "–"})`, r.status >= 200 && r.status < 300 ? "var(--green)" : "var(--red)"); } catch (x) { toast(errMsg(x), "var(--red)"); } };
+  const DEMO_T = [{ id: "dt1", subject: L("როგორ დავამატო მეორე სალარო?", "How do I add a second till?", "Comment ajouter une deuxième caisse ?"), status: "answered", t: Date.now() - 864e5, by: who(), msgs: [{ by: who(), admin: false, body: L("პარასკევს მეორე დახლს ვხსნით.", "We open a second counter on Friday.", "Nous ouvrons un deuxième comptoir vendredi."), t: Date.now() - 864e5 }, { by: "Ghostdesk support", admin: true, body: L("უბრალოდ შედით იმავე ანგარიშით მეორე ტაბლეტიდან — ორივე ერთად იმუშავებს.", "Just sign in on the second tablet: both tills work at the same time and share stock.", "Connectez-vous simplement sur la deuxième tablette : les deux caisses fonctionnent en même temps."), t: Date.now() - 80e6 }] }];
+  const drawT = list => { $("#tl").innerHTML = list.map(k => `<div class="li2 click" data-k="${esc(k.id)}"><b>${esc(k.subject)}</b><small><span class="tag ${k.status === "open" ? "warn" : k.status === "answered" ? "ok" : "mutet"}">${t("t_" + k.status)}</span> · ${ago(k.msgs[k.msgs.length - 1].t)}</small></div>`).join("") || `<p class="note">${t("noticket")}</p>`;
+    $("#tl").onclick = e => { const r = e.target.closest("[data-k]"); if (r) ticketDrawer(list.find(x => x.id === r.dataset.k), false); }; };
+  let list = []; if (CLOUD) api("/support").then(r => drawT(list = r.tickets), () => drawT([])); else drawT(list = DEMO_T);
+  $("#nt").onclick = () => dlg(`<h3>${t("newticket").replace("+ ", "")}</h3><div style="display:flex;flex-direction:column;gap:10px"><label class="f">${t("subject")}<input class="in" id="ns" maxlength="120"></label><label class="f">${t("message")}<textarea class="in" id="nb" rows="5" maxlength="3000"></textarea></label></div>
+    <div class="row"><button class="btn g" id="nx">${t("cancel")}</button><button class="btn" id="nok">${t("send")}</button></div>`, d => {
+    $("#nx", d).onclick = () => d.close();
+    $("#nok", d).onclick = async () => { const subject = $("#ns", d).value.trim(), body = $("#nb", d).value.trim(); if (!subject || !body) return toast(t("required"), "var(--red)");
+      if (!CLOUD) { list.unshift({ id: uid("dt"), subject, status: "open", t: Date.now(), by: who(), msgs: [{ by: who(), admin: false, body, t: Date.now() }] }); d.close(); drawT(list); return toast(t("saved")); }
+      try { const r = await api("/support", "POST", { subject, body }); list.unshift(r.ticket); d.close(); drawT(list); toast(t("saved")); } catch (x) { toast(errMsg(x), "var(--red)"); } };
+  });
+}
+
+/* ---- client error reports (production only) ---- */
+let errN = 0;
+addEventListener("error", e => { if (location.hostname !== "midnightghost.shop" || errN++ >= 5) return; try { fetch(API + "/client-error", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msg: String(e.message || "").slice(0, 300), src: String(e.filename || "").slice(0, 200), line: e.lineno || 0, page }) }); } catch (_) {} });
+addEventListener("unhandledrejection", e => { if (location.hostname !== "midnightghost.shop" || errN++ >= 5) return; const m = String(e.reason && (e.reason.stack || e.reason.message) || e.reason || ""); if (/net|auth|forbidden/.test(m)) return; try { fetch(API + "/client-error", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msg: m.slice(0, 300), page }) }); } catch (_) {} });
 
 /* ============ boot ============ */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/console/sw.js", { scope: "/console/" }).catch(() => {});
@@ -1351,7 +1666,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(
   }
   const qs = new URLSearchParams(location.search);
   if (qs.has("demo")) { const r = qs.get("demo"); return enterDemo(ROLE[r] ? r : "owner", true); }
-  if (localStorage.getItem(MODEK) === "demo") { load(); go(location.hash.slice(1) || (role === "cashier" ? "pos" : "dash")); return; }
+  if (localStorage.getItem(MODEK) === "demo") { load(); ANNS = demoAnns(); go(location.hash.slice(1) || (role === "cashier" ? "pos" : "dash")); return; }
   showAuth(new URLSearchParams(location.search).has("signup") ? "signup" : "login");
 })();
 </script>
