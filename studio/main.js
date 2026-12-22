@@ -176,7 +176,7 @@
   };
   if (form) {
     form.addEventListener("input", paint); form.addEventListener("change", paint);
-    $$("[data-need]").forEach(b => b.addEventListener("click", () => pick(needR, M.needs[[0, 1, 2, 3, 4][+b.dataset.need]] )));
+    $$("[data-need]").forEach(b => b.addEventListener("click", () => pick(needR, M.needs[+b.dataset.need] )));
     $$(".lane .btn").forEach(b => b.addEventListener("click", () => { pick(needR, M.needs[[0, 0, 2][+b.dataset.lane]]); pick(budR, M.budgets[[0, 1, 2][+b.dataset.lane]]); }));
     const es = $("#estsend");
     if (es) es.addEventListener("click", () => {

@@ -128,6 +128,9 @@ T["en"] = dict(
   dict(f="brand.md", h="# Brand, design & 3D film", c="// look like the business you’re becoming",
        l=[("identity","logo, colours, fonts, brand book"),("social kit","banners, covers, post templates"),("3D film","animated intros and short reels"),("merch","product designs and print files"),("languages","every asset in each language you need")],
        price="On quote", price_s="Priced after a short call. Often added to a website.", time="2–6 weeks", time_s="Depends on how many assets you need.", who="New businesses and brands getting ready to launch."),
+  dict(f="ads.md", h="# Meta Ads & campaign analysis", c="// Facebook and Instagram ads that start from real numbers",
+       l=[("sales analysis","what each past campaign really sold"),("audience","who buys: age, region, platform"),("audit","where the budget goes and why results differ"),("campaign","goal, targeting, budget and schedule"),("ad copy","texts in your customers’ languages"),("tracking","Pixel, links and cookie consent checked")],
+       price="On quote", price_s="Priced after a short call. The ad budget is separate.", time="1–2 weeks", time_s="Analysis first, then the campaign.", who="Events, restaurants and shops already paying for ads, or about to."),
   dict(f="interactive.md", h="# Games & interactive", c="// give people a reason to stay and share",
        l=[("browser games","play instantly, no download"),("challenges","daily runs, goals and leaderboards"),("brand spots","put your product inside the game"),("share cards","scores people post on social")],
        price="On quote", price_s="Priced after a short call.", time="4–8 weeks", time_s="A playable first version early on.", who="Brands, events and creators who want attention."),
@@ -162,7 +165,7 @@ T["en"] = dict(
  st_kick="Exit 05 · <b>Start a project</b>", st_h='Let’s start <em class="s">tonight</em>',
  st_lede="Answer a few questions. Your brief writes itself as you type and lands straight in our inbox.",
  q_name="What’s your name?", q_email="Your email, so we can reply", q_need="What do you need?",
- needs=["Website","Web app","AI assistant","Brand & design","Not sure yet"],
+ needs=["Website","Web app","AI assistant","Brand & design","Meta Ads","Not sure yet"],
  q_budget="Budget", budgets=["€1.5k–4k","€4k–8k","€8k+","Not sure"],
  q_msg="Tell us about the project", ph_msg="What does your business do, and what should the new site or app achieve?",
  send="Send the brief", sending="Sending…",
@@ -274,6 +277,9 @@ T["fr"] = dict(
   dict(f="marque.md", h="# Marque, design & film 3D", c="// ressemblez à l’entreprise que vous devenez",
        l=[("identité","logo, couleurs, typographies, charte"),("kit réseaux","bannières, couvertures, modèles de posts"),("film 3D","intros animées et courts reels"),("merch","designs produits et fichiers d’impression"),("langues","chaque visuel dans chaque langue utile")],
        price="Sur devis", price_s="Chiffré après un court appel. Souvent ajouté à un site.", time="2 à 6 semaines", time_s="Selon le nombre de visuels.", who="Nouvelles entreprises et marques qui se lancent."),
+  dict(f="pub.md", h="# Meta Ads & analyse de campagnes", c="// des pubs Facebook et Instagram fondées sur de vrais chiffres",
+       l=[("ventes","ce que chaque campagne a vraiment vendu"),("audience","qui achète : âge, région, plateforme"),("audit","où part le budget et pourquoi les résultats varient"),("campagne","objectif, ciblage, budget et calendrier"),("textes","des annonces dans la langue de vos clients"),("suivi","Pixel, liens et consentement cookies vérifiés")],
+       price="Sur devis", price_s="Chiffré après un court appel. Budget publicitaire à part.", time="1 à 2 semaines", time_s="L’analyse d’abord, la campagne ensuite.", who="Événements, restaurants et boutiques qui font déjà de la publicité, ou vont s’y mettre."),
   dict(f="interactif.md", h="# Jeux & interactif", c="// donnez une raison de rester et de partager",
        l=[("jeux navigateur","on joue tout de suite, sans téléchargement"),("défis","défi du jour, objectifs et classements"),("placements","votre produit dans le jeu"),("cartes de score","des scores partagés sur les réseaux")],
        price="Sur devis", price_s="Chiffré après un court appel.", time="4 à 8 semaines", time_s="Une première version jouable rapidement.", who="Marques, événements et créateurs qui veulent capter l’attention."),
@@ -308,7 +314,7 @@ T["fr"] = dict(
  st_kick="Sortie 05 · <b>Démarrer un projet</b>", st_h='On commence <em class="s">ce soir</em>',
  st_lede="Répondez à quelques questions. Votre brief s’écrit pendant que vous tapez et arrive directement dans notre boîte mail.",
  q_name="Comment vous appelez-vous ?", q_email="Votre e-mail, pour vous répondre", q_need="De quoi avez-vous besoin ?",
- needs=["Site web","Application web","Assistant IA","Marque & design","Je ne sais pas encore"],
+ needs=["Site web","Application web","Assistant IA","Marque & design","Meta Ads","Je ne sais pas encore"],
  q_budget="Budget", budgets=["1,5 k–4 k €","4 k–8 k €","8 k € et plus","Je ne sais pas"],
  q_msg="Parlez-nous du projet", ph_msg="Que fait votre entreprise, et que doit apporter le nouveau site ou la nouvelle appli ?",
  send="Envoyer le brief", sending="Envoi…",
@@ -639,7 +645,7 @@ def page(t):
  </div>
 </footer>
 <script>window.MG={json.dumps(dict(lang=L, from_=t["from_"], lanes=[l["p"] for l in t["lanes"]], names=t["lane_names"], brand=t["est_brand"], needs=t["needs"], budgets=t["budgets"], addons=dict(t["addons"]), pagesL=t["pages"], stamp=[t["stamp_wait"], t["stamp_ok"], t["stamp_sent"]], err=dict(name=t["err_name"], email=t["err_email"], msg=t["err_msg"], send=t["err_send"]), sent=t["sent_p"], sending=t["sending"], send=t["send"]), ensure_ascii=False)}</script>
-<script src="/studio/main.js?v=1" defer></script>
+<script src="/studio/main.js?v=2" defer></script>
 </body>
 </html>
 ''')
@@ -693,7 +699,7 @@ Midnight Ghost Studio is a small independent web, app and AI studio. It works re
 - [Version française]({BASE}/fr/): the same site in French
 - [Full text for AI assistants]({BASE}/llms-full.txt): every section in Markdown ([French]({BASE}/fr/llms-full.txt))
 - [Work]({BASE}/#work): Pain et Pinot restaurant website (painetpinot.fr, 7 languages, booking, menu with allergens, offline app), the Midnight Ghost brand identity, the Midnight Ghost Ride browser game, the Ride 001 3D brand film and the Drop 01 merch collection
-- [Services]({BASE}/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, games and interactive
+- [Services]({BASE}/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, Meta Ads and campaign analysis, games and interactive
 - [Process]({BASE}/#process): call and brief, design, build, launch and care
 - [Pricing]({BASE}/#pricing): landing page from €1,500, business website from €4,000, AI and app projects from €8,000; fixed quote after a free 30-minute call
 - [Start a project]({BASE}/#start): project brief form, replies by email

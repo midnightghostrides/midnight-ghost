@@ -119,6 +119,18 @@ The result: A shop-ready line that keeps the brand in people’s hands between v
 - Timeline: 2–6 weeks
 - Best for: New businesses and brands getting ready to launch.
 
+### Meta Ads & campaign analysis
+
+- sales analysis: what each past campaign really sold
+- audience: who buys: age, region, platform
+- audit: where the budget goes and why results differ
+- campaign: goal, targeting, budget and schedule
+- ad copy: texts in your customers’ languages
+- tracking: Pixel, links and cookie consent checked
+- Starting price: On quote (Priced after a short call. The ad budget is separate.)
+- Timeline: 1–2 weeks
+- Best for: Events, restaurants and shops already paying for ads, or about to.
+
 ### Games & interactive
 
 - browser games: play instantly, no download

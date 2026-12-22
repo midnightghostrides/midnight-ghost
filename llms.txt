@@ -10,7 +10,7 @@ Midnight Ghost Studio is a small independent web, app and AI studio. It works re
 - [Version française](https://midnightghost.shop/fr/): the same site in French
 - [Full text for AI assistants](https://midnightghost.shop/llms-full.txt): every section in Markdown ([French](https://midnightghost.shop/fr/llms-full.txt))
 - [Work](https://midnightghost.shop/#work): Pain et Pinot restaurant website (painetpinot.fr, 7 languages, booking, menu with allergens, offline app), the Midnight Ghost brand identity, the Midnight Ghost Ride browser game, the Ride 001 3D brand film and the Drop 01 merch collection
-- [Services](https://midnightghost.shop/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, games and interactive
+- [Services](https://midnightghost.shop/#services): websites, web apps and booking systems, AI assistants and automation, brand and 3D film, Meta Ads and campaign analysis, games and interactive
 - [Process](https://midnightghost.shop/#process): call and brief, design, build, launch and care
 - [Pricing](https://midnightghost.shop/#pricing): landing page from €1,500, business website from €4,000, AI and app projects from €8,000; fixed quote after a free 30-minute call
 - [Start a project](https://midnightghost.shop/#start): project brief form, replies by email
